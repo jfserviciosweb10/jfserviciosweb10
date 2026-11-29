@@ -27,6 +27,10 @@
   "es": "Siempre consultamos antes de registrar. Una vez elegido, queda 100% a tu nombre. Desde el año 2, el costo es a cargo del titular (~$12/año).",
   "en": "We always consult you before registering. Once chosen, it's 100% in your name. From year 2, the cost is borne by the holder (~$12/year)."
  },
+ "h01934fc1": {
+  "es": "Carga de catálogo por foto o Excel",
+  "en": "Catalog upload by photo or Excel"
+ },
  "h01c0ad1d": {
   "es": "<strong>Lo que ganás:</strong> Cerrás más rápido, con una imagen prolija de tu negocio — y el sistema insiste solo hasta cerrar la venta.",
   "en": "<strong>What you gain:</strong> You close faster, with a polished image of your business — and the system pushes on its own until it closes the sale."
@@ -1575,6 +1579,10 @@
   "es": "Sacás una foto a tu lista de precios y la Inteligencia Artificial carga sola el catálogo — así tu sistema contesta precios y toma pedidos desde el primer día.",
   "en": "You take a photo of your price list and AI uploads the catalog on its own — so your system answers prices and takes orders from day one."
  },
+ "h4ea9a228": {
+  "es": "✅ El dueño elige a quién saludar. El día anterior el sistema le avisa quién cumple y le pide el mensaje, con el beneficio que quiera ofrecer; el día del cumpleaños lo manda solo, por WhatsApp. Los cumpleaños los cargás de una vez, con tu lista de clientes en Excel.",
+  "en": "✅ The owner chooses who to greet. The day before, the system alerts them about who has a birthday and asks for the message, with the benefit you want to offer; on the birthday it sends it automatically, via WhatsApp. You load birthdays all at once, with your client list in Excel."
+ },
  "h4ed8cc36": {
   "es": "<a href=\"https://api.whatsapp.com/send?phone=5493496593581&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Reservas%20de%20turno%20conectadas%20a%20WhatsApp%20de%20Alertas Webs%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Demo gratuita</a>",
   "en": "<a href=\"https://api.whatsapp.com/send?phone=5493496593581&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Reservas%20de%20turno%20conectadas%20a%20WhatsApp%20de%20Alertas Webs%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Free demo</a>"
@@ -1978,6 +1986,10 @@
  "h5eb6420c": {
   "es": "Módulo 21 de 30",
   "en": "Module 21 of 30"
+ },
+ "h5ee5a92d": {
+  "es": "✅ Abril, la vendedora con Inteligencia Artificial, atiende y vende las 24 horas: informa, recuerda lo que el cliente venía hablando, toma pedidos con el total calculado con tus precios y descuentos, y le puede contestar por audio con su propia voz. Cada pedido queda con su número en tu panel, y al cliente le llega solo el comprobante en PDF.",
+  "en": "✅ Abril, the AI-powered saleswoman, serves and sells 24/7: informs, remembers what the customer was talking about, takes orders with the total calculated with your prices and discounts, and can answer them with audio in her own voice. Each order gets its number in your panel, and the customer only receives the PDF receipt."
  },
  "h5efb9712": {
   "es": "El dueño paga o pierde horas armando posteos para redes.",
@@ -2786,6 +2798,10 @@
  "h82baa070": {
   "es": "El dueño contesta a mano cada consulta de precio, y si el producto está por agotarse (o ya se agotó), el cliente no tiene ni idea.",
   "en": "The owner answers each price inquiry by hand, and if the product is running low (or already out of stock), the customer has no idea."
+ },
+ "h82ea66bc": {
+  "es": "✅ Le sacás una foto a tu lista de precios — o mandás el Excel o el PDF, la dictás por audio o la escribís — y la Inteligencia Artificial carga sola productos y precios. Cuando cambian los precios, mandás la lista nueva y se actualizan solos. Vos repasás el resumen y confirmás.",
+  "en": "✅ You take a photo of your price list — or send the Excel or PDF, dictate it by audio or write it — and AI loads products and prices automatically. When prices change, you send the new list and they update on their own. You review the summary and confirm."
  },
  "h83215862": {
   "es": "La comparación real",
@@ -4395,6 +4411,10 @@
   "es": "Esas cotizaciones \"silenciosas\" no son un \"no\" — la mayoría de las veces son un \"todavía no decidí\", y solo necesitan un pequeño empujón en el momento justo (24 y 72 horas después suele ser el punto ideal) para convertirse en una venta cerrada.",
   "en": "Those \"silent\" quotes aren't a \"no\" — most of the time they're a \"I haven't decided yet\", and they just need a small nudge at the right moment (24 and 72 hours later is usually the sweet spot) to turn into a closed deal."
  },
+ "hcbbdf836": {
+  "es": "✅ El sistema entiende cada audio que manda un cliente, lo transcribe y le responde al instante, igual que si hubiera escrito. Y vos también le podés dar órdenes por audio, hablando normal: te muestra lo que entendió y lo hace recién cuando respondés SI.",
+  "en": "✅ The system understands every audio a customer sends, transcribes it and responds instantly, just like they'd written it. And you can also give it orders by audio, speaking naturally: it shows you what it understood and does it only when you respond YES."
+ },
  "hcbe0ccbc": {
   "es": "🔄 Recuperación de clientes inactivos",
   "en": "🔄 Recovery of inactive customers"
@@ -4526,6 +4546,10 @@
  "hd2d12729": {
   "es": "Empecemos por lo tuyo",
   "en": "Let's start with what you need"
+ },
+ "hd2ec4242": {
+  "es": "✅ Escribís la oferta una sola vez, la revisás y con un SI el sistema se la manda a todos los que se anotaron para recibir avisos — con su consentimiento real, sin spam. Quien no quiere recibir más, escribe BASTA.",
+  "en": "✅ You write the offer once, review it and with a YES the system sends it to everyone who signed up to receive alerts — with their real consent, no spam. Those who don't want to receive more, write STOP."
  },
  "hd314fd62": {
   "es": "❌ El cliente pregunta por un producto puntual, se lo vendés, y ahí termina la conversación — nunca se entera de qué otra cosa le podría servir para completar esa compra.",
