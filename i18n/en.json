@@ -167,6 +167,10 @@
   "es": "<span class=\"ci\">🤖</span><span>La <strong>lógica completa de Alertas Web</strong> — el flujo de WhatsApp a web a redes en 30 segundos</span>",
   "en": "<span class=\"ci\">🤖</span><span>The <strong>complete logic of Alertas Web</strong> — the flow from WhatsApp to website to social media in 30 seconds</span>"
  },
+ "h086adda1": {
+  "es": "Le sacás una foto a tu lista de precios — o mandás el Excel o el PDF, la dictás por audio o la escribís — y la Inteligencia Artificial carga sola productos y precios. Cuando cambian los precios, mandás la lista nueva y se actualizan solos. Vos repasás el resumen y confirmás.",
+  "en": "Take a photo of your price list — or send the Excel or PDF, dictate it by voice or type it — and Artificial Intelligence uploads products and prices on its own. When prices change, you send the new list and they update automatically. You review the summary and confirm."
+ },
  "h08a749dd": {
   "es": "Módulo 04 de 26 · Alerta-Web",
   "en": "Module 04 of 26 · Alerta-Web"
@@ -763,6 +767,10 @@
   "es": "<span class=\"ci\">✓</span><span>Primer mes bonificado, desde la entrega de tu web. El precio no sube con los años</span>",
   "en": "<span class=\"ci\">✓</span><span>First month complimentary, from your web delivery. The price doesn't increase over the years</span>"
  },
+ "h2329258e": {
+  "es": "La Inteligencia Artificial responde al instante, a toda hora. Si cerrás por feriado o tenés un horario especial, lo avisás con un mensaje y la IA se lo informa a cada cliente que pregunta, sin ofrecer turnos ni entregas esos días.",
+  "en": "Artificial Intelligence responds instantly, all hours. If you close for a holiday or have special hours, you alert with a message and the AI informs each customer who asks, without offering appointments or deliveries those days."
+ },
  "h234166ab": {
   "es": "Cero cobros olvidados, cero cortes de servicio por descuido, control total del flujo de caja recurrente sin...",
   "en": "Zero forgotten charges, zero service cuts due to oversight, total control of recurring cash flow without..."
@@ -1195,6 +1203,10 @@
   "es": "El cliente se olvida y falta sin avisar — la hora se pierde.",
   "en": "The client forgets and doesn't show up — the slot is wasted."
  },
+ "h39fa607b": {
+  "es": "Le sacás una foto a tu lista de precios — o mandás el Excel o el PDF, la dictás por audio o la escribís — y la Inteligencia Artificial lee los productos y los precios y los carga sola. Cuando los precios cambian, mandás la lista nueva y el sistema actualiza los precios de los productos que ya tenías y suma los nuevos; si un producto se repite o no está claro cuál es, no lo toca y te avisa. Antes de guardar, te muestra un resumen para que lo repases y confirmes: nada queda cargado sin tu visto bueno. Desde ese momento, el sistema ya contesta precios y toma pedidos por vos.",
+  "en": "Take a photo of your price list — or send the Excel or PDF, dictate it by voice or type it — and Artificial Intelligence reads the products and prices and uploads them on its own. When prices change, you send the new list and the system updates the prices of the products you already had and adds the new ones; if a product repeats or it's unclear which one it is, it doesn't touch it and alerts you. Before saving, it shows you a summary to review and confirm: nothing gets uploaded without your approval. From that moment on, the system already answers prices and takes orders for you."
+ },
  "h3a05a19e": {
   "es": "<a href=\"como-evitar-que-los-clientes-falten-a-los-turnos.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 03 — Recordatorio 2 horas antes</a> <a href=\"como-medir-la-satisfaccion-de-tus-clientes-automaticamente.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 04 — Encuesta post-servicio</a> <a href=\"como-evitar-malas-resenas-antes-de-que-pasen.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 05 — Alerta de insatisfacción</a>",
   "en": "<a href=\"como-evitar-que-los-clientes-falten-a-los-turnos.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 03 — Reminder 2 hours before</a>\n      <a href=\"como-medir-la-satisfaccion-de-tus-clientes-automaticamente.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 04 — Post-service survey</a>\n      <a href=\"como-evitar-malas-resenas-antes-de-que-pasen.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 05 — Dissatisfaction alert</a>"
@@ -1206,6 +1218,10 @@
  "h3a288d26": {
   "es": "<strong>Lo que ganás:</strong> Cerrás más rápido, con una imagen prolija de tu negocio, sin perder tiempo armando cada presupuesto a mano.",
   "en": "<strong>What you gain:</strong> You close faster, with a polished image of your business, without wasting time putting together every quote by hand."
+ },
+ "h3a7677fc": {
+  "es": "Cuando un cliente nuevo te escribe por primera vez, el mensaje de bienvenida que ya le llega incluye el botón SÍ, QUIERO OFERTAS: con un toque (o respondiendo SI) queda anotado — y si en algún momento quiere dejar de recibirlas, escribe BASTA, cuando quiera. Ningún paso extra, ninguna suscripción rara: queda anotado con su consentimiento real, dentro de la misma conversación que ya estaba teniendo con vos. Después, cuando tengas una oferta puntual, le escribís al sistema una sola vez y llega a todos los que dijeron que sí — al instante. Antes de que salga, el sistema te muestra cómo queda la oferta y la manda recién cuando respondés SI.",
+  "en": "When a new customer writes to you for the first time, the welcome message that already arrives includes the YES, I WANT OFFERS button: with one tap (or replying YES) they sign up — and if they ever want to stop receiving them, they write STOP, whenever they want. No extra steps, no weird subscription: they sign up with their real consent, within the same conversation they were already having with you. Later, when you have a specific offer, you write to the system once and it reaches everyone who said yes — instantly. Before it goes out, the system shows you how the offer looks and sends it only when you reply YES."
  },
  "h3a9d5d29": {
   "es": "Si el cliente califica bien (4 o 5), el sistema le pide automáticamente que deje una reseña en Google, con el link directo.",
@@ -1318,6 +1334,10 @@
  "h416b6b19": {
   "es": "Ingresos recuperados de clientes que ya te conocían, sin gastar un peso en publicidad para atraerlos de nuevo.",
   "en": "Revenue recovered from clients who already knew you, without spending a penny on ads to attract them again."
+ },
+ "h416bf3ab": {
+  "es": "Si ningún otro módulo pudo resolver la consulta, entra Abril, la vendedora con Inteligencia Artificial: atiende, informa sobre productos, recuerda lo que el cliente venía hablando, toma pedidos y te avisa con el total, calculado con tus precios reales y tus descuentos por cantidad. Cada pedido queda con su número y lo ves en tu panel. Si algo está agotado, le ofrece al cliente avisarle cuando vuelva (Módulo 29). Y si el cliente le habla por audio, le puede contestar con su propia voz, con el mismo mensaje por escrito abajo. Lo que no puede resolver, lo deriva al dueño. Y apenas se cierra el pedido, al cliente le llega solo el comprobante en PDF, con número, detalle y total.",
+  "en": "If no other module could solve the inquiry, Abril comes in, the sales agent with Artificial Intelligence: she attends, informs about products, remembers what the customer was talking about, takes orders and alerts you with the total, calculated with your real prices and your quantity discounts. Each order gets its number and you see it in your panel. If something is out of stock, she offers the customer to alert them when it's back (Module 29). And if the customer speaks to her by voice, she can answer with her own voice, with the same message in writing below. What she can't solve, she forwards to the owner. And as soon as the order closes, the customer only receives the PDF receipt, with number, details and total."
  },
  "h419a1a4c": {
   "es": "Alerta de lead frío por WhatsApp",
@@ -1926,6 +1946,10 @@
  "h5c89c6d5": {
   "es": "❌ El dueño no sabe cómo viene la semana hasta que ya es tarde.",
   "en": "❌ The owner doesn't know how the week is going until it's too late."
+ },
+ "h5c969d32": {
+  "es": "El Módulo 21 de Alertas Webs resuelve esto con una decisión simple: vos elegís, contacto por contacto, a quién saludar y con qué beneficio — nunca es una activación general para todos. El día anterior el sistema te avisa quién cumple y te pide el mensaje, con el beneficio que quieras ofrecer; el día del cumpleaños lo manda solo por WhatsApp. Y no hace falta cargar las fechas una por una: subís tu lista de clientes en Excel con el comando CARGAR CLIENTES y los cumpleaños quedan cargados de una vez.",
+  "en": "Module 21 of Alertas Webs solves this with a simple decision: you choose, contact by contact, who to greet and with what benefit — it's never a general activation for everyone. The day before the system alerts you who has a birthday and asks for the message, with the benefit you want to offer; on the birthday it sends it automatically by WhatsApp. And you don't need to load the dates one by one: you upload your client list in Excel with the LOAD CLIENTS command and the birthdays are loaded all at once."
  },
  "h5ce3f28b": {
   "es": "&#9940; Si dej&aacute;s de pagar la membres&iacute;a",
@@ -2639,6 +2663,10 @@
   "es": "<span style=\"font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);letter-spacing:.01em;line-height:1.15\">ELEGÍ TU RUBRO Y NIVEL</span>",
   "en": "<span style=\"font-weight:900;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--gold);letter-spacing:.01em;line-height:1.15\">CHOOSE YOUR INDUSTRY AND LEVEL</span>"
  },
+ "h77d0f6e1": {
+  "es": "El sistema entiende cada audio que manda un cliente, lo transcribe y le responde al instante, igual que si hubiera escrito. Y vos también le podés dar órdenes por audio, hablando normal: te muestra lo que entendió y lo hace recién cuando respondés SI.",
+  "en": "The system understands each audio a customer sends, transcribes it and responds instantly, just like if they had typed. And you can also give orders to the system by voice, speaking naturally: it shows you what it understood and does it only when you reply YES."
+ },
  "h78240898": {
   "es": "USD 200 pago &uacute;nico + USD 100/mes de membres&iacute;a (el primer mes es gratis, desde la entrega).",
   "en": "USD 200 one-time payment + USD 100/month membership (first month is free, from delivery)."
@@ -2682,6 +2710,10 @@
  "h7bda2536": {
   "es": "$99 USD, pago único",
   "en": "$99 USD, one-time payment"
+ },
+ "h7bf20a5a": {
+  "es": "La Inteligencia Artificial responde las preguntas frecuentes usando la información que cargaste sobre tu negocio. Si no sabe algo, te deriva la consulta a vos. Si cerrás por feriado o tenés un horario especial, lo avisás con un mensaje (CERRADO 24/12 al 26/12 por fiestas, o HORARIO 31/12 de 9 a 13) y la IA se lo informa a cada cliente que pregunta, sin ofrecer turnos ni entregas esos días.",
+  "en": "Artificial Intelligence answers frequently asked questions using the information you loaded about your business. If it doesn't know something, it forwards the inquiry to you. If you close for a holiday or have special hours, you alert with a message (CLOSED 12/24 to 12/26 for holidays, or HOURS 12/31 from 9 to 1 PM) and the AI informs each customer who asks, without offering appointments or deliveries those days."
  },
  "h7c6c96c9": {
   "es": "Hasta el día 20 no se corta nada: el primer atraso del año no tiene recargo, y después hay un cargo fijo (USD 5 hasta el día 20, USD 10 si pasás del 20). A los 30 días corridos sin pago se <strong>pausan las Alertas Webs</strong>, pero <strong>tu web sigue online</strong> y tus datos se conservan; los meses en pausa no se cobran. A otros 60 días se da la baja. Para reactivar, pagás lo adeudado hasta la pausa. <strong>El dominio es siempre tuyo</strong>: desde el segundo año su renovación la pagás vos y te la recordamos.",
@@ -2963,6 +2995,10 @@
   "es": "Confirmación de turno + lista de espera automática por WhatsApp",
   "en": "Appointment confirmation + automatic waitlist via WhatsApp"
  },
+ "h8c2c0df5": {
+  "es": "Después del servicio, se le pregunta automáticamente al cliente cómo le fue, con una calificación del 1 al 5. La nota queda guardada, entra en tu reporte semanal y, si es baja, te avisamos al instante. Y junto con la encuesta le llegan los cuidados para después del servicio que vos cargaste (por ejemplo, DESPUES Tintura No lavar el pelo por 48 horas).",
+  "en": "After the service, the customer is automatically asked how it went, with a rating from 1 to 5. The rating is saved, goes into your weekly report, and if it's low, we alert you instantly. And along with the survey they get the aftercare instructions for the service that you uploaded (for example, AFTER Hair Dye Do not wash hair for 48 hours)."
+ },
  "h8c586b79": {
   "es": "Módulo 06 de 30",
   "en": "Module 06 of 30"
@@ -2990,6 +3026,10 @@
  "h8cfcf525": {
   "es": "Un desconocido pregunta algo básico — precio, horario, si atendés tal día. Si no lo contestás rápido, elige al que sí responde. Esto contesta 24/7, con inteligencia artificial entrenada en la información real de tu negocio.",
   "en": "A stranger asks something basic — price, hours, if you're open that day. If you don't answer fast, they pick the one who does. This answers 24/7, with artificial intelligence trained on your business's real information."
+ },
+ "h8d249108": {
+  "es": "Abril, la vendedora con Inteligencia Artificial, atiende y vende las 24 horas: informa, recuerda lo que el cliente venía hablando, toma pedidos con el total calculado con tus precios y descuentos, y le puede contestar por audio con su propia voz. Cada pedido queda con su número en tu panel, y al cliente le llega solo el comprobante en PDF.",
+  "en": "Abril, the sales agent with Artificial Intelligence, attends and sells 24 hours: informs, remembers what the customer was talking about, takes orders with the total calculated with your prices and discounts, and can answer by voice with her own voice. Each order gets its number in your panel, and the customer only receives the PDF receipt."
  },
  "h8d35affd": {
   "es": "Ver sitio real completo →",
@@ -3751,6 +3791,10 @@
   "es": "Carrito multi-producto",
   "en": "Multi-product cart"
  },
+ "hae7bfbbb": {
+  "es": "El dueño elige a quién saludar. El día anterior el sistema le avisa quién cumple y le pide el mensaje, con el beneficio que quiera ofrecer; el día del cumpleaños lo manda solo, por WhatsApp. Los cumpleaños los cargás de una vez, con tu lista de clientes en Excel.",
+  "en": "The owner chooses who to greet. The day before the system alerts you who has a birthday and asks for the message, with the benefit you want to offer; on the birthday it sends it automatically, by WhatsApp. You load the birthdays all at once, with your client list in Excel."
+ },
  "haeaec01b": {
   "es": "<span class=\"t-ver\">Ver las 4 automatizaciones ▾</span><span class=\"t-ocultar\">Ocultar ▴</span>",
   "en": "<span class=\"t-ver\">View all 4 automations ▾</span><span class=\"t-ocultar\">Hide ▴</span>"
@@ -4214,6 +4258,10 @@
  "hc1fc6d04": {
   "es": "Actualización de precios",
   "en": "Price updates"
+ },
+ "hc21e6fb6": {
+  "es": "Tus clientes se anotan con un toque, en el botón &quot;SÍ, QUIERO OFERTAS&quot; que les llega con la bienvenida. Escribís la oferta una sola vez, la revisás y con un SI el sistema se la manda a todos los anotados — con su consentimiento real, sin spam. Quien no quiere recibir más, escribe BASTA.",
+  "en": "Your customers sign up with one tap, on the &quot;YES, I WANT OFFERS&quot; button that arrives with the welcome message. You write the offer once, review it and with a YES the system sends it to everyone who signed up — with their real consent, no spam. Whoever doesn't want to receive more, writes STOP."
  },
  "hc2624c2a": {
   "es": "Módulo 12 de 26",
@@ -4827,6 +4875,10 @@
   "es": "Módulo 28 · Llamada perdida a WhatsApp",
   "en": "Module 28 · Missed call to WhatsApp"
  },
+ "hde66d328": {
+  "es": "El cliente recibe recordatorio 2 horas antes y llega. Y si el servicio necesita preparación (venir en ayunas, traer estudios, no lavarse el pelo), el recordatorio le lleva tus indicaciones.",
+  "en": "The customer receives a reminder 2 hours before and shows up. And if the service needs preparation (fasting, bringing test results, not washing hair), the reminder includes your instructions."
+ },
  "hde8c9a4f": {
   "es": "🚀 Alertas Webs — 26 automatizaciones de WhatsApp incluidas",
   "en": "🚀 Alertas Webs — 26 WhatsApp automations included"
@@ -5439,6 +5491,14 @@
   "es": "ALERTAS WEB corren en servidores las 24 horas, los mantenemos, actualizamos y soportamos por vos. En Alertas Automáticas y Estratégica cuesta U$D 100/mes pagando anual, o U$D 115 mes a mes. En MOVI y Premium, U$D 120/mes anual o U$D 135 mes a mes. El precio no cambia con los años.",
   "en": "ALERTAS WEB runs on servers 24 hours a day, and we maintain, update and support it for you. On Alertas Automáticas and Estratégica it costs USD 100/month paid annually, or USD 115 month-to-month. On MOVI and Premium, USD 120/month annual or USD 135 month-to-month. The price doesn't change over the years."
  },
+ "hf97908e6": {
+  "es": "El Módulo 18 de Alertas Webs no reemplaza el audio — lo complementa. Cada audio que te llega por WhatsApp se transcribe automáticamente a texto, en segundos, y queda guardado junto al audio original. Podés escucharlo normal si querés, pero además siempre tenés el texto a mano: para repasarlo rápido, para buscarlo días después, o para que el propio sistema lo entienda y actúe — una cotización, una consulta de catálogo, cualquier otro módulo, exactamente igual que si el cliente lo hubiera escrito. Y también funciona al revés: vos le podés dar órdenes al sistema por audio, hablando normal (&quot;cobrale a Juan la cuota 2&quot;). Te muestra lo que escuchó y lo que entendió, y lo hace recién cuando respondés SI.",
+  "en": "Module 18 of Alertas Webs doesn't replace audio — it complements it. Each audio that arrives on WhatsApp is automatically transcribed to text, in seconds, and saved together with the original audio. You can listen to it normally if you want, but you always have the text on hand: to review it quickly, to find it days later, or for the system itself to understand it and act — a quote, a catalog inquiry, any other module, exactly like if the customer had typed it. And it also works the other way: you can give orders to the system by voice, speaking naturally (&quot;charge Juan for installment 2&quot;). It shows you what it heard and what it understood, and does it only when you reply YES."
+ },
+ "hf99fc9c9": {
+  "es": "2 o 3 horas después del turno, el cliente recibe una encuesta corta por WhatsApp para calificar de 1 a 5. La nota queda guardada, entra en tu reporte semanal y, si es baja, te avisamos al instante. Junto con la encuesta le llegan los cuidados para después del servicio que vos cargaste.",
+  "en": "2 or 3 hours after the appointment, the customer receives a short survey by WhatsApp to rate from 1 to 5. The rating is saved, goes into your weekly report, and if it's low, we alert you instantly. Along with the survey they get the aftercare instructions for the service that you uploaded."
+ },
  "hfa250013": {
   "es": "Vendedor IA 24/7 por WhatsApp (Abril)",
   "en": "24/7 AI Salesperson via WhatsApp (Abril)"
@@ -5550,6 +5610,10 @@
  "hfee6aa9e": {
   "es": "Apenas reserva, le llega la confirmación por WhatsApp. Antes del turno, le llega el recordatorio. Todo solo.",
   "en": "As soon as they book, they get the confirmation via WhatsApp. Before the appointment, they get the reminder. All automatic."
+ },
+ "hff08faee": {
+  "es": "Dos horas antes del turno, el sistema le manda automáticamente un recordatorio al cliente. Y si el servicio necesita preparación, cargás tus indicaciones una sola vez (por ejemplo, escribís ANTES Limpieza dental Venir sin comer 2 horas antes) y van solas dentro de cada recordatorio.",
+  "en": "2 hours before the appointment, the system automatically sends a reminder to the customer. And if the service needs preparation, you load your instructions once (for example, you type BEFORE Dental Cleaning Come without eating 2 hours before) and they go automatically in each reminder."
  },
  "hff217435": {
   "es": "Ver c&oacute;mo funciona &rarr;",
