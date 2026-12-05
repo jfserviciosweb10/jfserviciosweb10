@@ -2139,6 +2139,10 @@
   "es": "<strong>Lo que ganás:</strong> Ningún cliente se queda esperando por mandar un audio: recibe respuesta igual de rápida que el que escribe, y el sistema actúa sobre lo que dijo (precio, turno, pedido) como con cualquier mensaje escrito.",
   "en": "<strong>What you gain:</strong> No customer waits around sending an audio: they get a response just as fast as someone who types, and the system acts on what they said (price, appointment, order) like any written message."
  },
+ "h63501e61": {
+  "es": "Botón de arrepentimiento",
+  "en": "Regret Button"
+ },
  "h6358e1c1": {
   "es": "✅ Entrega en 3-5 días hábiles · 1 revisión · Garantía de correcciones: 7 días",
   "en": "✅ Delivery in 3-5 business days · 1 revision · Corrections guarantee: 7 days"
@@ -3270,6 +3274,10 @@
  "h981228ff": {
   "es": "El audio queda solo grabado — si no lo escuchás en el momento, se pierde entre los mensajes del día, y no hay forma de buscarlo después.",
   "en": "The audio only stays recorded — if you don't listen to it right then, it gets lost among the day's messages, and there's no way to find it later."
+ },
+ "h987d3c5b": {
+  "es": "<a href=\"#\" onclick=\"openTyC();return false\">Términos y Condiciones</a> <a href=\"privacidad.html\">Privacidad</a>",
+  "en": "<a href=\"#\" onclick=\"openTyC();return false\">Terms and Conditions</a>\n      <a href=\"privacidad.html\">Privacy</a>"
  },
  "h98b3c5d3": {
   "es": "Esto que acabás de leer no es una promesa: es el Módulo 03 — Recordatorio 2 horas antes funcionando hoy, en producción real. Nuestro objetivo no es venderte una automatización — es que factures más.",
@@ -5522,6 +5530,10 @@
  "hfb5c5450": {
   "es": "El cumpleaños de un cliente pasa desapercibido, o el dueño arriesga un saludo forzado con quien no corresponde.",
   "en": "A customer's birthday goes unnoticed, or the owner risks an awkward greeting with the wrong person."
+ },
+ "hfb61f59e": {
+  "es": "Botón de baja de servicios",
+  "en": "Service Cancellation Button"
  },
  "hfb86383e": {
   "es": "<strong>Lo que ganás:</strong> Información real y constante sobre la calidad percibida, sin encuestas manuales ni pedir feedback cara a cara.",
