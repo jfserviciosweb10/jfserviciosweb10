@@ -25,6 +25,9 @@ jobs:
       - name: Reconstruir FAQ
         run: node build-faq.js
 
+      - name: Actualizar sitemap
+        run: node build-sitemap.js
+
       # Traducción automática al inglés de lo que se acaba de regenerar.
       # Si falla (ej. sin crédito en la API) NO frena la publicación: el sitio
       # queda en español y el bot diario lo reintenta.
@@ -44,7 +47,7 @@ jobs:
         run: |
           git config user.name "JF Bot"
           git config user.email "bot@jfserviciosweb.com"
-          git add blog/ index.html i18n/
+          git add blog/ index.html i18n/ sitemap.xml
           git diff --quiet && git diff --staged --quiet || git commit -m "Actualizar blog y FAQ desde Sveltia + traducción EN [auto]"
           git pull --rebase || true
           git push || echo "Nada para pushear"

@@ -1,0 +1,31 @@
+name: Actualizar sitemap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'blog/*.html'
+      - '*.html'
+  workflow_dispatch:
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Armar sitemap.xml
+        run: node build-sitemap.js
+
+      - name: Commitear si cambio
+        run: |
+          git config user.name "JF Bot"
+          git config user.email "bot@jfserviciosweb.com"
+          git add sitemap.xml
+          git diff --staged --quiet || git commit -m "Actualizar sitemap [auto]"
+          git pull --rebase || true
+          git push || echo "Nada para pushear"
+
+permissions:
+  contents: write
