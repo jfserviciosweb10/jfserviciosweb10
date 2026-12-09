@@ -1199,6 +1199,10 @@
   "es": "<span class=\"ci\">✓</span><span>USD 120/mes anual o 135 mes a mes (MOVI y Premium)</span>",
   "en": "<span class=\"ci\">✓</span><span>USD 120/month annual or 135 month-to-month (MOVI and Premium)</span>"
  },
+ "h3844129e": {
+  "es": "Entrás a <strong>tuweb.com/panel</strong> (tu dirección + /panel) con la contraseña que te damos al entregar. Lo abrís desde el navegador y, en JFWEB_MOVI y Premium, también lo instalás en el celular como una app. Si olvidás la contraseña, la recuperás desde la misma pantalla.",
+  "en": "You access <strong>yourwebsite.com/panel</strong> (your address + /panel) with the password we provide when we deliver. You open it from your browser and, in JFWEB_MOVI and Premium, you also install it on your phone as an app. If you forget the password, you can recover it from the same screen."
+ },
  "h387f4a41": {
   "es": "Un saludo de cumpleaños genuino fortalece la relación con un cliente — pero mandarlo a mano requiere acordarse de la fecha, y mandarlo a ciegas (a cualquiera, sin criterio) puede generar un gesto forzado con alguien con quien la relación no es tan cercana. El resultado, en la práctica, es que casi nadie termina saludando a nadie.",
   "en": "A genuine birthday greeting strengthens your relationship with a customer — but sending it by hand requires remembering the date, and sending it blindly (to anyone, without criteria) can create an awkward gesture with someone you're not that close to. The result, in practice, is that almost no one ends up greeting anyone."
@@ -1366,6 +1370,10 @@
  "h416bf3ab": {
   "es": "Si ningún otro módulo pudo resolver la consulta, entra Abril, la vendedora con Inteligencia Artificial: atiende, informa sobre productos, recuerda lo que el cliente venía hablando, toma pedidos y te avisa con el total, calculado con tus precios reales y tus descuentos por cantidad. Cada pedido queda con su número y lo ves en tu panel. Si algo está agotado, le ofrece al cliente avisarle cuando vuelva (Módulo 29). Y si el cliente le habla por audio, le puede contestar con su propia voz, con el mismo mensaje por escrito abajo. Lo que no puede resolver, lo deriva al dueño. Y apenas se cierra el pedido, al cliente le llega solo el comprobante en PDF, con número, detalle y total.",
   "en": "If no other module could solve the inquiry, Abril comes in, the sales agent with Artificial Intelligence: she attends, informs about products, remembers what the customer was talking about, takes orders and alerts you with the total, calculated with your real prices and your quantity discounts. Each order gets its number and you see it in your panel. If something is out of stock, she offers the customer to alert them when it's back (Module 29). And if the customer speaks to her by voice, she can answer with her own voice, with the same message in writing below. What she can't solve, she forwards to the owner. And as soon as the order closes, the customer only receives the PDF receipt, with number, details and total."
+ },
+ "h4179f8c7": {
+  "es": "Si tenés web con nosotros, entrás a <strong>tuweb.com/admin</strong> (tu dirección + /admin) con tu usuario de GitHub, que preparamos con vos al entregar la web. Entrá desde una ventana normal (no incógnito) y permití las ventanas emergentes. Editás, guardás y en 1 minuto está publicado.",
+  "en": "If you have a website with us, you access <strong>yourwebsite.com/admin</strong> (your address + /admin) with your GitHub username, which we set up with you when we delivered the website. Enter from a regular window (not incognito) and allow pop-ups. Edit, save, and it's published in 1 minute."
  },
  "h419a1a4c": {
   "es": "Alerta de lead frío por WhatsApp",
@@ -2095,6 +2103,10 @@
   "es": "Navegación",
   "en": "Navigation"
  },
+ "h60f205cf": {
+  "es": "<span>¿Cómo entro al Panel de WhatsApp?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>How do I access the WhatsApp Panel?</span><span class=\"faq-arrow\">↓</span>"
+ },
  "h60f7ba8a": {
   "es": "Respuestas automáticas a preguntas frecuentes antes de derivar al profesional.",
   "en": "Automatic replies to frequently asked questions before referring to the professional."
@@ -2222,6 +2234,10 @@
  "h6501d41a": {
   "es": "Plataforma tradicional",
   "en": "Traditional platform"
+ },
+ "h6523d103": {
+  "es": "El pago de la membresía vence el día 10 de cada mes (o el hábil siguiente). A los 30 días corridos sin pago se pausan las automatizaciones de Alertas Webs; tu web sigue online, tus datos se conservan y tu dominio es siempre tuyo.<br>Si querés reactivar, pagás desde ese momento más el mes adeudado. O sea, te cobramos lo que usaste, nada más. Si decidís cancelar, contanos por qué: nos ayuda a mejorar. Más detalle en Reglas claras.",
+  "en": "Your membership payment is due on the 10th of each month (or the next business day). After 30 consecutive days without payment, Alertas Webs automations are paused; your website remains online, your data is preserved, and your domain is always yours.<br>If you want to reactivate, you pay from that moment plus the outstanding month. In other words, we charge you only for what you used. If you decide to cancel, let us know why: it helps us improve. More details in Clear Rules."
  },
  "h65467f2d": {
   "es": "El sistema avisa automáticamente los vencimientos próximos con anticipación escalonada. Cuando el cliente paga, el dueño lo registra con un mensaje y el sistema calcula solo el próximo vencimiento.",
@@ -3214,6 +3230,10 @@
  "h920b07b4": {
   "es": "✅ Si no vuelve a escribir, el dueño se entera a tiempo para ofrecerle algo y cerrar. Y si a las 48hs tampoco hubo respuesta, el sistema avisa una segunda vez — más corto, última chance antes de soltarlo.",
   "en": "✅ If they don't write again, the owner finds out in time to offer them something and close. And if there's still no answer after 48 hrs, the system alerts you a second time — shorter, last chance before letting go."
+ },
+ "h922ec730": {
+  "es": "No es nada complicado: está pensado para quienes no saben de tecnología. Al entregarte tu web te damos un <strong>PDF con todas las instrucciones</strong> que podés necesitar para entender y usar el sistema.",
+  "en": "It's not complicated at all: it's designed for those with no tech knowledge. When we deliver your website, we give you a <strong>PDF with all the instructions</strong> you might need to understand and use the system."
  },
  "h9295f0d8": {
   "es": "Ventas que hoy se enfrían solas, recuperadas con hasta dos empujones a tiempo — sin sonar desesperado, sin perseguir al cliente.",
@@ -4599,6 +4619,10 @@
   "es": "Lo que ganás",
   "en": "What you gain"
  },
+ "hce9d1ecf": {
+  "es": "<span>¿Cómo entro al Panel de Contenidos?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>How do I access the Content Panel?</span><span class=\"faq-arrow\">↓</span>"
+ },
  "hcea63a80": {
   "es": "<a href=\"como-cerrar-mas-presupuestos-con-seguimiento-automatico.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 08 — Seguimiento de cotización</a> <a href=\"como-recuperar-clientes-inactivos-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 07 — Recuperación de Clientes Dormidos</a> <a href=\"recuperacion-de-carrito-automatica-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 20 — Recuperación de carrito</a>",
   "en": "<a href=\"como-cerrar-mas-presupuestos-con-seguimiento-automatico.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 08 — Quote Follow-up</a>\n      <a href=\"como-recuperar-clientes-inactivos-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 07 — Inactive Customer Recovery</a>\n      <a href=\"recuperacion-de-carrito-automatica-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 20 — Cart Recovery</a>"
@@ -4806,6 +4830,10 @@
  "hd8a53e1f": {
   "es": "Contacto",
   "en": "Contact"
+ },
+ "hd8c24b9d": {
+  "es": "Sí. Todos los sitios incluyen optimización técnica completa para buscadores desde el día 1. Posicionarse en Google lleva tiempo (aproximadamente 6 meses, sin prometer un puesto exacto), pero tu web va a estar técnicamente lista para que Google la encuentre e indexe desde el primer día.",
+  "en": "Yes. All websites include complete technical SEO optimization from day 1. Ranking on Google takes time (approximately 6 months, without promising an exact position), but your website will be technically ready for Google to find and index it from day one."
  },
  "hd8e92bbb": {
   "es": "<a href=\"../\" style=\"color:var(--t3)\">Inicio</a> › <a href=\"./\" style=\"color:var(--t3)\">Blog</a> › <span style=\"color:var(--t2)\">Generador de contenido para redes</span>",
