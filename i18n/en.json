@@ -323,6 +323,10 @@
   "es": "No hace falta que sepas de tecnolog&iacute;a. Elegí la frase que te represente y te mostramos lo que corresponde.",
   "en": "You don't need to know about technology. Pick the phrase that represents you and we'll show you what you need."
  },
+ "h117a1159": {
+  "es": "Hay dos tipos de costos:<br><strong>1) Único</strong>, por la producción del Nivel elegido:<br>• Alertas Automáticas U$D 200: sin web o con la tuya<br>• Estratégica U$D 250: web para PC<br>• JFWEB_MOVI U$D 300: web para el celular<br>• Premium U$D 400: PC y celular<br><strong>2) Membresía mensual</strong>: ALERTAS WEBS corren en servidores las 24 horas, los mantenemos, actualizamos y soportamos para vos.<br>• Alertas Automáticas y Estratégica: U$D 100 programado o 115 mes a mes.<br>• JFWEB_MOVI y Premium: U$D 120 programado o 135 mes a mes.<br>El precio no cambia con los años.<br>Tienda online U$D 99: opcional (sin costos sobre tus ventas).<br>Precios en dólares; el tipo de cambio se acuerda en cada pago.",
+  "en": "There are two types of costs:<br><strong>1) One-time payment</strong>, for the production of your chosen level:<br>• Alertas Automáticas USD 200: without a website or with yours<br>• Estratégica USD 250: website for PC<br>• JFWEB_MOVI USD 300: website for mobile<br>• Premium USD 400: PC and mobile<br><strong>2) Monthly membership</strong>: ALERTAS WEBS run on servers 24/7, we maintain them, update them and provide support for you.<br>• Alertas Automáticas and Estratégica: USD 100 annual plan or USD 115 month to month.<br>• JFWEB_MOVI and Premium: USD 120 annual plan or USD 135 month to month.<br>The price doesn't change over the years.<br>Digital Store USD 99: optional (no commission on your sales).<br>Prices in USD; the exchange rate is agreed upon at each payment."
+ },
  "h11902418": {
   "es": "<a href=\"https://api.whatsapp.com/send?phone=5493496593581&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Rese%C3%B1as%20Google%20de%20Alertas Webs%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Demo gratuita</a>",
   "en": "<a href=\"https://api.whatsapp.com/send?phone=5493496593581&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Rese%C3%B1as%20Google%20de%20Alertas Webs%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Free demo</a>"
@@ -402,6 +406,10 @@
  "h1440e62c": {
   "es": "<span>¿Cuánto demora la entrega?</span><span class=\"faq-arrow\">↓</span>",
   "en": "<span>How long does delivery take?</span><span class=\"faq-arrow\">↓</span>"
+ },
+ "h147579b7": {
+  "es": "<span>¿Qué tipos de costos tienen?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>What types of costs are there?</span><span class=\"faq-arrow\">↓</span>"
  },
  "h147cc574": {
   "es": "USD 400 pago &uacute;nico + USD 120/mes de membres&iacute;a (el primer mes es gratis).",
@@ -526,6 +534,10 @@
  "h19431d75": {
   "es": "12 de los 26 módulos de Alerta-Web están conectados directo a conseguirte clientes nuevos. Los otros 14 lo hacen de forma indirecta — construyendo la reputación que hace que te recomienden. Entre los 26, no es un capricho tecnológico: es una máquina de captar y sostener gente que hoy se te está yendo a la competencia por no responder a tiempo.",
   "en": "12 of the 26 modules in Alertas Web are connected directly to getting you new customers. The other 14 do it indirectly — building the reputation that makes people recommend you. Among all 26, it's not a technological whim: it's a machine to capture and keep people who are going to the competition today just because you don't respond in time."
+ },
+ "h1957bb29": {
+  "es": "En todos los planes te pasamos un cuestionario para conocer tus datos y gustos, y desde que los recibimos completos, depende del plan: la Demo-Prueba gratis, dentro de las 48 horas; Estratégica, Premium y JFWEB_MOVI, en 3-5 días hábiles; Alertas Automáticas, en 48-96 horas.",
+  "en": "With all plans we send you a questionnaire to learn about your information and preferences, and from the moment we receive it complete, it depends on the plan: the free demo trial within 48 hours; Estratégica, Premium and JFWEB_MOVI, in 3-5 business days; Alertas Automáticas, in 48-96 hours."
  },
  "h1982f58e": {
   "es": "El costo de un community manager, sin pagar un community manager.",
@@ -666,6 +678,10 @@
  "h1e1c9def": {
   "es": "<a href=\"../\" style=\"color:var(--t3)\">Inicio</a> › <a href=\"./\" style=\"color:var(--t3)\">Blog</a> › <span style=\"color:var(--t2)\">Recuperación de consulta sin cierre</span>",
   "en": "<a href=\"../\" style=\"color:var(--t3)\">Home</a> › <a href=\"./\" style=\"color:var(--t3)\">Blog</a> › <span style=\"color:var(--t2)\">Inquiry Recovery Without Closing</span>"
+ },
+ "h1e2ebcf3": {
+  "es": "El pago de la membresía vence el día 10 de cada mes (o el hábil siguiente). A los 30 días corridos sin pago se pausan las automatizaciones de Alertas Webs; tu web sigue online, tus datos se conservan y tu dominio es siempre tuyo.<br>Si querés reactivar, pagás desde ese momento más el mes adeudado. Si decidís cancelar, contanos por qué: nos ayuda a mejorar. Más detalle en Reglas claras.",
+  "en": "Membership payment is due on the 10th of each month (or the next business day). After 30 consecutive days without payment, Alertas Webs automations are paused; your website stays online, your data is preserved and your domain is always yours.<br>If you want to reactivate, you pay from that moment plus the month owed. If you decide to cancel, let us know why: it helps us improve. More details in Clear Rules."
  },
  "h1edec188": {
   "es": "Alguien pregunta precio, ve el número, y se queda callado. No dice que no — simplemente desaparece. Sin seguimiento, esa consulta se enfría sola y nunca sabés si era una venta real que se te escapó, o alguien que solo miraba. La mayoría de las veces, con hasta dos empujones a tiempo, esa venta sí se podía cerrar.",
@@ -826,6 +842,10 @@
  "h25e2e0d6": {
   "es": "❌ Antes (sin el sistema)",
   "en": "❌ Before (without the system)"
+ },
+ "h2605915a": {
+  "es": "50% al empezar y 50% al aprobar, por <strong>transferencia</strong>. Si pagás con tarjeta o billetera digital, la comisión corre por tu cuenta. Te damos un <strong>código único de pago</strong> para poner en el concepto, y te hacemos la factura.",
+  "en": "50% when you start and 50% when approved, by <strong>bank transfer</strong>. If you pay with card or digital wallet, the commission is on you. We give you a <strong>unique payment code</strong> to put in the description, and we provide you with an invoice."
  },
  "h266f3148": {
   "es": "❌ Cargar el catálogo producto por producto lleva horas, y mientras tanto el sistema no puede contestar precios ni tomar pedidos.",
@@ -1846,6 +1866,10 @@
  "h5929fbcf": {
   "es": "Módulo 14 de 30 · Alertas Webs",
   "en": "Module 14 of 30 · Alertas Webs"
+ },
+ "h5943527e": {
+  "es": "• Demo-Prueba gratis de 7 días.<br>• El primer mes disfrutás de las 30 automatizaciones sin cargo.<br>• Después de abonar 12 meses de membresía te devolvemos el 50% de lo que pagaste por la producción de tu web (una sola vez).<br>• Dominio a tu nombre, gratis el primer año (lo compramos nosotros al empezar). Desde el 2.º año lo pagás vos (~U$D 12 al año) y te avisamos 30 y 7 días antes.<br>• Hosting y SSL sin costo.<br>• Podés cancelar cuando quieras: avisanos hasta el día 10 de cada mes y se hace efectivo al mes siguiente. Si no avisás y te atrasás, para volver a usar el sistema pagás el mes que usaste.",
+  "en": "• Free 7-day demo trial.<br>• Your first month you enjoy all 30 automations at no charge.<br>• After paying for 12 months of membership, we refund 50% of what you paid for your website production (one-time only).<br>• Domain in your name, free for the first year (we purchase it when we start). From the 2nd year onwards you pay for it (~USD 12 per year) and we notify you 30 and 7 days before.<br>• Hosting and SSL at no cost.<br>• You can cancel anytime: let us know by the 10th of each month and it takes effect the following month. If you don't notify us and fall behind on payments, to use the system again you'll pay for the month you used."
  },
  "h59730001": {
   "es": "¿Qué te está costando plata hoy?",
@@ -3147,9 +3171,17 @@
   "es": "<a href=\"#faq\">FAQ</a>",
   "en": "<a href=\"#faq\">FAQ</a>"
  },
+ "h9147a858": {
+  "es": "<span>¿Cómo se paga?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>How do you pay?</span><span class=\"faq-arrow\">↓</span>"
+ },
  "h914f11bc": {
   "es": "<span class=\"usd\">$</span>250<span class=\"usd\">USD</span>",
   "en": "<span class=\"usd\">$</span>250<span class=\"usd\">USD</span>"
+ },
+ "h918e59b6": {
+  "es": "No es necesario.",
+  "en": "It's not necessary."
  },
  "h919afaee": {
   "es": "❌ El cliente espera horas una respuesta y se va con la competencia.",
@@ -3511,6 +3543,10 @@
   "es": "<a href=\"../#preview-webs\">Ejemplos reales</a>",
   "en": "<a href=\"../#preview-webs\">Real examples</a>"
  },
+ "ha1d6278f": {
+  "es": "Al entregarte tu web te damos un <strong>PDF con todas las instrucciones</strong> que podés necesitar para entender y usar el sistema.",
+  "en": "When we deliver your website we give you a <strong>PDF with all the instructions</strong> you may need to understand and use the system."
+ },
  "ha1e0537c": {
   "es": "<span class=\"ci\">📱</span><span>La <strong>integración con WhatsApp</strong> — la configuración y los conectores de Alertas Web</span>",
   "en": "<span class=\"ci\">📱</span><span>The <strong>WhatsApp integration</strong> — the configuration and connectors of Alertas Web</span>"
@@ -3654,6 +3690,10 @@
  "ha7c42e14": {
   "es": "✅ La Inteligencia Artificial responde al instante, a toda hora. Si cerrás por feriado o tenés un horario especial, lo avisás con un mensaje y la IA se lo informa a cada cliente que pregunta, sin ofrecer turnos ni entregas esos días.",
   "en": "✅ Artificial Intelligence responds instantly, 24/7. If you're closed for a holiday or have special hours, you post a message and the AI informs each customer who asks, without offering appointments or deliveries those days."
+ },
+ "ha831d006": {
+  "es": "<span>¿Cómo aprendo a usar el sistema?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>How do I learn to use the system?</span><span class=\"faq-arrow\">↓</span>"
  },
  "ha8b927ec": {
   "es": "&#127760; Dominio",
@@ -3975,6 +4015,10 @@
   "es": "¿Qué porcentaje creés que no llegás a responder a tiempo (o no respondés)?",
   "en": "What percentage do you think you don't manage to answer in time (or don't answer at all)?"
  },
+ "hb4ee1ffd": {
+  "es": "Sí. Desde el Panel de Contenidos, en tu navegador, cambiás títulos, textos, horarios, precios de servicios, mail, dirección, logo y foto de portada, sin tocar código ni depender de nadie. Los teléfonos y el WhatsApp los cargamos nosotros, para que nunca se rompa un contacto.",
+  "en": "Yes. From the Content Panel, in your browser, you change titles, texts, schedules, service prices, email, address, logo and cover photo, without touching code or depending on anyone. We load the phones and WhatsApp so a contact never breaks."
+ },
  "hb4f174c0": {
   "es": "✅ El sistema responde solo con precio y stock al instante — y si quedan pocas unidades, se lo dice de una, en el mismo mensaje.",
   "en": "✅ The system replies on its own with price and stock instantly — and if only a few units are left, it says so right away, in the same message."
@@ -4006,6 +4050,10 @@
  "hb64857d5": {
   "es": "<span class=\"usd\">$</span>400<span class=\"usd\">USD</span>",
   "en": "<span class=\"usd\">$</span>400<span class=\"usd\">USD</span>"
+ },
+ "hb6537caf": {
+  "es": "<span>¿Qué beneficios obtengo al sumarme a JF Servicios Web?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>What benefits do I get by joining JF Servicios Web?</span><span class=\"faq-arrow\">↓</span>"
  },
  "hb67acbe7": {
   "es": "Módulo 02 de 26 · Alerta-Web",
@@ -4507,6 +4555,10 @@
   "es": "Módulo 04 de 26",
   "en": "Module 04 of 26"
  },
+ "hcc7cbf4e": {
+  "es": "Escribinos por WhatsApp y Abril te guía hasta tu nivel.<br><br>📱 WhatsApp: tocá el botón verde<br>📧 Email: info@jfserviciosweb.com<br>🌐 jfserviciosweb.com",
+  "en": "Write us on WhatsApp and Abril will guide you to your level.<br><br>📱 WhatsApp: tap the green button<br>📧 Email: info@jfserviciosweb.com<br>🌐 jfserviciosweb.com"
+ },
  "hcc8d49c1": {
   "es": "Todos tienen todos los módulos.",
   "en": "All levels include all modules."
@@ -4658,6 +4710,10 @@
  "hd3b78644": {
   "es": "Más reseñas reales en Google significa mejor posición en el mapa y en la búsqueda local — eso es gente nueva encontrándote sola, sin que gastes en publicidad.",
   "en": "More real reviews on Google means better position on the map and local search — that's new people finding you on their own, without you spending on ads."
+ },
+ "hd3ed82f8": {
+  "es": "<span>¿Debo aprender algo especial para ser cliente de JF Servicios Web?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>Do I need to learn anything special to be a JF Servicios Web client?</span><span class=\"faq-arrow\">↓</span>"
  },
  "hd42e7e58": {
   "es": "<img src=\"img/whatsapp-flotante.webp\" width=\"16\" height=\"16\" alt=\"WA\" style=\"display:inline;vertical-align:middle;border-radius:3px;margin-right:4px\"> <a href=\"https://api.whatsapp.com/send?phone=5493496462821\" target=\"_blank\" rel=\"noopener noreferrer\">Escribinos por WhatsApp</a><br> ✉️ <a href=\"mailto:info@jfserviciosweb.com\">info@jfserviciosweb.com</a><br> <img src=\"img/instagram.webp\" width=\"16\" height=\"16\" alt=\"IG\" style=\"display:inline;vertical-align:middle;margin-right:4px\"> <a href=\"https://www.instagram.com/jfserviciosweb/\" target=\"_blank\" rel=\"noopener noreferrer\">@jfserviciosweb</a><br> 📍 Esperanza, Santa Fe, Argentina",
@@ -4991,6 +5047,10 @@
   "es": "Cuando el negocio anda bien, los chats se acumulan — y ahí es exactamente cuando más plata se pierde. Un cliente que preguntó por algo caro queda esperando respuesta, se enfría, y termina resolviéndolo con la competencia, mientras ese mensaje sigue ahí, sin contestar, tapado por diez chats más nuevos.",
   "en": "When business is booming, chats pile up — and that's exactly when you lose the most money. A customer who asked about something expensive is left waiting for a response, gets cold, and ends up solving it with the competition, while that message sits there unanswered, buried under ten newer chats."
  },
+ "he3162d72": {
+  "es": "JF Servicios Web es una empresa especializada en generación de webs estáticas: veloces, seguras, con SEO total fusionado, que integra un sistema creado por nosotros llamado ALERTAS WEBS que intercomunica tu web con tu celular las 24 horas a través de WhatsApp, aunque tengas tu celular o computadora apagados.<br>Consta de <strong>30 automatizaciones</strong>: atiende, da turnos, responde, agenda, vende, cobra y te avisa, y muchas más... Viene en <strong>todos los niveles</strong>.",
+  "en": "JF Servicios Web is a company specialized in generating static websites: fast, secure, with full SEO integration, featuring a system we created called ALERTAS WEBS that keeps your website and cell phone interconnected 24/7 through WhatsApp, even if your phone or computer are turned off.<br>It includes <strong>30 automations</strong>: answer calls, schedule appointments, respond, book, sell, charge, notify you, and much more... It comes in <strong>all levels</strong>."
+ },
  "he36c4ab4": {
   "es": "🎨 Identidad de marca completa + logo profesional",
   "en": "🎨 Complete brand identity + professional logo"
@@ -5086,6 +5146,10 @@
  "he81179fe": {
   "es": "🚀 <strong>ALERTAS WEB incluido</strong> — automatización WhatsApp completa con Panel del Dueño",
   "en": "🚀 <strong>ALERTAS WEB included</strong> — complete WhatsApp automation with WhatsApp Panel"
+ },
+ "he839cd2e": {
+  "es": "Sí. Tenés 7 días desde la entrega para reportar correcciones técnicas y ajustes sobre lo acordado. La garantía consiste en reparar, no en devolver el dinero.<br>El 50% inicial no se reintegra una vez iniciada la producción, sin perjuicio de los derechos que la ley te reconozca.",
+  "en": "Yes. You have 7 days from delivery to report technical corrections and adjustments on what was agreed. The warranty consists of repairs, not refunds.<br>The initial 50% is not refunded once production has started, without prejudice to the rights recognized by law."
  },
  "he83aabac": {
   "es": "❌ Cancelan a último momento, el horario queda vacío y esa hora no se factura.",
