@@ -595,6 +595,18 @@ window.addEventListener('orientationchange', setVH);
     <!-- ═══ MENSAJES ═══ -->
     <div class="section" id="sec-mensajes">
       <div class="card">
+        <div class="card-title">Preguntas de Abril <span class="sub" id="preg-count">—</span></div>
+        <div id="preg-sin-bloque" style="display:none">
+          <div class="sec-label amarillo">Abril no supo contestar</div>
+          <div id="preg-sin-lista"></div>
+          <hr class="sep">
+        </div>
+        <div class="sec-label verde">Lo que Abril ya sabe</div>
+        <div id="preg-lista"></div>
+        <button class="btn filled" onclick="abrirEditar('preguntaNueva','nueva')"><i class="ti ti-plus"></i> Enseñarle una pregunta</button>
+        <div style="font-size:11px;color:var(--gris-txt);margin-top:8px">Cuando un cliente pregunte algo parecido, Abril contesta sola con tu respuesta.</div>
+      </div>
+      <div class="card">
         <div class="card-title">Log Alertas Webs <span class="sub" id="log-count">cargando...</span></div>
         <div id="log-lista"></div>
       </div>
@@ -641,6 +653,7 @@ window.addEventListener('orientationchange', setVH);
     <button class="nav-btn" onclick="nav('mensajes')" data-tab="mensajes">
       <i class="ti ti-message-2"></i>
       <span>Mensajes</span>
+      <span class="nav-badge amarillo" id="badge-mensajes" style="display:none"></span>
     </button>
   </div>
 
@@ -894,6 +907,7 @@ function renderTodo() {
   renderVencimientos();
   renderStock();
   renderLog();
+  renderPreguntas();
   renderConversaciones();
   renderPosts();
   renderModulos();
@@ -1386,6 +1400,34 @@ const EDITABLES = {
       { k: 'proveedor', label: 'Proveedor',         tipo: 'text',   val: x => x.proveedor === '—' ? '' : x.proveedor }
     ],
     nombre: x => x.nombre || 'este producto'
+  },
+  // 09/12/2026 PREGUNTAS DE ABRIL
+  pregunta: {
+    titulo: 'Editar pregunta', accion: 'guardarPregunta', borrar: 'borrarPregunta',
+    lista: () => DATA.preguntas || [],
+    campos: [
+      { k: 'pregunta',  label: 'Pregunta del cliente', tipo: 'text',     val: x => x.pregunta || '' },
+      { k: 'respuesta', label: 'Respuesta de Abril',   tipo: 'textarea', val: x => x.respuesta || '' }
+    ],
+    nombre: x => x.pregunta || 'esta pregunta'
+  },
+  preguntaNueva: {
+    titulo: 'Enseñarle una pregunta a Abril', accion: 'guardarPregunta',
+    lista: () => [{ id: 'nueva', pregunta: '', respuesta: '' }],
+    campos: [
+      { k: 'pregunta',  label: 'Pregunta (como la haría un cliente)', tipo: 'text',     val: x => '' },
+      { k: 'respuesta', label: 'Respuesta',                           tipo: 'textarea', val: x => '' }
+    ],
+    nombre: x => 'nueva'
+  },
+  sinresp: {
+    titulo: 'Contestar lo que Abril no supo', accion: 'responderPregunta',
+    lista: () => DATA.sin_respuesta || [],
+    campos: [
+      { k: 'pregunta',  label: 'Pregunta (podés ajustarla)', tipo: 'text',     val: x => x.texto || '' },
+      { k: 'respuesta', label: 'Tu respuesta',               tipo: 'textarea', val: x => '' }
+    ],
+    nombre: x => x.texto || 'esta pregunta'
   }
 };
 let EDITANDO = null;
@@ -1398,7 +1440,9 @@ function abrirEditar(tipo, id) {
   document.getElementById('me-titulo').textContent = cfg.titulo;
   document.getElementById('me-campos').innerHTML = cfg.campos.map(c =>
     `<label style="font-size:11px;color:var(--gris-txt);display:block;margin-bottom:2px">${esc(c.label)}</label>` +
-    `<input class="inp" id="me-${c.k}" type="${c.tipo}" value="${esc(c.val(item))}" style="margin-bottom:8px">`
+    (c.tipo === 'textarea'
+      ? `<textarea class="inp" id="me-${c.k}" rows="4" maxlength="1000" style="margin-bottom:8px;width:100%;resize:vertical">${esc(c.val(item))}</textarea>`
+      : `<input class="inp" id="me-${c.k}" type="${c.tipo}" value="${esc(c.val(item))}" style="margin-bottom:8px">`)
   ).join('');
   document.getElementById('modal-editar').classList.add('show');
 }
@@ -1407,7 +1451,12 @@ async function guardarEdicion() {
   if (!EDITANDO) return;
   const cfg = EDITABLES[EDITANDO.tipo];
   const body = { action: cfg.accion, id: EDITANDO.id };
+  if (EDITANDO.tipo === 'preguntaNueva') delete body.id;
   cfg.campos.forEach(c => { body[c.k] = document.getElementById('me-' + c.k).value; });
+  if (EDITANDO.tipo !== 'borrar' && ['pregunta','preguntaNueva','sinresp'].includes(EDITANDO.tipo) &&
+      (!String(body.pregunta || '').trim() || !String(body.respuesta || '').trim())) {
+    return showToast('⚠ Completá la pregunta y la respuesta');
+  }
   const r = await postGAS(body);
   if (!r || r.ok === false) return; // postGAS ya mostró el error
   cerrarModal('modal-editar');
@@ -1425,6 +1474,50 @@ async function borrarItem(tipo, id) {
   if (!r || r.ok === false) return;
   showToast('🗑 Borrado');
   setTimeout(cargarDatos, 1200);
+}
+
+/* ── PREGUNTAS DE ABRIL (09/12/2026) ── */
+function renderPreguntas() {
+  const sin = DATA.sin_respuesta || [];
+  const faq = DATA.preguntas || [];
+  const cuenta = document.getElementById('preg-count');
+  if (!cuenta) return;
+  cuenta.textContent = sin.length ? sin.length + ' sin responder' : faq.length + ' cargadas';
+  document.getElementById('preg-sin-bloque').style.display = sin.length ? 'block' : 'none';
+  document.getElementById('preg-sin-lista').innerHTML = sin.map(q => `
+    <div class="row" style="align-items:flex-start;cursor:default">
+      <div class="av alerta" style="font-size:15px">?</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;white-space:pre-wrap;word-break:break-word">${esc(q.texto)}</div>
+        <div style="font-size:11px;color:var(--gris-txt)">${esc(q.fecha || '')}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
+        <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 8px" onclick="abrirEditar('sinresp','${esc(q.id)}')">✍ Responder</button>
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 8px" onclick="descartarPregunta('${esc(q.id)}')">✕ Descartar</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('preg-lista').innerHTML = faq.length
+    ? faq.map(q => `
+    <div class="row" style="align-items:flex-start;cursor:default">
+      <div class="av nuevo" style="font-size:15px">💬</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;word-break:break-word">${esc(q.pregunta)}</div>
+        <div style="font-size:12px;color:var(--gris-txt);white-space:pre-wrap;word-break:break-word">${esc(q.respuesta)}</div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button class="btn sm" style="margin:0;width:auto;font-size:9px" onclick="abrirEditar('pregunta','${esc(q.id)}')" title="Editar">✎</button>
+        <button class="btn sm rojo" style="margin:0;width:auto;font-size:9px" onclick="borrarItem('pregunta','${esc(q.id)}')" title="Borrar">🗑</button>
+      </div>
+    </div>`).join('')
+    : '<p class="empty-msg">Abril todavía no tiene preguntas cargadas. Enseñale la primera con el botón de abajo.</p>';
+}
+
+async function descartarPregunta(id) {
+  if (!confirm('¿Descartar esta pregunta? Deja de figurar como pendiente.')) return;
+  const r = await postGAS({ action: 'descartarPregunta', id });
+  if (!r || r.ok === false) return;
+  showToast('✅ Descartada');
+  setTimeout(cargarDatos, 1000);
 }
 
 /* ── LOG / CONVERSACIONES ── */
@@ -1548,6 +1641,9 @@ function renderBadges() {
   const bl = document.getElementById('badge-leads');   // ya no existe, está en negocios
   const bt = document.getElementById('badge-turnos');
   const bn = document.getElementById('badge-negocios');
+  const bm = document.getElementById('badge-mensajes');
+  const sinR = (DATA.sin_respuesta || []).length;
+  if (bm) { if (sinR > 0) { bm.textContent = sinR; bm.style.display = 'flex'; } else bm.style.display = 'none'; }
 
   if (pend > 0) { bt.textContent = pend; bt.style.display = 'flex'; } else bt.style.display = 'none';
   if (neg  > 0) { bn.textContent = neg;  bn.style.display = 'flex'; } else bn.style.display = 'none';
@@ -1733,6 +1829,8 @@ function getDemoData() {
       { id:'S2', nombre:'Tóner impresora',actual:1, minimo:2,  proveedor:'OfficeMax',          alerta:true,  estado:'activo' },
       { id:'S3', nombre:'Café molido',   actual:500,minimo:200,proveedor:'Cabrales',            alerta:false, estado:'activo' }
     ],
+    preguntas: [],
+    sin_respuesta: [],
     conversaciones:[
       { telefono:'5493496551234', nombre:'María González', primer_cont:'01/03', ultimo_msg:'01/05' },
       { telefono:'5493496552345', nombre:'Carlos Rodríguez',primer_cont:'15/02',ultimo_msg:'28/04' }
