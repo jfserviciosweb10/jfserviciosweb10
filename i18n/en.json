@@ -1675,6 +1675,10 @@
   "es": "<strong>Lo que ganás:</strong> Ventas que hoy se enfrían solas, recuperadas con hasta dos empujones a tiempo — sin sonar desesperado, sin perseguir al cliente, y sin dejar pasar la última oportunidad real antes de que sea tarde.",
   "en": "<strong>What you gain:</strong> Sales that go cold on their own today, recovered with up to two well-timed nudges — without sounding desperate, without chasing the customer, and without letting the last real opportunity pass before it's too late."
  },
+ "h4ac05ca1": {
+  "es": "✅ En pocos minutos de reservar, le llega la confirmación por WhatsApp. Antes del turno, le llega el recordatorio. Todo solo.",
+  "en": "✅ Minutes after booking, they get the confirmation via WhatsApp. Before the appointment, they get the reminder. All automatic."
+ },
  "h4af83cf2": {
   "es": "Pago único + U$D 100/mes ALERTAS WEB · 1 mes GRATIS (AUTOMATIZACIONES)",
   "en": "One-time payment + USD 100/month ALERTAS WEB · 1 month FREE (AUTOMATIONS)"
@@ -2319,6 +2323,10 @@
   "es": "<a href=\"https://api.whatsapp.com/send?phone=5493496462821&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Vendedor%20IA%2024/7%20de%20Alerta-Web%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Demo gratuita</a>",
   "en": "<a href=\"https://api.whatsapp.com/send?phone=5493496462821&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Vendedor%20IA%2024/7%20de%20Alerta-Web%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Free demo</a>"
  },
+ "h62eca5d4": {
+  "es": "En pocos minutos de reservar, le llega la confirmación por WhatsApp. Antes del turno, le llega el recordatorio. Todo solo.",
+  "en": "Minutes after booking, they get the confirmation via WhatsApp. Before the appointment, they get the reminder. All automatic."
+ },
  "h62fe478e": {
   "es": "Quiero que WhatsApp atienda solo, tenga o no tenga web",
   "en": "I want WhatsApp to handle it on its own, whether I have a website or not"
@@ -2427,6 +2435,10 @@
   "es": "🔎 Buscador interno (Pagefind)",
   "en": "🔎 Internal search (Pagefind)"
  },
+ "h664cf3b4": {
+  "es": "Cuando un cliente responde la encuesta, el sistema le ofrece automáticamente dejar su reseña en Google, con el link directo, a todos por igual (así lo exige Google: no se puede pedir reseñas solo a los clientes contentos). Y cuando te dejan una reseña en Google, la pegás —o mandás la captura— con la palabra RESEÑA, y Abril te arma la respuesta lista para copiar y publicar. Los testimonios reales que vos guardás con un mensaje se reutilizan después en tus posteos de redes, sin inventar nunca uno falso.",
+  "en": "When a customer completes the survey, the system automatically offers them to leave their Google review, with the direct link, to everyone equally (that's what Google requires: you can't ask for reviews only from satisfied customers). And when they leave you a review on Google, you paste it —or send the screenshot— with the word REVIEW, and Abril puts together the response ready for you to copy and publish. The real testimonials you save with a message get reused later in your social media posts, never making up a fake one."
+ },
  "h668de3b4": {
   "es": "Contenido & Redes",
   "en": "Content &amp; Social Media"
@@ -2514,6 +2526,10 @@
  "h692036f1": {
   "es": "📈 CRM HubSpot para tus contactos y leads",
   "en": "📈 HubSpot CRM for your contacts and leads"
+ },
+ "h69b14b47": {
+  "es": "Carrito abandonado (tienda online Shopify)",
+  "en": "Abandoned cart (Shopify online store)"
  },
  "h6a3acc88": {
   "es": "Pago único · + U$D 120/mes ALERTAS WEBS · <strong style=\"color:var(--green)\">1 mes GRATIS desde la entrega (AUTOMATIZACIONES)</strong>",
@@ -3127,6 +3143,10 @@
   "es": "Generador de contenido para redes",
   "en": "Content generator for social media"
  },
+ "h854647fa": {
+  "es": "✅ A los 30-60 minutos, tu cliente recibe solo un WhatsApp recordándole lo que dejó en el carrito. Si quien dejó el carrito no cargó su teléfono, te avisamos a vos, con el producto y el email, para que lo contactes. Funciona con tiendas Shopify.",
+  "en": "✅ At 30-60 minutes, your customer receives just one WhatsApp reminding them what they left in the cart. If whoever left the cart didn't save their phone number, we'll let you know, with the product and email, so you can contact them. Works with Shopify stores."
+ },
  "h855a05f7": {
   "es": "Cuando un producto está sin stock, el sistema se lo dice al cliente con honestidad y le ofrece avisarle apenas vuelva: con escribir AVISAME queda anotado. Cuando cargás el nuevo stock —con un mensaje o desde tu panel—, el sistema le escribe solo a cada uno de los que esperaban, con el nombre del producto y de tu negocio, aunque hayan pasado días. Y vos te enterás cuántos estaban esperando.",
   "en": "When a product is out of stock, the system tells the customer with honesty and offers to alert them as soon as it's back: by typing NOTIFY they're on the list. When you load the new stock —with a message or from your panel— the system messages each person who was waiting, with the product name and your business name, even if days have passed. And you find out how many were waiting."
@@ -3462,6 +3482,10 @@
  "h92ba870f": {
   "es": "Módulo 17 de 30 · Alertas Webs",
   "en": "Module 17 of 30 · Alertas Webs"
+ },
+ "h92c32170": {
+  "es": "El Módulo 23 de Alertas Webs se conecta directo con tu tienda Shopify. En cuanto detecta un carrito abandonado con teléfono cargado, espera entre 30 y 60 minutos — el tiempo justo para no sonar invasivo, pero sin dejar que la venta se enfríe del todo — y le manda un WhatsApp automático al cliente recordándole lo que dejó, sin que vos intervengas para nada. Si el carrito solo tiene un mail y no un teléfono, en vez de quedarse callado, te avisa a VOS, con el producto y el email, para que lo contactes por ese medio.",
+  "en": "Alertas Webs Module 23 connects directly with your Shopify store. As soon as it detects an abandoned cart with a phone number saved, it waits between 30 and 60 minutes — just the right time to not sound invasive, but without letting the sale go completely cold — and sends an automatic WhatsApp to the customer reminding them what they left, without you lifting a finger. If the cart only has an email and no phone number, instead of staying quiet, it alerts YOU, with the product and the email, so you can reach out through that channel."
  },
  "h930a4650": {
   "es": "👥 Panel de WhatsApp incluido — gestión de clientes, turnos y stock desde tu PC",
@@ -3935,6 +3959,10 @@
   "es": "Cuando llega la carta (o completás la verificación por el método alternativo), entrás de nuevo a business.google.com e ingresás el código. Recién en ese momento tu negocio aparece en el mapa de Google. Sin ese código, el perfil existe, pero no lo ve nadie.",
   "en": "When the letter arrives (or you complete verification using the alternative method), go back to business.google.com and enter the code. That's when your business appears on Google Maps. Without that code, the profile exists, but no one sees it."
  },
+ "ha7b92685": {
+  "es": "✅ Cuando un cliente responde la encuesta, se le ofrece dejar su reseña en Google con el link directo, a todos por igual (así lo exige Google). Y los testimonios reales que vos guardás con un mensaje se usan donde más convierten — como en tus posteos de redes. Y cuando te dejan una reseña, la pegás (o mandás la captura) con la palabra RESEÑA y Abril te arma la respuesta lista para copiar.",
+  "en": "✅ When a customer answers the survey, they're offered to leave their Google review with the direct link, everyone equally (that's what Google requires). And the real testimonials you save with a message get used where they convert the most — like in your social media posts. And when they leave you a review, you paste it (or send the screenshot) with the word RESEÑA and Abril puts together the response ready to copy."
+ },
  "ha7c42e14": {
   "es": "✅ La Inteligencia Artificial responde al instante, a toda hora. Si cerrás por feriado o tenés un horario especial, lo avisás con un mensaje y la IA se lo informa a cada cliente que pregunta, sin ofrecer turnos ni entregas esos días.",
   "en": "✅ Artificial Intelligence responds instantly, 24/7. If you're closed for a holiday or have special hours, you post a message and the AI informs each customer who asks, without offering appointments or deliveries those days."
@@ -4238,6 +4266,10 @@
  "hb3905659": {
   "es": "Después del servicio, se le pregunta automáticamente al cliente cómo le fue, con una calificación del 1 al 5.",
   "en": "After the service, the client is automatically asked how it went, with a rating from 1 to 5."
+ },
+ "hb3b6e409": {
+  "es": "El Módulo 24 conecta tu sistema de reservas online (Brevo Meetings) directo con Alertas Webs. En cuanto un cliente reserva, el turno entra solo al sistema — y ahí Alertas Webs hace lo suyo: confirma el turno por WhatsApp en pocos minutos (como máximo 15), y le manda el recordatorio a tiempo antes de que llegue la fecha. Si el cliente cancela, el sistema también se entera solo y puede ofrecerle ese lugar a quien esté en lista de espera.",
+  "en": "Module 24 connects your online booking system (Brevo Meetings) directly with Alertas Webs. As soon as a customer books, the appointment enters the system automatically — and then Alertas Webs does its thing: confirms the appointment via WhatsApp in a few minutes (maximum 15), and sends them the reminder in time before the date arrives. If the customer cancels, the system finds out automatically too and can offer that slot to whoever's on the waitlist."
  },
  "hb3e4d528": {
   "es": "2. Turnos que se olvidan de confirmar (o de recordar)",
