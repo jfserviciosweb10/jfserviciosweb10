@@ -388,7 +388,10 @@ window.addEventListener('orientationchange', setVH);
       <div class="h-logo">ALERTAS WEBS</div>
       <div class="h-negocio" id="h-negocio">Cargando...</div>
     </div>
-    <div class="h-live"><div class="h-live-dot"></div><span id="h-estado">Activo</span></div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="h-live"><div class="h-live-dot"></div><span id="h-estado">Activo</span></div>
+      <button id="btnSalir" onclick="salirPanel()" style="display:none;background:none;border:1px solid #2a2a3a;color:#9898b8;border-radius:8px;padding:5px 10px;font-size:.72rem;cursor:pointer">Salir</button>
+    </div>
   </div>
 
   <!-- CONTENT -->
@@ -739,6 +742,16 @@ CONFIG.PWD_KEY = 'panel-pwd-hash-' + CONFIG.TEL_DUENIO;
 /* PANEL COMPARTIDO (22/12/2026): sin telefono fijo, el dueño entra con su celular + su contraseña.
    Cada negocio guarda su clave y su cache aparte en este dispositivo. */
 const PANEL_COMPARTIDO = !CONFIG.TEL_DUENIO;
+// Salir (22/12/2026): borra de este dispositivo el celular, la clave y los datos guardados de ESTE panel.
+function salirPanel() {
+  if (!confirm('¿Cerrar sesión en este dispositivo?')) return;
+  try {
+    localStorage.removeItem('panel-tel-duenio');
+    localStorage.removeItem(CONFIG.PWD_KEY);
+    localStorage.removeItem(CONFIG.CACHE_KEY);
+  } catch (e) {}
+  location.reload();
+}
 function fijarTel(t) {
   CONFIG.TEL_DUENIO = t;
   CONFIG.PWD_KEY = 'panel-pwd-hash-' + t;
@@ -874,6 +887,7 @@ function olvideClave() {
 
 function ocultarLogin() {
   document.getElementById('loginOverlay').style.display = 'none';
+  if (PANEL_COMPARTIDO) document.getElementById('btnSalir').style.display = 'inline-block';
 }
 
 async function intentarLogin() {
