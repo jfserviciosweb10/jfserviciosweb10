@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#00E676">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Panel JF">
+<meta name="description" content="Panel de gestión Alertas Webs — JF Servicios Web">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<title>Panel Alertas Webs</title>
+<style>
+/* ═══════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════ */
+:root {
+  --verde:      #00E676;
+  --verde-dim:  #00C853;
+  --verde-bg:   rgba(0,230,118,0.08);
+  --rojo:       #FF5252;
+  --amarillo:   #FFD740;
+  --azul:       #40C4FF;
+  --naranja:    #FF9100;
+  --negro:      #0A0D0F;
+  --gris-osc:   #111518;
+  --gris-panel: #161B20;
+  --gris-borde: #1E2730;
+  --gris-txt:   #8A9BA8;
+  --blanco:     #E8F4F8;
+  --safe-top:   env(safe-area-inset-top, 0px);
+  --safe-bot:   env(safe-area-inset-bottom, 0px);
+}
+
+/* ═══════════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: var(--negro);
+  color: var(--blanco);
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════
+   LAYOUT SHELL
+═══════════════════════════════════════════════ */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: calc(var(--vh, 1vh) * 100);
+  padding-top: var(--safe-top);
+  padding-bottom: var(--safe-bot);
+}
+
+/* ── HEADER ── */
+#header {
+  background: var(--gris-osc);
+  border-bottom: 1px solid var(--gris-borde);
+  padding: 12px 16px 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.h-logo { font-family:'Barlow Condensed',sans-serif; font-weight:900; font-size:18px; letter-spacing:2px; color:var(--verde); text-transform:uppercase; }
+.h-negocio { font-size:11px; color:var(--gris-txt); margin-top:1px; letter-spacing:0.3px; }
+.h-live { display:flex; align-items:center; gap:5px; font-size:10px; font-weight:700; letter-spacing:1.5px; color:var(--verde); text-transform:uppercase; }
+.h-live-dot { width:6px; height:6px; border-radius:50%; background:var(--verde); animation:blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── CONTENT AREA ── */
+#content { flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
+#content::-webkit-scrollbar { display:none; }
+
+/* ── BOTTOM NAV ── */
+#nav { background:var(--gris-osc); border-top:1px solid var(--gris-borde); display:flex; flex-shrink:0; }
+.nav-btn {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:8px 4px 6px; gap:3px; cursor:pointer; user-select:none;
+  position:relative; transition:color 0.15s; color:var(--gris-txt);
+  border:none; background:none; outline:none; -webkit-appearance:none;
+}
+.nav-btn.active { color:var(--verde); }
+.nav-btn .ti { font-size:22px; line-height:1; }
+.nav-btn span { font-size:9px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; }
+.nav-badge {
+  position:absolute; top:5px; right:calc(50% - 14px);
+  background:var(--rojo); color:#fff; font-size:9px; font-weight:700;
+  min-width:15px; height:15px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  padding:0 3px; border:1.5px solid var(--negro);
+}
+.nav-badge.amarillo { background:var(--amarillo); color:#000; }
+.nav-badge.verde    { background:var(--verde);    color:#000; }
+
+/* ═══════════════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════════════ */
+.section { display:none; padding:14px; }
+.section.active { display:block; }
+
+/* ── TABS INTERNOS (NEGOCIOS) ── */
+.tabs { display:flex; gap:0; margin-bottom:14px; border-radius:8px; overflow:hidden; border:1px solid var(--gris-borde); }
+.tab-btn {
+  flex:1; padding:9px 4px; font-family:'Barlow Condensed',sans-serif;
+  font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+  color:var(--gris-txt); background:var(--gris-panel); border:none; cursor:pointer;
+  transition:all 0.15s; border-right:1px solid var(--gris-borde);
+}
+.tab-btn:last-child { border-right:none; }
+.tab-btn.active { background:var(--verde-bg); color:var(--verde); }
+.tab-content { display:none; }
+.tab-content.active { display:block; }
+
+/* ── KPI GRID ── */
+.kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.kpi { background:var(--gris-panel); border:1px solid var(--gris-borde); border-radius:10px; padding:12px 14px; position:relative; overflow:hidden; }
+.kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+.kpi.verde::before  { background:var(--verde); }
+.kpi.rojo::before   { background:var(--rojo); }
+.kpi.ama::before    { background:var(--amarillo); }
+.kpi.azul::before   { background:var(--azul); }
+.kpi.naranja::before{ background:var(--naranja); }
+.kpi-label { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gris-txt); margin-bottom:4px; }
+.kpi-val   { font-family:'Barlow Condensed',sans-serif; font-size:30px; font-weight:900; line-height:1; margin-bottom:3px; }
+.kpi.verde .kpi-val   { color:var(--verde); }
+.kpi.rojo  .kpi-val   { color:var(--rojo); }
+.kpi.ama   .kpi-val   { color:var(--amarillo); }
+.kpi.azul  .kpi-val   { color:var(--azul); }
+.kpi.naranja .kpi-val { color:var(--naranja); }
+.kpi-delta { font-size:10px; color:var(--gris-txt); }
+
+/* ── CARDS ── */
+.card { background:var(--gris-panel); border:1px solid var(--gris-borde); border-radius:10px; padding:14px; margin-bottom:12px; }
+.card-title {
+  font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase; color:var(--verde);
+  margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;
+}
+.card-title .sub { color:var(--gris-txt); font-size:10px; letter-spacing:1px; font-weight:600; }
+
+/* ── ROWS ── */
+.row { display:flex; align-items:center; gap:10px; padding:9px 6px; border-bottom:1px solid var(--gris-borde); border-radius:6px; transition:background 0.15s; cursor:pointer; }
+.row:last-child { border-bottom:none; }
+.row:active { background:rgba(0,230,118,0.05); }
+
+/* ── AVATARS ── */
+.av { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; flex-shrink:0; }
+.av.hot     { background:rgba(255,82,82,0.2);   color:var(--rojo);     border:1px solid rgba(255,82,82,0.3); }
+.av.tibio   { background:rgba(255,215,64,0.15);  color:var(--amarillo); border:1px solid rgba(255,215,64,0.3); }
+.av.frio    { background:rgba(64,196,255,0.12);  color:var(--azul);     border:1px solid rgba(64,196,255,0.25); }
+.av.vip     { background:rgba(255,145,0,0.2);    color:var(--naranja);  border:1px solid rgba(255,145,0,0.3); }
+.av.frecuente{ background:rgba(0,230,118,0.15);  color:var(--verde);    border:1px solid rgba(0,230,118,0.3); }
+.av.regular { background:rgba(64,196,255,0.12);  color:var(--azul);     border:1px solid rgba(64,196,255,0.25); }
+.av.nuevo   { background:rgba(138,155,168,0.15); color:var(--gris-txt); border:1px solid var(--gris-borde); }
+.av.cot     { background:rgba(0,230,118,0.1);    color:var(--verde);    border:1px solid rgba(0,230,118,0.2); }
+.av.alerta  { background:rgba(255,82,82,0.2);    color:var(--rojo);     border:1px solid rgba(255,82,82,0.3); }
+
+/* ── PILLS ── */
+.pill { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; padding:2px 7px; border-radius:4px; display:inline-block; }
+.pill.hot     { background:rgba(255,82,82,0.15);  color:var(--rojo); }
+.pill.tibio   { background:rgba(255,215,64,0.12); color:var(--amarillo); }
+.pill.frio    { background:rgba(64,196,255,0.1);  color:var(--azul); }
+.pill.verde   { background:rgba(0,230,118,0.12);  color:var(--verde); }
+.pill.ama     { background:rgba(255,215,64,0.12); color:var(--amarillo); }
+.pill.rojo    { background:rgba(255,82,82,0.1);   color:var(--rojo); }
+.pill.naranja { background:rgba(255,145,0,0.15);  color:var(--naranja); }
+.pill.gris    { background:rgba(138,155,168,0.12);color:var(--gris-txt); }
+.pill.vip     { background:rgba(255,145,0,0.2);   color:var(--naranja); }
+
+/* ── STATS ── */
+.stat { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--gris-borde); font-size:13px; }
+.stat:last-child { border-bottom:none; }
+.stat-k { color:var(--gris-txt); }
+.stat-v { font-weight:600; font-family:'Barlow Condensed',sans-serif; font-size:15px; }
+.stat-v.verde    { color:var(--verde); }
+.stat-v.amarillo { color:var(--amarillo); }
+.stat-v.rojo     { color:var(--rojo); }
+.stat-v.naranja  { color:var(--naranja); }
+
+/* ── BUTTONS ── */
+.btn {
+  font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase; padding:10px 16px;
+  border-radius:8px; border:1px solid var(--verde); background:transparent;
+  color:var(--verde); cursor:pointer; transition:all 0.15s; width:100%;
+  margin-top:8px; display:flex; align-items:center; justify-content:center;
+  gap:6px; -webkit-appearance:none;
+}
+.btn:active { transform:scale(0.98); }
+.btn.filled  { background:var(--verde);   color:var(--negro); }
+.btn.rojo    { border-color:var(--rojo);  color:var(--rojo); }
+.btn.naranja { border-color:var(--naranja); color:var(--naranja); }
+.btn.sm { padding:7px 12px; font-size:11px; margin-top:4px; width:auto; }
+
+/* ── INPUT ── */
+.input-row { display:flex; gap:8px; margin-bottom:8px; align-items:center; }
+.inp {
+  flex:1; background:var(--negro); border:1px solid var(--gris-borde);
+  border-radius:6px; color:var(--blanco); font-family:'Barlow',sans-serif;
+  font-size:13px; padding:8px 10px; outline:none; -webkit-appearance:none;
+}
+.inp:focus { border-color:var(--verde); }
+.inp::placeholder { color:var(--gris-txt); }
+
+/* ── PRECIO ROW ── */
+.precio-row { display:flex; align-items:center; gap:10px; background:var(--gris-osc); border:1px solid var(--gris-borde); border-radius:8px; padding:10px 12px; margin-bottom:8px; }
+.precio-prod { flex:1; font-size:13px; font-weight:500; }
+.precio-input { background:var(--negro); border:1px solid var(--gris-borde); border-radius:6px; color:var(--verde); font-family:'Barlow Condensed',sans-serif; font-size:16px; font-weight:700; padding:5px 10px; width:90px; text-align:right; outline:none; -webkit-appearance:none; }
+.precio-input:focus { border-color:var(--verde); }
+.precio-unit { font-size:11px; color:var(--gris-txt); }
+
+/* ── MÓDULOS ── */
+.mod-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.mod-card { background:var(--gris-panel); border:1px solid var(--gris-borde); border-radius:8px; padding:10px; position:relative; overflow:hidden; }
+.mod-card.on { border-color:rgba(0,230,118,0.4); }
+.mod-card.on::after { content:''; position:absolute; top:0; right:0; border-top:18px solid var(--verde); border-left:18px solid transparent; }
+.mod-num  { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; color:var(--gris-txt); margin-bottom:2px; }
+.mod-name { font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; color:var(--blanco); line-height:1.2; margin-bottom:5px; }
+
+/* ── LOG ── */
+.log-row { display:flex; gap:8px; align-items:flex-start; padding:8px 4px; border-bottom:1px solid var(--gris-borde); font-size:12px; }
+.log-row:last-child { border-bottom:none; }
+.log-mod { font-family:'Barlow Condensed',sans-serif; font-size:9px; font-weight:700; letter-spacing:1px; padding:2px 5px; border-radius:4px; background:var(--verde-bg); color:var(--verde); white-space:nowrap; flex-shrink:0; margin-top:1px; }
+.log-txt  { color:var(--gris-txt); line-height:1.4; flex:1; }
+.log-txt strong { color:var(--blanco); }
+.log-hora { font-size:10px; color:#4A5568; flex-shrink:0; margin-top:2px; }
+
+/* ── TURNO ROWS ── */
+.turno-row { display:flex; align-items:center; gap:10px; padding:9px 6px; border-bottom:1px solid var(--gris-borde); border-radius:6px; }
+.turno-row:last-child { border-bottom:none; }
+.t-hora { font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; color:var(--verde); min-width:42px; }
+.t-bar  { width:3px; height:32px; border-radius:2px; flex-shrink:0; }
+.t-bar.confirmado { background:var(--verde); }
+.t-bar.pendiente  { background:var(--amarillo); }
+.t-bar.cancelado  { background:var(--rojo); }
+.t-info { flex:1; min-width:0; }
+.t-nombre { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.t-tipo   { font-size:11px; color:var(--gris-txt); }
+
+/* ── STOCK ALERTA ── */
+.stock-row { display:flex; align-items:center; gap:10px; padding:10px 6px; border-bottom:1px solid var(--gris-borde); }
+.stock-row:last-child { border-bottom:none; }
+.stock-bar { flex:1; }
+.stock-nombre { font-size:13px; font-weight:600; margin-bottom:3px; }
+.stock-info   { font-size:11px; color:var(--gris-txt); }
+.stock-nivel  { width:60px; text-align:right; font-family:'Barlow Condensed',sans-serif; font-size:18px; font-weight:700; }
+.stock-nivel.ok     { color:var(--verde); }
+.stock-nivel.bajo   { color:var(--rojo); }
+.stock-nivel.medio  { color:var(--amarillo); }
+
+/* ── MISC ── */
+.chart-wrap { display:flex; align-items:flex-end; gap:4px; height:44px; margin:8px 0 4px; }
+.bar { flex:1; border-radius:3px 3px 0 0; background:var(--gris-borde); transition:background 0.2s; cursor:pointer; }
+.bar.active { background:var(--verde); }
+.sep { border:none; border-top:1px solid var(--gris-borde); margin:10px 0; }
+.sec-label { font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin:4px 0 8px; }
+.sec-label.verde    { color:var(--verde); }
+.sec-label.amarillo { color:var(--amarillo); }
+.sec-label.rojo     { color:var(--rojo); }
+.buscador { width:100%; margin-bottom:12px; }
+.empty-msg { color:var(--gris-txt); font-size:12px; padding:8px 0; text-align:center; }
+
+/* ── LOADING ── */
+.loading-overlay { position:fixed; inset:0; background:var(--negro); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; z-index:999; transition:opacity 0.3s; }
+.loading-overlay.hidden { opacity:0; pointer-events:none; }
+.loader { width:36px; height:36px; border:3px solid var(--gris-borde); border-top-color:var(--verde); border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.loading-txt { font-family:'Barlow Condensed',sans-serif; font-size:13px; letter-spacing:2px; color:var(--verde); text-transform:uppercase; }
+
+/* ── TOAST ── */
+#toast { position:fixed; bottom:calc(64px + var(--safe-bot) + 12px); left:50%; transform:translateX(-50%) translateY(20px); background:var(--gris-panel); border:1px solid var(--verde); color:var(--verde); font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; letter-spacing:1px; padding:10px 18px; border-radius:8px; white-space:nowrap; opacity:0; transition:all 0.25s ease; z-index:900; pointer-events:none; max-width:calc(100vw - 32px); text-align:center; }
+#toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* ── INSTALL BANNER ── */
+#install-banner { display:none; background:var(--verde-bg); border:1px solid rgba(0,230,118,0.3); border-radius:10px; padding:12px 14px; margin-bottom:12px; align-items:center; gap:12px; }
+#install-banner.visible { display:flex; }
+.install-txt { flex:1; font-size:12px; color:var(--blanco); line-height:1.4; }
+.install-txt strong { color:var(--verde); }
+#install-btn { background:var(--verde); color:var(--negro); border:none; border-radius:6px; padding:8px 14px; font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; cursor:pointer; flex-shrink:0; }
+
+/* ── OFFLINE BAR ── */
+#offline-bar { background:var(--rojo); color:#fff; font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:1px; text-align:center; padding:5px; display:none; }
+#offline-bar.show { display:block; }
+
+/* ── MODAL AGREGAR ── */
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:800; display:none; align-items:flex-end; }
+.modal-overlay.show { display:flex; }
+.modal { background:var(--gris-panel); border-radius:16px 16px 0 0; padding:20px 16px; width:100%; border-top:1px solid var(--gris-borde); }
+.modal-title { font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--verde); margin-bottom:14px; }
+.modal-close { float:right; background:none; border:none; color:var(--gris-txt); font-size:20px; cursor:pointer; margin-top:-2px; }
+
+/* ── AJUSTES MOTO / PANTALLAS CHICAS (≤380px) ── */
+@media (max-width: 380px) {
+  body { font-size: 13px; }
+
+  .kpi-val { font-size: 24px; }
+  .kpi { padding: 10px 12px; }
+  .kpi-label { font-size: 9px; }
+
+  #btn-push {
+    font-size: 11px;
+    padding: 9px 8px;
+    gap: 4px;
+  }
+
+  .btn { font-size: 11px; padding: 9px 12px; }
+
+  .h-logo { font-size: 16px; }
+  .h-negocio { font-size: 10px; }
+
+  .nav-btn .ti { font-size: 20px; }
+  .nav-btn span { font-size: 8px; }
+
+  .modal { padding: 16px 12px; }
+}
+
+/* ── AJUSTE GENERAL: evitar overflow horizontal en cualquier ancho ── */
+#app, #content, .section { max-width: 100vw; overflow-x: hidden; }
+
+.kanban-board{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.4rem;overflow-x:auto}
+@media(max-width:640px){.kanban-board{grid-template-columns:1fr;gap:.8rem}}
+.kanban-col{background:rgba(255,255,255,.03);border:1px solid var(--borde,#2a2a2a);border-radius:10px;padding:.4rem;min-height:70px}
+.kanban-col-head{font-size:.72rem;font-weight:700;padding:.3rem .2rem;display:flex;justify-content:space-between;opacity:.85;color:var(--gris-txt)}
+.kanban-cards{display:flex;flex-direction:column;gap:.35rem;min-height:36px}
+.kanban-card{background:var(--gris2,#1c1c1c);border:1px solid var(--borde,#2a2a2a);border-radius:8px;padding:.4rem .5rem;font-size:.75rem;cursor:grab}
+.kanban-card:active{cursor:grabbing}
+.kanban-card.dragging{opacity:.4}
+.kanban-card .k-nombre{font-weight:600;font-size:.78rem}
+.kanban-col.drag-over{border-color:var(--verde,#1e7e34)}
+</style>
+</head>
+<body>
+<div id="loginOverlay" style="position:fixed;inset:0;background:#0A0D0F;z-index:9999;display:none;align-items:center;justify-content:center;padding:24px">
+  <div style="max-width:340px;width:100%;text-align:center">
+    <div style="font-size:2.5rem;margin-bottom:.5rem">🔒</div>
+    <h1 style="font-size:1.15rem;margin:0 0 .5rem;color:#00E676">Panel privado</h1>
+    <p id="loginSub" style="font-size:.85rem;color:#9898b8;margin:0 0 1.25rem;line-height:1.4">Ingresá la contraseña para ver tus datos.</p>
+    <input id="loginTelInput" type="tel" inputmode="tel" placeholder="Tu celular (ej. 3496 123456)" autocomplete="tel"
+      style="display:none;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:2px solid #2a2a3a;background:#14141f;color:#fff;font-size:1rem;margin-bottom:10px">
+    <input id="loginPassInput" type="password" placeholder="Contraseña" autocomplete="current-password"
+      style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:2px solid #2a2a3a;background:#14141f;color:#fff;font-size:1rem;margin-bottom:10px">
+    <button onclick="intentarLogin()" style="width:100%;padding:12px;border-radius:10px;border:none;background:#00E676;color:#06210f;font-weight:800;font-size:.95rem;cursor:pointer">Entrar</button>
+    <p id="loginError" style="font-size:.8rem;color:#f87171;margin-top:10px;min-height:1em"></p>
+    <a href="#" onclick="olvideClave();return false;" style="font-size:.82rem;color:#9898b8;text-decoration:underline">¿Olvidaste tu contraseña?</a>
+    <p id="loginAyuda" style="display:none;font-size:.8rem;color:#c8c8e0;margin-top:10px;line-height:1.45"></p>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   FIX ALTURA REAL VIEWPORT MOBILE (Moto/Android)
+═══════════════════════════════════════════════ */
+function setVH() {
+  document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+}
+setVH();
+window.addEventListener('resize', setVH);
+window.addEventListener('orientationchange', setVH);
+</script>
+<!-- LOADING -->
+<div class="loading-overlay" id="loading">
+  <div class="loader"></div>
+  <div class="loading-txt">Cargando panel...</div>
+</div>
+
+<!-- OFFLINE BAR -->
+<div id="offline-bar">⚠ Sin conexión — mostrando datos guardados</div>
+
+<!-- APP SHELL -->
+<div id="app">
+
+  <!-- HEADER -->
+  <div id="header">
+    <div>
+      <div class="h-logo">ALERTAS WEBS</div>
+      <div class="h-negocio" id="h-negocio">Cargando...</div>
+    </div>
+    <div class="h-live"><div class="h-live-dot"></div><span id="h-estado">Activo</span></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+    <!-- ═══ INICIO ═══ -->
+    <div class="section active" id="sec-inicio">
+
+      <div id="install-banner">
+        <div class="install-txt"><strong>Instalá el panel</strong><br>Agregalo a tu pantalla de inicio</div>
+        <button id="install-btn">Instalar</button>
+      </div>
+<button class="btn" id="btn-push" onclick="activarPushNotifications()" style="margin:12px 16px 0;width:calc(100% - 32px)"><i class="ti ti-bell"></i> Activar notificaciones push</button>
+
+      <div class="kpi-grid">
+        <div class="kpi verde">
+          <div class="kpi-label">Consultas hoy</div>
+          <div class="kpi-val" id="k-consultas">—</div>
+          <div class="kpi-delta" id="k-consultas-delta"></div>
+        </div>
+        <div class="kpi ama">
+          <div class="kpi-label">Turnos pend.</div>
+          <div class="kpi-val" id="k-turnos">—</div>
+          <div class="kpi-delta" id="k-turnos-delta"></div>
+        </div>
+        <div class="kpi rojo">
+          <div class="kpi-label">Leads HOT</div>
+          <div class="kpi-val" id="k-hot">—</div>
+          <div class="kpi-delta" id="k-hot-delta"></div>
+        </div>
+        <div class="kpi azul">
+          <div class="kpi-label">Cotiz. pend.</div>
+          <div class="kpi-val" id="k-cotiz">—</div>
+          <div class="kpi-delta" id="k-cotiz-delta"></div>
+        </div>
+        <div class="kpi naranja">
+          <div class="kpi-label">Venc. próximos</div>
+          <div class="kpi-val" id="k-venc">—</div>
+          <div class="kpi-delta">en 7 días</div>
+        </div>
+        <div class="kpi rojo">
+          <div class="kpi-label">Stock bajo</div>
+          <div class="kpi-val" id="k-stock">—</div>
+          <div class="kpi-delta">alertas activas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Estado del sistema</div>
+        <div class="stat"><span class="stat-k">Alertas Webs</span><span class="stat-v verde" id="s-rebomba">—</span></div>
+        <div class="stat"><span class="stat-k">WhatsApp API</span><span class="stat-v verde" id="s-wa">—</span></div>
+        <div class="stat"><span class="stat-k">Módulos activos</span><span class="stat-v" id="s-mods">—</span></div>
+        <div class="stat"><span class="stat-k">Mensajes enviados hoy</span><span class="stat-v verde" id="s-msgs-rest">—</span></div>
+        <div class="stat"><span class="stat-k">Clientes totales</span><span class="stat-v" id="s-clientes">—</span></div>
+        <div class="stat"><span class="stat-k">Plan</span><span class="stat-v amarillo" id="s-plan">—</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Actividad semanal <span class="sub">Mensajes WA</span></div>
+        <div class="chart-wrap" id="chart-bars"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+          <span style="font-size:9px;color:var(--gris-txt)">L</span>
+          <span style="font-size:9px;color:var(--gris-txt)">M</span>
+          <span style="font-size:9px;color:var(--gris-txt)">X</span>
+          <span style="font-size:9px;color:var(--gris-txt)">J</span>
+          <span style="font-size:9px;color:var(--gris-txt)">V</span>
+          <span style="font-size:9px;color:var(--gris-txt)">S</span>
+          <span style="font-size:9px;color:var(--verde)">H</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Leads calientes <span class="sub" onclick="nav('negocios');tabNegocios('leads')" style="cursor:pointer;color:var(--verde)">→ ver todos</span></div>
+        <div id="dash-leads-list"></div>
+      </div>
+
+    </div><!-- /sec-inicio -->
+
+    <!-- ═══ CLIENTES ═══ -->
+    <div class="section" id="sec-clientes">
+      <input class="inp buscador" type="search" placeholder="🔍 Buscar cliente..." id="buscador-clientes" oninput="filtrarClientes(this.value)">
+      <div class="card">
+        <div class="card-title">Mis clientes <span class="sub" id="clientes-count">—</span></div>
+        <div id="clientes-lista"></div>
+      </div>
+    </div>
+
+    <!-- ═══ TURNOS ═══ -->
+    <div class="section" id="sec-turnos">
+      <div class="card">
+        <div class="card-title">Agenda <span class="sub" id="turnos-fecha"></span></div>
+        <div id="turnos-lista"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Resumen</div>
+        <div class="stat"><span class="stat-k">Total</span><span class="stat-v" id="t-total">—</span></div>
+        <div class="stat"><span class="stat-k">Confirmados</span><span class="stat-v verde" id="t-conf">—</span></div>
+        <div class="stat"><span class="stat-k">Pendientes</span><span class="stat-v amarillo" id="t-pend">—</span></div>
+        <div class="stat"><span class="stat-k">Cancelados</span><span class="stat-v rojo" id="t-canc">—</span></div>
+        <button class="btn filled" onclick="accion('recordar-pendientes')"><i class="ti ti-bell"></i> Recordar pendientes por WA</button>
+        <button class="btn" onclick="abrirModalTurno()"><i class="ti ti-calendar-plus"></i> Agregar turno</button>
+      </div>
+    </div>
+
+    <!-- ═══ NEGOCIOS (tabs: Cotizaciones / Leads / Stock) ═══ -->
+    <div class="section" id="sec-negocios">
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="tabNegocios('pedidos')" id="tab-pedidos">Pedidos</button>
+        <button class="tab-btn" onclick="tabNegocios('cotizaciones')" id="tab-cotizaciones">Cotiz.</button><!-- cotiz ya no arranca activa -->
+        <button class="tab-btn" onclick="tabNegocios('leads')"       id="tab-leads">Leads</button>
+        <button class="tab-btn" onclick="tabNegocios('stock')"       id="tab-stock">Stock</button>
+        <button class="tab-btn" onclick="tabNegocios('vencimientos')" id="tab-vencimientos">Venc.</button>
+      </div>
+
+      <!-- TAB PEDIDOS (MOD28 — comercio conversacional) -->
+      <div class="tab-content active" id="tc-pedidos">
+        <div class="card">
+          <div class="card-title">Pedidos por WhatsApp <span class="sub" id="pedidos-count">—</span></div>
+          <div class="sec-label ama">Nuevos / En preparación / Enviados</div>
+          <div id="pedidos-activos"></div>
+          <hr class="sep">
+          <div class="sec-label" style="color:var(--gris-txt)">Entregados / Cancelados</div>
+          <div id="pedidos-cerrados"></div>
+        </div>
+      </div>
+
+      <!-- TAB COTIZACIONES -->
+      <div class="tab-content" id="tc-cotizaciones">
+        <div class="card">
+          <div class="card-title">Cotizaciones</div>
+          <div class="sec-label ama">Pendientes</div>
+          <div id="cotiz-pendientes"></div>
+          <hr class="sep">
+          <div class="sec-label gris" style="color:var(--gris-txt)">Cerradas / Perdidas</div>
+          <div id="cotiz-cerradas"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Acciones</div>
+          <button class="btn" onclick="abrirModalCotizacion()"><i class="ti ti-plus"></i> Nueva cotización</button>
+        </div>
+      </div>
+
+      <!-- TAB LEADS -->
+      <div class="tab-content" id="tc-leads">
+        <div class="card">
+          <div class="card-title">Pipeline de leads <span class="sub" id="pipeline-count">—</span></div>
+          <div class="kanban-board" id="kanban-board">
+            <div class="kanban-col" data-etapa="NUEVO">
+              <div class="kanban-col-head">Nuevo <span id="kcount-NUEVO">0</span></div>
+              <div class="kanban-cards" id="kcards-NUEVO"></div>
+            </div>
+            <div class="kanban-col" data-etapa="EN_CONTACTO">
+              <div class="kanban-col-head">En contacto <span id="kcount-EN_CONTACTO">0</span></div>
+              <div class="kanban-cards" id="kcards-EN_CONTACTO"></div>
+            </div>
+            <div class="kanban-col" data-etapa="PROPUESTA">
+              <div class="kanban-col-head">Propuesta <span id="kcount-PROPUESTA">0</span></div>
+              <div class="kanban-cards" id="kcards-PROPUESTA"></div>
+            </div>
+            <div class="kanban-col" data-etapa="GANADO">
+              <div class="kanban-col-head">Ganado <span id="kcount-GANADO">0</span></div>
+              <div class="kanban-cards" id="kcards-GANADO"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Acciones</div>
+          <button class="btn filled" onclick="accion('seguimiento-hot')"><i class="ti ti-send"></i> Seguimiento a HOT por WA</button>
+          <button class="btn rojo" onclick="accion('archivar-frios')"><i class="ti ti-archive"></i> Archivar FRÍO</button>
+        </div>
+      </div>
+
+      <!-- TAB STOCK -->
+      <div class="tab-content" id="tc-stock">
+        <div class="card">
+          <div class="card-title">Stock / Abastecimiento <span class="sub" id="stock-alertas"></span></div>
+          <div id="stock-lista"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Acciones</div>
+          <button class="btn" onclick="abrirModalStock()"><i class="ti ti-plus"></i> Agregar producto</button>
+        </div>
+      </div>
+
+      <!-- TAB VENCIMIENTOS -->
+      <div class="tab-content" id="tc-vencimientos">
+        <div class="card">
+          <div class="card-title">Vencimientos</div>
+          <div class="sec-label rojo">Vencidos / Urgentes</div>
+          <div id="venc-urgentes"></div>
+          <hr class="sep">
+          <div class="sec-label amarillo">Próximos 7 días</div>
+          <div id="venc-proximos"></div>
+          <hr class="sep">
+          <div class="sec-label" style="color:var(--gris-txt)">Pagados</div>
+          <div id="venc-pagados"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Acciones</div>
+          <button class="btn" onclick="abrirModalVencimiento()"><i class="ti ti-plus"></i> Agregar vencimiento</button>
+        </div>
+      </div>
+
+    </div><!-- /sec-negocios -->
+
+    <!-- ═══ MENSAJES ═══ -->
+    <div class="section" id="sec-mensajes">
+      <div class="card">
+        <div class="card-title">Preguntas de Abril <span class="sub" id="preg-count">—</span></div>
+        <div id="preg-sin-bloque" style="display:none">
+          <div class="sec-label amarillo">Abril no supo contestar</div>
+          <div id="preg-sin-lista"></div>
+          <hr class="sep">
+        </div>
+        <div class="sec-label verde">Lo que Abril ya sabe</div>
+        <div id="preg-lista"></div>
+        <button class="btn filled" onclick="abrirEditar('preguntaNueva','nueva')"><i class="ti ti-plus"></i> Enseñarle una pregunta</button>
+        <div style="font-size:11px;color:var(--gris-txt);margin-top:8px">Cuando un cliente pregunte algo parecido, Abril contesta sola con tu respuesta.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Log Alertas Webs <span class="sub" id="log-count">cargando...</span></div>
+        <div id="log-lista"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Conversaciones recientes</div>
+        <div id="conv-lista"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Contenido para redes <span class="sub" id="posts-count">—</span></div>
+        <button class="btn filled" id="btn-gen-post" onclick="generarPostIA()"><i class="ti ti-sparkles"></i> Generar con IA</button>
+        <div style="font-size:11px;color:var(--gris-txt);margin:2px 0 10px">Escribís la idea y la IA arma el post con los datos reales de tu negocio. Tarda unos 20 segundos.</div>
+        <div id="posts-lista"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Módulos Alertas Webs <span class="sub" id="mod-plan-label">—</span></div>
+        <div class="sec-label verde">Los 30 módulos — incluidos en todos los planes</div>
+        <div class="mod-grid" id="mod-grid-todos"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- BOTTOM NAV — 5 botones -->
+  <div id="nav">
+    <button class="nav-btn active" onclick="nav('inicio')" data-tab="inicio">
+      <i class="ti ti-layout-dashboard"></i>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-btn" onclick="nav('clientes')" data-tab="clientes">
+      <i class="ti ti-users"></i>
+      <span>Clientes</span>
+      <span class="nav-badge verde" id="badge-clientes" style="display:none"></span>
+    </button>
+    <button class="nav-btn" onclick="nav('turnos')" data-tab="turnos">
+      <i class="ti ti-calendar"></i>
+      <span>Turnos</span>
+      <span class="nav-badge amarillo" id="badge-turnos" style="display:none"></span>
+    </button>
+    <button class="nav-btn" onclick="nav('negocios')" data-tab="negocios">
+      <i class="ti ti-briefcase"></i>
+      <span>Negocios</span>
+      <span class="nav-badge" id="badge-negocios" style="display:none"></span>
+    </button>
+    <button class="nav-btn" onclick="nav('mensajes')" data-tab="mensajes">
+      <i class="ti ti-message-2"></i>
+      <span>Mensajes</span>
+      <span class="nav-badge amarillo" id="badge-mensajes" style="display:none"></span>
+    </button>
+  </div>
+
+</div><!-- /app -->
+
+<div id="toast"></div>
+
+<!-- ═══ MODALES ═══ -->
+
+<!-- Modal agregar turno -->
+<div class="modal-overlay" id="modal-turno">
+  <div class="modal">
+    <div class="modal-title">Agregar turno <button class="modal-close" onclick="cerrarModal('modal-turno')">✕</button></div>
+    <input class="inp" id="mt-telefono" placeholder="Teléfono (549...)" style="margin-bottom:8px">
+    <input class="inp" id="mt-fecha" type="date" style="margin-bottom:8px">
+    <input class="inp" id="mt-hora" type="time" style="margin-bottom:8px">
+    <input class="inp" id="mt-servicio" placeholder="Servicio / motivo" style="margin-bottom:8px">
+    <button class="btn filled" onclick="confirmarTurno()"><i class="ti ti-check"></i> Guardar turno</button>
+  </div>
+</div>
+
+<!-- Modal agregar cotización -->
+<div class="modal-overlay" id="modal-cotizacion">
+  <div class="modal">
+    <div class="modal-title">Nueva cotización <button class="modal-close" onclick="cerrarModal('modal-cotizacion')">✕</button></div>
+    <input class="inp" id="mc-telefono" placeholder="Teléfono (549...)" style="margin-bottom:8px">
+    <input class="inp" id="mc-monto" type="number" placeholder="Monto $" style="margin-bottom:8px">
+    <input class="inp" id="mc-cliente" placeholder="Nombre cliente" style="margin-bottom:8px">
+    <button class="btn filled" onclick="confirmarCotizacion()"><i class="ti ti-check"></i> Guardar cotización</button>
+  </div>
+</div>
+
+<!-- Modal agregar vencimiento -->
+<div class="modal-overlay" id="modal-vencimiento">
+  <div class="modal">
+    <div class="modal-title">Agregar vencimiento <button class="modal-close" onclick="cerrarModal('modal-vencimiento')">✕</button></div>
+    <input class="inp" id="mv-descripcion" placeholder="Descripción (ej: Dominio .com)" style="margin-bottom:8px">
+    <input class="inp" id="mv-fecha" type="date" style="margin-bottom:8px">
+    <input class="inp" id="mv-tipo" placeholder="Tipo (DOMINIO / FACTURA / OTRO)" style="margin-bottom:8px">
+    <button class="btn filled" onclick="confirmarVencimiento()"><i class="ti ti-check"></i> Guardar vencimiento</button>
+  </div>
+</div>
+
+<!-- Modal agregar producto stock -->
+<div class="modal-overlay" id="modal-stock">
+  <div class="modal">
+    <div class="modal-title">Agregar producto <button class="modal-close" onclick="cerrarModal('modal-stock')">✕</button></div>
+    <input class="inp" id="ms-nombre" placeholder="Nombre del producto" style="margin-bottom:8px">
+    <input class="inp" id="ms-cantidad" type="number" placeholder="Cantidad actual" style="margin-bottom:8px">
+    <input class="inp" id="ms-minimo" type="number" placeholder="Cantidad mínima" style="margin-bottom:8px">
+    <input class="inp" id="ms-proveedor" placeholder="Proveedor" style="margin-bottom:8px">
+    <button class="btn filled" onclick="confirmarStock()"><i class="ti ti-check"></i> Guardar producto</button>
+  </div>
+</div>
+
+<!-- Modal editar (generico: turno, cotizacion, vencimiento, producto) -->
+<div class="modal-overlay" id="modal-editar">
+  <div class="modal">
+    <div class="modal-title"><span id="me-titulo">Editar</span> <button class="modal-close" onclick="cerrarModal('modal-editar')">✕</button></div>
+    <div id="me-campos"></div>
+    <button class="btn filled" onclick="guardarEdicion()"><i class="ti ti-check"></i> Guardar cambios</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   CONFIG — EDITAR POR CLIENTE
+═══════════════════════════════════════════════ */
+const CONFIG = {
+  PANEL_DATA_URL:  'https://nsnhxzqewyilitmseouh.supabase.co/functions/v1/panel-data',
+  TEL_DUENIO:      '',                // VACIO = panel compartido: pide el celular del dueño al entrar. Con un numero fijo = copia propia de un cliente.
+  NEGOCIO:         'Mi negocio',
+  TEL_NEGOCIO:     '',   // WhatsApp del NEGOCIO (el que atiende Abril), ej. '5493496XXXXXX'. Lo usa "¿Olvidaste tu contraseña?".
+  POLL_INTERVAL:   30000,
+  CACHE_KEY:       'rebomba-panel-data-v2',
+  VAPID_PUBLIC_KEY:'BEase7ZK8cgKsWZTkVXPuAN3TUwDsLBmEUssrBHbrFumAh0IS4MiYbrv98fo4ouhOCjxWhXF0xYW2XYRSF4KTAM',
+  PUSH_WORKER_URL:  'https://rebomba-push.jfserviciosweb.workers.dev'
+};
+CONFIG.PWD_KEY = 'panel-pwd-hash-' + CONFIG.TEL_DUENIO;
+/* PANEL COMPARTIDO (22/12/2026): sin telefono fijo, el dueño entra con su celular + su contraseña.
+   Cada negocio guarda su clave y su cache aparte en este dispositivo. */
+const PANEL_COMPARTIDO = !CONFIG.TEL_DUENIO;
+function fijarTel(t) {
+  CONFIG.TEL_DUENIO = t;
+  CONFIG.PWD_KEY = 'panel-pwd-hash-' + t;
+  CONFIG.CACHE_KEY = 'rebomba-panel-data-v2-' + t;
+}
+if (PANEL_COMPARTIDO) fijarTel(localStorage.getItem('panel-tel-duenio') || '');
+// Celular argentino escrito de cualquier forma -> 549XXXXXXXXXX (sin el 0 ni el 15 de adelante).
+function normalizarCel(txt) {
+  let d = String(txt || '').replace(/\D/g, '');
+  if (d.startsWith('549')) d = d.slice(3);
+  else if (d.startsWith('54')) d = d.slice(2);
+  d = d.replace(/^0+/, '');
+  if (d.length === 12 && /^\d{2,4}15\d{6,8}$/.test(d)) d = d.replace(/^(\d{2,4})15/, '$1');
+  const m = d.match(/^(\d{2,4})15(\d{6,8})$/);
+  if (d.length > 10 && m) d = m[1] + m[2];
+  return d.length === 10 ? '549' + d : '';
+}
+
+/* ═══════════════════════════════════════════════
+   MÓDULOS JF — los 30 de la web (13/10/2026)
+   Mismos nombres y numeración que jfserviciosweb.com.
+   Los 30 vienen en TODOS los planes (ya no hay reparto
+   Estratégica 1-9 / Premium 10-21).
+═══════════════════════════════════════════════ */
+const MODULOS = [
+  { n:'01', nombre:'Bienvenida automática' },
+  { n:'02', nombre:'Confirmación de turno + lista de espera' },
+  { n:'03', nombre:'Recordatorio 2 hs antes' },
+  { n:'04', nombre:'Encuesta post-servicio' },
+  { n:'05', nombre:'Alerta de insatisfacción' },
+  { n:'06', nombre:'Reseñas Google' },
+  { n:'07', nombre:'Recuperación de clientes dormidos' },
+  { n:'08', nombre:'Seguimiento de cotización' },
+  { n:'09', nombre:'Reporte semanal inteligente' },
+  { n:'10', nombre:'Catálogo por WhatsApp' },
+  { n:'11', nombre:'Contenido & Redes' },
+  { n:'12', nombre:'Actualización de precios' },
+  { n:'13', nombre:'FAQ con IA' },
+  { n:'14', nombre:'Vencimientos y pagos' },
+  { n:'15', nombre:'Abril — Vendedora IA', estrella:true },
+  { n:'16', nombre:'Stock y abastecimiento' },
+  { n:'17', nombre:'Agenda del dueño' },
+  { n:'18', nombre:'Transcripción de audios' },
+  { n:'19', nombre:'Cotización en PDF' },
+  { n:'20', nombre:'Consulta sin cierre' },
+  { n:'21', nombre:'Cumpleaños del cliente' },
+  { n:'22', nombre:'Alerta de lead frío' },
+  { n:'23', nombre:'Carrito abandonado (tienda online)' },
+  { n:'24', nombre:'Reservas de turno conectadas' },
+  { n:'25', nombre:'Venta cruzada automática' },
+  { n:'26', nombre:'Ofertas relámpago' },
+  { n:'27', nombre:'Carga de catálogo por foto' },
+  { n:'28', nombre:'Llamada perdida a WhatsApp' },
+  { n:'29', nombre:'Avisame cuando haya stock' },
+  { n:'30', nombre:'Aviso de envío con seguimiento' }
+];
+
+/* ═══════════════════════════════════════════════
+   ESTADO LOCAL
+═══════════════════════════════════════════════ */
+let DATA = null;
+let preciosEditados = {};
+let tabActualNegocios = 'pedidos';
+
+/* ═══════════════════════════════════════════════
+   NAVEGACIÓN PRINCIPAL
+═══════════════════════════════════════════════ */
+function nav(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById('content').scrollTop = 0;
+  if (history.replaceState) history.replaceState(null, '', '#' + tab);
+}
+
+/* ═══════════════════════════════════════════════
+   TABS INTERNOS — NEGOCIOS
+═══════════════════════════════════════════════ */
+function tabNegocios(tab) {
+  tabActualNegocios = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('tc-' + tab).classList.add('active');
+}
+
+/* ═══════════════════════════════════════════════
+   LOGIN — contraseña del panel (agregado 06/07)
+═══════════════════════════════════════════════ */
+async function sha256Hex(texto) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function mostrarLogin(mensajeError) {
+  const overlay = document.getElementById('loginOverlay');
+  const yaVisible = overlay.style.display === 'flex';
+  overlay.style.display = 'flex';
+  if (mensajeError) document.getElementById('loginError').textContent = mensajeError;
+  if (PANEL_COMPARTIDO) {
+    const t = document.getElementById('loginTelInput');
+    t.style.display = 'block';
+    document.getElementById('loginSub').textContent = 'Ingresá tu celular de dueño y tu contraseña.';
+    if (!t.value && CONFIG.TEL_DUENIO) t.value = CONFIG.TEL_DUENIO.slice(3);
+    t.onkeydown = (e) => { if (e.key === 'Enter') document.getElementById('loginPassInput').focus(); };
+  }
+  if (!yaVisible) {
+    const input = document.getElementById('loginPassInput');
+    input.value = '';
+    (PANEL_COMPARTIDO && !CONFIG.TEL_DUENIO ? document.getElementById('loginTelInput') : input).focus();
+    input.onkeydown = (e) => { if (e.key === 'Enter') intentarLogin(); };
+  }
+}
+
+/* ¿Olvidaste tu contraseña? (agregado 28/09/2026)
+   Abre WhatsApp con RESET_PASS ya escrito, dirigido al número del negocio.
+   El sistema solo responde si el mensaje sale del celular del dueño
+   (tel_duenio), así que es seguro aunque cualquiera toque el link.
+   La clave nueva le llega por WhatsApp; después la puede cambiar por
+   una suya con RESET_PASS:suClave. */
+function olvideClave() {
+  const ayuda = document.getElementById('loginAyuda');
+  const tel = (CONFIG.TEL_NEGOCIO || '').replace(/\D/g, '');
+  ayuda.style.display = 'block';
+  if (tel) {
+    ayuda.innerHTML = 'Se abrió WhatsApp con <b>RESET_PASS</b> ya escrito. <b>Envialo desde tu celular de dueño</b> y te llega una contraseña nueva en segundos.';
+    window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent('RESET_PASS'), '_blank');
+  } else {
+    ayuda.innerHTML = 'Desde <b>tu celular de dueño</b>, mandale <b>RESET_PASS</b> al WhatsApp de tu negocio. Te llega una contraseña nueva en segundos.';
+  }
+}
+
+function ocultarLogin() {
+  document.getElementById('loginOverlay').style.display = 'none';
+}
+
+async function intentarLogin() {
+  const pass = document.getElementById('loginPassInput').value;
+  if (PANEL_COMPARTIDO) {
+    const tel = normalizarCel(document.getElementById('loginTelInput').value);
+    if (!tel) { document.getElementById('loginError').textContent = 'Escribí tu celular con el código de área, sin 0 ni 15 (ej. 3496 123456).'; return; }
+    fijarTel(tel);
+    localStorage.setItem('panel-tel-duenio', tel);
+  }
+  if (!pass) return;
+  const hash = await sha256Hex(pass);
+  localStorage.setItem(CONFIG.PWD_KEY, hash);
+  ocultarLogin();
+  mostrarLoading(true);
+  await cargarDatos(true);
+}
+
+/* ═══════════════════════════════════════════════
+   CARGA DE DATOS
+═══════════════════════════════════════════════ */
+async function cargarDatos(showLoading = false) {
+  if (showLoading) mostrarLoading(true);
+  const passHash = localStorage.getItem(CONFIG.PWD_KEY) || '';
+  try {
+    const res  = await fetch(CONFIG.PANEL_DATA_URL + '?tel_duenio=' + encodeURIComponent(CONFIG.TEL_DUENIO) + '&password_hash=' + encodeURIComponent(passHash), { method:'GET', cache:'no-cache' });
+    if (res.status === 401) {
+      if (showLoading) mostrarLoading(false);
+      mostrarLogin(passHash ? 'Contraseña incorrecta, probá de nuevo.' : '');
+      return;
+    }
+    const json = await res.json();
+    DATA = json;
+    localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify({ ts: Date.now(), data: json }));
+    renderTodo();
+  } catch (err) {
+    const cached = localStorage.getItem(CONFIG.CACHE_KEY);
+    if (cached) {
+      DATA = JSON.parse(cached).data;
+      renderTodo();
+      showToast('⚡ Datos desde caché local');
+    } else {
+      DATA = getDemoData();
+      renderTodo();
+      showToast('⚠ Sin conexión — datos de demo');
+    }
+  } finally {
+    if (showLoading) mostrarLoading(false);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   RENDER CENTRAL
+═══════════════════════════════════════════════ */
+function renderTodo() {
+  if (!DATA) return;
+  renderHeader();
+  renderKPIs();
+  renderSistema();
+  renderChart();
+  renderDashLeads();
+  renderClientes();
+  renderTurnos();
+  renderLeads();
+  renderPedidos();
+  renderCotizaciones();
+  renderVencimientos();
+  renderStock();
+  renderLog();
+  renderPreguntas();
+  renderConversaciones();
+  renderPosts();
+  renderModulos();
+  renderBadges();
+}
+
+function renderHeader() {
+  document.getElementById('h-negocio').textContent = DATA.config?.negocio || CONFIG.NEGOCIO;
+  document.getElementById('h-estado').textContent  = DATA.sistema?.rebomba || 'Activo';
+}
+
+function renderKPIs() {
+  const k = DATA.kpis || {};
+  document.getElementById('k-consultas').textContent = k.consultas_hoy ?? '—';
+  document.getElementById('k-consultas-delta').textContent = k.consultas_delta || '';
+  document.getElementById('k-turnos').textContent    = k.turnos_pendientes ?? '—';
+  document.getElementById('k-turnos-delta').textContent = k.turnos_confirmados != null ? k.turnos_confirmados + ' confirm.' : '';
+  document.getElementById('k-hot').textContent       = k.leads_hot ?? '—';
+  document.getElementById('k-hot-delta').innerHTML   = k.leads_hot > 0 ? '<span style="color:var(--rojo)">Requieren atención</span>' : 'Sin urgentes';
+  document.getElementById('k-cotiz').textContent     = k.cotizaciones_pend ?? '—';
+  document.getElementById('k-cotiz-delta').textContent = k.cotizaciones_pend > 0 ? 'sin respuesta' : 'al día';
+  document.getElementById('k-venc').textContent      = k.vencimientos_prox ?? '—';
+  document.getElementById('k-stock').textContent     = k.stock_bajo ?? '—';
+}
+
+function renderSistema() {
+  const s = DATA.sistema || {};
+  const c = DATA.config  || {};
+  document.getElementById('s-rebomba').textContent   = s.rebomba   || '—';
+  document.getElementById('s-wa').textContent        = s.wa_api    || '—';
+  document.getElementById('s-mods').textContent      = MODULOS.length + ' incluidos';
+  document.getElementById('s-msgs-rest').textContent = k('msgs_enviados_hoy') ?? 0;
+  document.getElementById('s-clientes').textContent  = k('clientes_total') || (DATA.clientes || []).length || '—';
+  document.getElementById('s-plan').textContent      = c.plan || '—';
+  document.getElementById('mod-plan-label').textContent = c.plan || '';
+}
+
+function k(key) { return DATA.kpis ? DATA.kpis[key] : null; }
+
+function renderChart() {
+  const vals = DATA.actividad_semanal || [0,0,0,0,0,0,0];
+  const max  = Math.max(...vals, 1);
+  document.getElementById('chart-bars').innerHTML = vals.map((v, i) =>
+    `<div class="bar ${i===6?'active':''}" style="height:${Math.round((v/max)*100)}%" title="${v} msgs"></div>`
+  ).join('');
+}
+
+/* ── CLIENTES ── */
+function renderClientes() {
+  const clientes = DATA.clientes || [];
+  document.getElementById('clientes-count').textContent = clientes.length + ' clientes';
+  document.getElementById('clientes-lista').innerHTML = clientes.length
+    ? clientes.map(clienteHTML).join('')
+    : '<p class="empty-msg">Sin clientes aún</p>';
+}
+
+function clienteHTML(c) {
+  const nivel = (c.nivel || 'NUEVO').toUpperCase();
+  const nivelCls = nivel === 'VIP' ? 'vip' : nivel === 'FRECUENTE' ? 'frecuente' : nivel === 'REGULAR' ? 'regular' : 'nuevo';
+  const pillCls  = nivel === 'VIP' ? 'vip naranja' : nivel === 'FRECUENTE' ? 'verde' : nivel === 'REGULAR' ? 'azul' : 'gris';
+  return `<div class="row" onclick="accionCliente('${esc(c.id)}')">
+    <div class="av ${nivelCls}">${esc(c.ini)}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600">${esc(c.nombre)}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${esc(c.tipo || '—')} · ${esc(c.zona || '—')} · última: ${esc(c.ultima_visita || '—')}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <span class="pill ${pillCls}">${nivel}</span>
+      <div style="font-size:10px;color:var(--gris-txt);margin-top:2px">${c.puntos || 0} pts</div>
+    </div>
+  </div>`;
+}
+
+function filtrarClientes(q) {
+  const clientes = DATA.clientes || [];
+  const filtrados = q
+    ? clientes.filter(c => (c.nombre + c.telefono + c.tipo + c.zona).toLowerCase().includes(q.toLowerCase()))
+    : clientes;
+  document.getElementById('clientes-lista').innerHTML = filtrados.length
+    ? filtrados.map(clienteHTML).join('')
+    : '<p class="empty-msg">Sin resultados</p>';
+}
+
+function accionCliente(id) {
+  const c = (DATA.clientes || []).find(x => x.id === id) || {};
+  const tel = c.telefono, nombre = c.nombre || 'este cliente';
+  if (!tel) return showToast('Sin teléfono registrado');
+  const wa = 'https://wa.me/' + tel.replace(/\D/g,'');
+  if (confirm(`¿Escribir a ${nombre} por WhatsApp?`)) window.open(wa, '_blank');
+}
+
+/* ── LEADS ── */
+function leadHTML(l) {
+  const cls = (l.score || '').toLowerCase().replace('é','e').replace('í','i');
+  const scoreCls = cls === 'frio' ? 'frio' : cls === 'hot' ? 'hot' : 'tibio';
+  const tel = l.telefono || '';
+  return `<div class="row" onclick="${tel ? `window.open('https://wa.me/${tel.replace(/\\D/g,'')}','_blank')` : ''}">
+    <div class="av ${scoreCls}">${esc(l.ini)}</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600">${esc(l.nombre)}</div>
+      <div style="font-size:11px;color:var(--gris-txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(l.msg)}</div>
+    </div>
+    <div style="text-align:right;flex-shrink:0">
+      <span class="pill ${scoreCls}">${l.score}</span>
+      <div style="font-size:10px;color:var(--gris-txt);margin-top:2px">${l.hace}</div>
+    </div>
+  </div>`;
+}
+
+function renderDashLeads() {
+  const hot = (DATA.leads || []).filter(l => l.score === 'HOT').slice(0,3);
+  document.getElementById('dash-leads-list').innerHTML = hot.length
+    ? hot.map(leadHTML).join('')
+    : '<p class="empty-msg">Sin leads calientes ahora</p>';
+}
+
+const ETAPAS_KANBAN = ['NUEVO', 'EN_CONTACTO', 'PROPUESTA', 'GANADO'];
+
+function renderLeads() {
+  const leads = DATA.leads || [];
+  document.getElementById('pipeline-count').textContent = leads.length ? `(${leads.length})` : '—';
+
+  ETAPAS_KANBAN.forEach(etapa => {
+    const enEsta = leads.filter(l => (l.etapa || 'NUEVO') === etapa);
+    document.getElementById('kcount-' + etapa).textContent = enEsta.length;
+    document.getElementById('kcards-' + etapa).innerHTML = enEsta.map(l => `
+      <div class="kanban-card" draggable="true" data-id="${esc(l.id)}">
+        <div class="k-nombre">${esc(l.nombre)}</div>
+        <span class="pill ${(l.score||'').toLowerCase().replace('í','i')}" style="margin-top:4px">${l.score}</span>
+      </div>`).join('');
+  });
+
+  activarDragDropKanban();
+}
+
+function activarDragDropKanban() {
+  document.querySelectorAll('.kanban-card').forEach(card => {
+    card.addEventListener('dragstart', e => {
+      card.classList.add('dragging');
+      e.dataTransfer.setData('text/plain', card.dataset.id);
+    });
+    card.addEventListener('dragend', () => card.classList.remove('dragging'));
+  });
+
+  document.querySelectorAll('.kanban-col').forEach(col => {
+    col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('drag-over'); });
+    col.addEventListener('dragleave', () => col.classList.remove('drag-over'));
+    col.addEventListener('drop', async e => {
+      e.preventDefault();
+      col.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('text/plain');
+      const nuevaEtapa = col.dataset.etapa;
+      const card = document.querySelector(`.kanban-card[data-id="${id}"]`);
+      if (card) col.querySelector('.kanban-cards').appendChild(card); // mover visual al toque
+      const r = await postGAS({ action: 'moverEtapaLead', id, etapa: nuevaEtapa, tel_duenio: CONFIG.TEL_DUENIO });
+      if (r && r.ok === false) {
+        showToast('⚠ ' + (r.error || 'No se pudo mover el lead'));
+      }
+      setTimeout(cargarDatos, 1200);
+    });
+  });
+}
+
+/* ── TURNOS ── */
+function renderTurnos() {
+  // El servidor manda 'nuevo' para un turno recien cargado: se muestra como pendiente.
+  const turnos = (DATA.turnos || []).map(t => t.estado === 'nuevo' ? { ...t, estado: 'pendiente' } : t);
+  document.getElementById('turnos-fecha').textContent = new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+  const conf = turnos.filter(t => t.estado === 'confirmado').length;
+  const pend = turnos.filter(t => t.estado === 'pendiente').length;
+  const canc = turnos.filter(t => t.estado === 'cancelado').length;
+  document.getElementById('t-total').textContent = turnos.length;
+  document.getElementById('t-conf').textContent  = conf;
+  document.getElementById('t-pend').textContent  = pend;
+  document.getElementById('t-canc').textContent  = canc;
+  const hoyAR = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
+  document.getElementById('turnos-lista').innerHTML = turnos.length
+    ? turnos.map(t => `
+      <div class="turno-row">
+        <div class="t-hora">${t.hora}</div>
+        <div class="t-bar ${t.estado}"></div>
+        <div class="t-info">
+          <div class="t-nombre">${esc(t.nombre)}</div>
+          <div class="t-tipo">${esc(t.tipo)}${t.fecha_iso && t.fecha_iso !== hoyAR ? ' · ' + esc(t.fecha) : ''}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+          <span class="pill ${t.estado==='confirmado'?'verde':t.estado==='pendiente'?'ama':'rojo'}">${t.estado}</span>
+          ${t.estado==='pendiente' ? `<button class="btn sm verde" style="margin-top:0;padding:4px 8px" onclick="confirmarTurnoId('${t.id}')">✓</button>` : ''}
+          <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('turno','${t.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('turno','${t.id}')" title="Borrar">🗑</button></div>
+        </div>
+      </div>`).join('')
+    : '<p class="empty-msg">Sin turnos en los próximos días</p>';
+}
+
+/* ── PEDIDOS (MOD28 — los que cierra Abril por WhatsApp) ── */
+function renderPedidos() {
+  const pedidos = DATA.pedidos || [];
+  const activos  = pedidos.filter(p => p.estado === 'NUEVO' || p.estado === 'PREPARANDO' || p.estado === 'ENVIADO');
+  const cerrados = pedidos.filter(p => p.estado === 'ENTREGADO' || p.estado === 'CANCELADO');
+
+  const nuevos = pedidos.filter(p => p.estado === 'NUEVO').length;
+  document.getElementById('pedidos-count').textContent =
+    nuevos > 0 ? nuevos + ' nuevo' + (nuevos > 1 ? 's' : '') : (activos.length ? 'en curso' : 'al día');
+
+  document.getElementById('pedidos-activos').innerHTML = activos.length
+    ? activos.map(pedidoHTML).join('')
+    : '<p class="empty-msg">Sin pedidos pendientes</p>';
+  document.getElementById('pedidos-cerrados').innerHTML = cerrados.length
+    ? cerrados.slice(0, 10).map(pedidoHTML).join('')
+    : '<p class="empty-msg" style="font-size:11px">—</p>';
+}
+
+function pedidoHTML(p) {
+  const estadoCls = p.estado === 'ENTREGADO' ? 'verde'
+                  : p.estado === 'CANCELADO' ? 'rojo'
+                  : p.estado === 'ENVIADO' ? 'frio'
+                  : p.estado === 'PREPARANDO' ? 'ama' : 'naranja';
+  const estadoTxt = p.estado === 'NUEVO' ? 'NUEVO'
+                  : p.estado === 'PREPARANDO' ? 'preparando'
+                  : p.estado === 'ENVIADO' ? 'enviado'
+                  : p.estado === 'ENTREGADO' ? 'entregado' : 'cancelado';
+  const enCurso = (p.estado === 'NUEVO' || p.estado === 'PREPARANDO' || p.estado === 'ENVIADO');
+  const tel = (p.telefono || '').replace(/\D/g, '');
+  return `<div class="row" style="align-items:flex-start">
+    <div class="av nuevo" style="font-size:16px">🛒</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600">${p.numero ? '<span style="color:var(--gris-txt)">#' + esc(p.numero) + '</span> ' : ''}${esc(p.nombre || fmtTel(p.telefono) || '—')}</div>
+      <div style="font-size:12px;margin:2px 0">${esc(p.resumen || '—')}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">
+        Total: <b style="color:var(--verde)">$${Number(p.total||0).toLocaleString('es-AR')}</b> · ${p.hace || p.fecha || ''}
+      </div>
+      ${p.nota ? `<div style="font-size:11px;color:var(--amarillo);margin-top:2px">📝 ${esc(p.nota)}</div>` : ''}
+      ${p.estado === 'ENVIADO' ? `<div style="font-size:11px;color:var(--azul);margin-top:2px">🚚 Enviado ${esc(p.enviado || '')}${p.seguimiento ? ' · 📍 ' + esc(p.seguimiento) : ''}</div>` : ''}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
+      <span class="pill ${estadoCls}">${estadoTxt}</span>
+      ${p.estado === 'NUEVO' ? `
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionPedido('pedidoPreparando','${p.id}')">📦 Preparar</button>
+      ` : ''}
+      ${(p.estado === 'NUEVO' || p.estado === 'PREPARANDO') ? `
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="enviarPedido('${p.id}')">🚚 Enviado</button>
+      ` : ''}
+      ${enCurso ? `
+        <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionPedido('pedidoEntregado','${p.id}')">✓ Entregado</button>
+        <button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionPedido('pedidoCancelado','${p.id}')">✕ Cancelar</button>
+        ${tel ? `<a class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px;text-decoration:none;text-align:center" href="https://wa.me/${tel}" target="_blank">📲 WA</a>` : ''}
+      ` : ''}
+    </div>
+  </div>`;
+}
+
+// MOD30 — "Enviado": marca el pedido y le avisa al cliente por WhatsApp (con seguimiento opcional).
+async function enviarPedido(id) {
+  const p = (DATA.pedidos || []).find(x => x.id === id);
+  const txt = prompt(
+    `Pedido ${p && p.numero ? '#' + p.numero + ' ' : ''}de ${p ? (p.nombre || fmtTel(p.telefono)) : 'este cliente'}.\n\n` +
+    `Código de seguimiento o dato de entrega (opcional).\n` +
+    `Dejalo vacío si no tiene y tocá Aceptar: se le avisa igual que el pedido salió.`
+  );
+  if (txt === null) return;
+  showToast('⏳ Avisando al cliente...');
+  const r = await postGAS({ action: 'pedidoEnviado', id, seguimiento: String(txt).trim() });
+  if (r && r.ok !== false) {
+    showToast(r.via === 'plantilla' ? '🚚 Pedido enviado y cliente avisado ✅'
+            : r.via === 'texto'     ? '🚚 Marcado enviado · el aviso salió como mensaje común (le llega si te escribió en las últimas 24 hs)'
+            : '⚠ Marcado enviado, pero no pude avisarle al cliente. Escribile vos por WA');
+  }
+  setTimeout(cargarDatos, 1500);
+}
+
+async function accionPedido(action, id) {
+  showToast('⏳ Procesando...');
+  const r = await postGAS({ action, id, tel_duenio: CONFIG.TEL_DUENIO });
+  if (r && r.ok === false) {
+    showToast('⚠ ' + (r.error || 'No se pudo procesar'));
+  } else {
+    const msg = action === 'pedidoPreparando' ? '📦 Pedido en preparación'
+              : action === 'pedidoEntregado'  ? '✅ Pedido entregado'
+              : '✕ Pedido cancelado';
+    showToast(msg);
+  }
+  setTimeout(cargarDatos, 1500);
+}
+
+/* ── COTIZACIONES ── */
+function renderCotizaciones() {
+  const cots = DATA.cotizaciones || [];
+  const pend = cots.filter(c => c.estado === 'pendiente');
+  const cerr = cots.filter(c => c.estado !== 'pendiente');
+
+  document.getElementById('cotiz-pendientes').innerHTML = pend.length
+    ? pend.map(cotizHTML).join('')
+    : '<p class="empty-msg">Sin cotizaciones pendientes</p>';
+  document.getElementById('cotiz-cerradas').innerHTML = cerr.length
+    ? cerr.map(cotizHTML).join('')
+    : '<p class="empty-msg" style="font-size:11px">—</p>';
+}
+
+function cotizHTML(c) {
+  const estadoCls = c.estado === 'cerrada' ? 'verde' : c.estado === 'perdida' ? 'rojo' : 'ama';
+  return `<div class="row">
+    <div class="av cot">$</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600">${esc(c.cliente || fmtTel(c.telefono) || '—')}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · $${Number(c.monto||0).toLocaleString('es-AR')}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
+      <span class="pill ${estadoCls}">${c.estado}</span>
+      ${c.estado==='pendiente' ? `
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('cerrar','${c.id}')">✓ Cerrar</button>
+        <button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('seguimiento','${c.id}')">↩ WA</button>
+      ` : ''}
+      <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('cotizacion','${c.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('cotizacion','${c.id}')" title="Borrar">🗑</button></div>
+    </div>
+  </div>`;
+}
+
+async function accionCotiz(tipo, id) {
+  showToast('⏳ Procesando...');
+  const action = tipo === 'cerrar' ? 'cerrarCotizacion' : 'seguimientoCotizacion';
+  const r = await postGAS({ action, id, tel_duenio: CONFIG.TEL_DUENIO });
+  if (r && r.ok === false) {
+    showToast('⚠ ' + (r.error || 'No se pudo procesar'));
+  } else {
+    showToast(tipo === 'cerrar' ? '✅ Cotización cerrada' : '📲 Seguimiento enviado por WA');
+  }
+  setTimeout(cargarDatos, 1500);
+}
+
+/* ── VENCIMIENTOS ── */
+function renderVencimientos() {
+  const venc = DATA.vencimientos || [];
+  const urgentes = venc.filter(v => v.dias <= 0 && v.estado !== 'pagado');
+  const proximos = venc.filter(v => v.dias > 0 && v.dias <= 7 && v.estado !== 'pagado');
+  const pagados  = venc.filter(v => v.estado === 'pagado');
+
+  document.getElementById('venc-urgentes').innerHTML = urgentes.length
+    ? urgentes.map(vencHTML).join('')
+    : '<p class="empty-msg" style="font-size:11px">Sin vencidos</p>';
+  document.getElementById('venc-proximos').innerHTML = proximos.length
+    ? proximos.map(vencHTML).join('')
+    : '<p class="empty-msg" style="font-size:11px">Sin próximos en 7 días</p>';
+  document.getElementById('venc-pagados').innerHTML = pagados.length
+    ? pagados.slice(0,5).map(vencHTML).join('')
+    : '<p class="empty-msg" style="font-size:11px">—</p>';
+}
+
+function vencHTML(v) {
+  const urgente = v.dias <= 0;
+  const cls     = urgente ? 'rojo' : v.dias <= 3 ? 'ama' : 'verde';
+  const diasTxt = v.dias < 0 ? `vencido hace ${Math.abs(v.dias)}d` : v.dias === 0 ? '¡hoy!' : `en ${v.dias}d`;
+  return `<div class="row">
+    <div class="av ${urgente ? 'alerta' : 'nuevo'}">📅</div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:600">${esc(v.descripcion)}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${esc(v.tipo)} · ${esc(v.fecha)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
+      <span class="pill ${cls}">${diasTxt}</span>
+      ${v.estado !== 'pagado' ? `
+        <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="pagarVenc('${v.id}')">✓ Pagado</button>
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="recordarVenc('${v.id}')">🔔 WA</button>
+      ` : '<span class="pill verde">Pagado</span>'}
+      <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('vencimiento','${v.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('vencimiento','${v.id}')" title="Borrar">🗑</button></div>
+    </div>
+  </div>`;
+}
+
+async function pagarVenc(id) {
+  await postGAS({ action:'marcarPagado', id });
+  showToast('✅ Marcado como pagado');
+  setTimeout(cargarDatos, 1500);
+}
+
+async function recordarVenc(id) {
+  const r = await postGAS({ action:'recordarVencimiento', id, tel_duenio: CONFIG.TEL_DUENIO });
+  showToast(r && r.ok ? '📲 Recordatorio enviado por WA' : '⚠ ' + (r?.error || 'No se pudo enviar'));
+}
+
+/* ── STOCK ── */
+function renderStock() {
+  const stock   = DATA.stock || [];
+  const alertas = stock.filter(s => s.alerta).length;
+  document.getElementById('stock-alertas').textContent = alertas > 0 ? alertas + ' alertas' : 'OK';
+  document.getElementById('stock-lista').innerHTML = stock.length
+    ? stock.map(stockHTML).join('')
+    : '<p class="empty-msg">Sin productos registrados</p>';
+}
+
+function stockHTML(s) {
+  const pct   = s.minimo > 0 ? Math.min((s.actual / s.minimo) * 100, 100) : 100;
+  const cls   = s.alerta ? 'bajo' : pct < 150 ? 'medio' : 'ok';
+  return `<div class="stock-row">
+    <div class="av ${s.alerta ? 'alerta' : 'nuevo'}" style="font-size:16px">${s.alerta ? '⚠' : '📦'}</div>
+    <div class="stock-bar">
+      <div class="stock-nombre">${esc(s.nombre)}</div>
+      <div class="stock-info">mín: ${esc(s.minimo)} · proveedor: ${esc(s.proveedor)}${s.desc_desde && s.desc_pct ? ' · 🏷️ desde ' + esc(s.desc_desde) + ': ' + esc(s.desc_pct) + '% off' : ''}${s.esperando > 0 ? ' · 🔔 ' + esc(s.esperando) + ' esperando' : ''}</div>
+      <div style="margin-top:4px;height:3px;background:var(--gris-borde);border-radius:2px">
+        <div style="height:100%;width:${pct}%;background:${s.alerta?'var(--rojo)':pct<150?'var(--amarillo)':'var(--verde)'};border-radius:2px"></div>
+      </div>
+    </div>
+    <div class="stock-nivel ${cls}">${s.actual}</div>
+    ${(s.alerta || s.actual <= 0) ? `<button class="btn sm rojo" style="margin:0;width:auto;font-size:9px" onclick="pedidoHecho('${s.id}')">Pedido</button>` : ''}
+    <button class="btn sm" style="margin:0;width:auto;font-size:9px" onclick="descuentoProducto('${s.id}')">🏷️</button>
+    <button class="btn sm" style="margin:0;width:auto;font-size:9px" onclick="abrirEditar('producto','${s.id}')" title="Editar">✎</button>
+    <button class="btn sm rojo" style="margin:0;width:auto;font-size:9px" onclick="borrarItem('producto','${s.id}')" title="Borrar">🗑</button>
+  </div>`;
+}
+
+// Botón "Pedido" (29/09/2026): cuando llega la mercadería, el dueño carga
+// la cantidad nueva y se guarda en el catálogo (la misma lista que usan
+// WhatsApp y Abril). Antes mandaba 'marcarPedidoHecho', que no hacía nada.
+async function pedidoHecho(id) {
+  const item = (DATA.stock || []).find(s => s.id === id);
+  const txt = prompt(`¿Cuántas unidades de "${item ? item.nombre : 'este producto'}" tenés ahora?`);
+  if (txt === null) return;
+  const cantidad = parseFloat(String(txt).replace(',', '.'));
+  if (isNaN(cantidad) || cantidad < 0) return showToast('⚠ Ingresá un número válido');
+  const r = await postGAS({ action:'actualizarStock', id, cantidad });
+  if (r && r.ok !== false) {
+    // MOD29: si el producto estaba en 0, el servidor avisa solo a los clientes anotados con AVISAME
+    showToast(r.esperando > 0 ? `✅ Stock actualizado · 🔔 Avisé a ${r.avisados} de ${r.esperando} cliente(s) que esperaban`
+                              : '✅ Stock actualizado'); // si falló, postGAS ya mostró el error
+  }
+  setTimeout(cargarDatos, 1500);
+}
+
+// Descuento por cantidad (desde N unidades, X% off). El sistema lo aplica solo al cerrar el pedido.
+async function descuentoProducto(id) {
+  const item = (DATA.stock || []).find(s => s.id === id);
+  const actual = item && item.desc_desde && item.desc_pct ? `\nHoy: desde ${item.desc_desde} unidades, ${item.desc_pct}% off.` : '';
+  const txt = prompt(
+    `Descuento por cantidad para "${item ? item.nombre : 'este producto'}".${actual}\n\n` +
+    `Escribí: cantidad mínima y porcentaje.\nEj: 3 10  → desde 3 unidades, 10% de descuento.\n` +
+    `Escribí 0 para quitar el descuento.`
+  );
+  if (txt === null) return;
+  const t = String(txt).trim().toLowerCase();
+  let body;
+  if (t === '0' || t === 'quitar' || t === 'no') {
+    body = { action: 'cargarDescuento', id, quitar: true };
+  } else {
+    const m = t.replace(',', '.').match(/(\d+)\D+(\d+(?:\.\d+)?)/);
+    if (!m) return showToast('⚠ Escribí dos números, ej: 3 10');
+    body = { action: 'cargarDescuento', id, desde: parseInt(m[1]), pct: parseFloat(m[2]) };
+  }
+  const r = await postGAS(body);
+  if (r && r.ok !== false) showToast(body.quitar ? '✅ Descuento quitado' : '✅ Descuento cargado');
+  setTimeout(cargarDatos, 1500);
+}
+
+/* ── EDITAR / BORRAR (turnos, cotizaciones, vencimientos, productos) ── */
+const EDITABLES = {
+  turno: {
+    titulo: 'Editar turno', accion: 'editarTurno', borrar: 'borrarTurno',
+    lista: () => DATA.turnos || [],
+    campos: [
+      { k: 'telefono', label: 'Teléfono (con 549)', tipo: 'text', val: x => x.telefono || '' },
+      { k: 'fecha',    label: 'Fecha',             tipo: 'date', val: x => x.fecha_iso || '' },
+      { k: 'hora',     label: 'Hora',              tipo: 'time', val: x => x.hora_hhmm || '' },
+      { k: 'servicio', label: 'Servicio / motivo', tipo: 'text', val: x => (x.tipo && x.tipo !== 'Consulta') ? x.tipo : '' }
+    ],
+    nombre: x => x.nombre || 'este turno'
+  },
+  cotizacion: {
+    titulo: 'Editar cotización', accion: 'editarCotizacion', borrar: 'borrarCotizacion',
+    lista: () => DATA.cotizaciones || [],
+    campos: [
+      { k: 'monto',    label: 'Monto $',  tipo: 'number', val: x => x.monto || '' },
+      { k: 'telefono', label: 'Teléfono', tipo: 'text',   val: x => x.telefono || '' }
+    ],
+    nombre: x => x.cliente || 'esta cotización'
+  },
+  vencimiento: {
+    titulo: 'Editar vencimiento', accion: 'editarVencimiento', borrar: 'borrarVencimiento',
+    lista: () => DATA.vencimientos || [],
+    campos: [
+      { k: 'descripcion',       label: 'Descripción', tipo: 'text', val: x => x.descripcion === '—' ? '' : x.descripcion },
+      { k: 'fecha_vencimiento', label: 'Fecha',       tipo: 'date', val: x => x.fecha_iso || '' },
+      { k: 'tipo',              label: 'Tipo',        tipo: 'text', val: x => x.tipo === '—' ? '' : x.tipo }
+    ],
+    nombre: x => x.descripcion || 'este vencimiento'
+  },
+  producto: {
+    titulo: 'Editar producto', accion: 'editarProducto', borrar: 'borrarProducto',
+    lista: () => DATA.stock || [],
+    campos: [
+      { k: 'nombre',    label: 'Nombre',            tipo: 'text',   val: x => x.nombre || '' },
+      { k: 'minimo',    label: 'Cantidad mínima',   tipo: 'number', val: x => x.minimo || '' },
+      { k: 'proveedor', label: 'Proveedor',         tipo: 'text',   val: x => x.proveedor === '—' ? '' : x.proveedor }
+    ],
+    nombre: x => x.nombre || 'este producto'
+  },
+  // 09/12/2026 PREGUNTAS DE ABRIL
+  pregunta: {
+    titulo: 'Editar pregunta', accion: 'guardarPregunta', borrar: 'borrarPregunta',
+    lista: () => DATA.preguntas || [],
+    campos: [
+      { k: 'pregunta',  label: 'Pregunta del cliente', tipo: 'text',     val: x => x.pregunta || '' },
+      { k: 'respuesta', label: 'Respuesta de Abril',   tipo: 'textarea', val: x => x.respuesta || '' }
+    ],
+    nombre: x => x.pregunta || 'esta pregunta'
+  },
+  preguntaNueva: {
+    titulo: 'Enseñarle una pregunta a Abril', accion: 'guardarPregunta',
+    lista: () => [{ id: 'nueva', pregunta: '', respuesta: '' }],
+    campos: [
+      { k: 'pregunta',  label: 'Pregunta (como la haría un cliente)', tipo: 'text',     val: x => '' },
+      { k: 'respuesta', label: 'Respuesta',                           tipo: 'textarea', val: x => '' }
+    ],
+    nombre: x => 'nueva'
+  },
+  sinresp: {
+    titulo: 'Contestar lo que Abril no supo', accion: 'responderPregunta',
+    lista: () => DATA.sin_respuesta || [],
+    campos: [
+      { k: 'pregunta',  label: 'Pregunta (podés ajustarla)', tipo: 'text',     val: x => x.texto || '' },
+      { k: 'respuesta', label: 'Tu respuesta',               tipo: 'textarea', val: x => '' }
+    ],
+    nombre: x => x.texto || 'esta pregunta'
+  }
+};
+let EDITANDO = null;
+
+function abrirEditar(tipo, id) {
+  const cfg = EDITABLES[tipo];
+  const item = cfg && cfg.lista().find(x => x.id === id);
+  if (!item) return showToast('⚠ No encontré el registro, actualizá el panel');
+  EDITANDO = { tipo, id };
+  document.getElementById('me-titulo').textContent = cfg.titulo;
+  document.getElementById('me-campos').innerHTML = cfg.campos.map(c =>
+    `<label style="font-size:11px;color:var(--gris-txt);display:block;margin-bottom:2px">${esc(c.label)}</label>` +
+    (c.tipo === 'textarea'
+      ? `<textarea class="inp" id="me-${c.k}" rows="4" maxlength="1000" style="margin-bottom:8px;width:100%;resize:vertical">${esc(c.val(item))}</textarea>`
+      : `<input class="inp" id="me-${c.k}" type="${c.tipo}" value="${esc(c.val(item))}" style="margin-bottom:8px">`)
+  ).join('');
+  document.getElementById('modal-editar').classList.add('show');
+}
+
+async function guardarEdicion() {
+  if (!EDITANDO) return;
+  const cfg = EDITABLES[EDITANDO.tipo];
+  const body = { action: cfg.accion, id: EDITANDO.id };
+  if (EDITANDO.tipo === 'preguntaNueva') delete body.id;
+  cfg.campos.forEach(c => { body[c.k] = document.getElementById('me-' + c.k).value; });
+  if (EDITANDO.tipo !== 'borrar' && ['pregunta','preguntaNueva','sinresp'].includes(EDITANDO.tipo) &&
+      (!String(body.pregunta || '').trim() || !String(body.respuesta || '').trim())) {
+    return showToast('⚠ Completá la pregunta y la respuesta');
+  }
+  const r = await postGAS(body);
+  if (!r || r.ok === false) return; // postGAS ya mostró el error
+  cerrarModal('modal-editar');
+  EDITANDO = null;
+  showToast('✅ Cambios guardados');
+  setTimeout(cargarDatos, 1200);
+}
+
+async function borrarItem(tipo, id) {
+  const cfg = EDITABLES[tipo];
+  const item = cfg && cfg.lista().find(x => x.id === id);
+  if (!item) return showToast('⚠ No encontré el registro, actualizá el panel');
+  if (!confirm('¿Seguro que querés borrar "' + cfg.nombre(item) + '"?\nNo se puede deshacer.')) return;
+  const r = await postGAS({ action: cfg.borrar, id });
+  if (!r || r.ok === false) return;
+  showToast('🗑 Borrado');
+  setTimeout(cargarDatos, 1200);
+}
+
+/* ── PREGUNTAS DE ABRIL (09/12/2026) ── */
+function renderPreguntas() {
+  const sin = DATA.sin_respuesta || [];
+  const faq = DATA.preguntas || [];
+  const cuenta = document.getElementById('preg-count');
+  if (!cuenta) return;
+  cuenta.textContent = sin.length ? sin.length + ' sin responder' : faq.length + ' cargadas';
+  document.getElementById('preg-sin-bloque').style.display = sin.length ? 'block' : 'none';
+  document.getElementById('preg-sin-lista').innerHTML = sin.map(q => `
+    <div class="row" style="align-items:flex-start;cursor:default">
+      <div class="av alerta" style="font-size:15px">?</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;white-space:pre-wrap;word-break:break-word">${esc(q.texto)}</div>
+        <div style="font-size:11px;color:var(--gris-txt)">${esc(q.fecha || '')}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
+        <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 8px" onclick="abrirEditar('sinresp','${esc(q.id)}')">✍ Responder</button>
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 8px" onclick="descartarPregunta('${esc(q.id)}')">✕ Descartar</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('preg-lista').innerHTML = faq.length
+    ? faq.map(q => `
+    <div class="row" style="align-items:flex-start;cursor:default">
+      <div class="av nuevo" style="font-size:15px">💬</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;word-break:break-word">${esc(q.pregunta)}</div>
+        <div style="font-size:12px;color:var(--gris-txt);white-space:pre-wrap;word-break:break-word">${esc(q.respuesta)}</div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button class="btn sm" style="margin:0;width:auto;font-size:9px" onclick="abrirEditar('pregunta','${esc(q.id)}')" title="Editar">✎</button>
+        <button class="btn sm rojo" style="margin:0;width:auto;font-size:9px" onclick="borrarItem('pregunta','${esc(q.id)}')" title="Borrar">🗑</button>
+      </div>
+    </div>`).join('')
+    : '<p class="empty-msg">Abril todavía no tiene preguntas cargadas. Enseñale la primera con el botón de abajo.</p>';
+}
+
+async function descartarPregunta(id) {
+  if (!confirm('¿Descartar esta pregunta? Deja de figurar como pendiente.')) return;
+  const r = await postGAS({ action: 'descartarPregunta', id });
+  if (!r || r.ok === false) return;
+  showToast('✅ Descartada');
+  setTimeout(cargarDatos, 1000);
+}
+
+/* ── LOG / CONVERSACIONES ── */
+function renderLog() {
+  const log = DATA.log || [];
+  document.getElementById('log-count').textContent = log.length + ' entradas';
+  document.getElementById('log-lista').innerHTML = log.map(l =>
+    `<div class="log-row">
+      <span class="log-mod">${esc(l.mod)}</span>
+      <span class="log-txt">${fmtWA(l.txt)}</span>
+      <span class="log-hora">${l.hora}</span>
+    </div>`
+  ).join('') || '<p class="empty-msg">Sin actividad aún</p>';
+}
+
+/* ── POSTS (MOD11 — contenido para redes que generó la IA) ── */
+function renderPosts() {
+  const posts = DATA.posts || [];
+  document.getElementById('posts-count').textContent = posts.length ? posts.length + ' recientes' : '—';
+  document.getElementById('posts-lista').innerHTML = posts.length
+    ? posts.map(p => `
+      <div class="row" style="align-items:flex-start;flex-wrap:wrap">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600">${esc(p.titulo)}</div>
+          <div style="font-size:11px;color:var(--gris-txt)">${esc(p.hace || p.fecha)}</div>
+          ${p.imagen ? `<div style="margin-top:6px"><img src="${esc(p.imagen)}" alt="" loading="lazy" style="max-width:100%;width:240px;border-radius:8px;display:block"><a href="${esc(p.imagen)}" target="_blank" rel="noopener" download style="font-size:11px;color:var(--verde);display:inline-block;margin-top:4px">⬇ Descargar imagen</a></div>` : ''}
+          <details style="margin-top:4px">
+            <summary style="font-size:11px;color:var(--verde);cursor:pointer">Ver texto</summary>
+            <div style="font-size:12px;white-space:pre-wrap;margin-top:6px">${esc(p.contenido)}</div>
+          </details>
+          ${p.corto ? `<details style="margin-top:4px"><summary style="font-size:11px;color:var(--verde);cursor:pointer">✂️ Versión corta (estado / historia)</summary><div style="font-size:12px;white-space:pre-wrap;margin-top:6px">${esc(p.corto)}</div><button class="btn sm" style="margin-top:6px;font-size:9px;padding:3px 8px" onclick="copiarCorto('${esc(p.id)}')">📋 Copiar corta</button></details>` : ''}
+        </div>
+        <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 8px;flex-shrink:0" onclick="copiarPost('${esc(p.id)}')">📋 Copiar</button>
+      </div>`).join('')
+    : '<p class="empty-msg">Todavía no generaste posts. Escribile POST: y el tema al bot.</p>';
+}
+
+// MOD11 — "Generar con IA": pide un post desde el panel (mismo generador que el comando POST de WhatsApp).
+let generandoPostIA = false;
+async function generarPostIA() {
+  if (generandoPostIA) return showToast('⏳ Ya se está generando un post, esperá un momento');
+  const idea = prompt('¿Sobre qué querés el post?\n\nEj: promo del fin de semana, un tip de tu rubro, presentar un producto nuevo.');
+  if (idea === null) return;
+  const texto = String(idea).trim();
+  if (texto.length < 6) return showToast('⚠ Escribí una idea un poco más larga');
+  if (CONFIG.DEMO) { showToast('Modo demo: acción simulada'); return; }
+  const btn = document.getElementById('btn-gen-post');
+  const textoBtn = btn ? btn.innerHTML : '';
+  generandoPostIA = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Generando tu post… (unos 20 segundos)'; }
+  try {
+    const r = await postGAS({ action: 'generarPost', idea: texto });
+    if (r && r.ok !== false) {
+      showToast(r.msg || '✅ Post generado');
+      await cargarDatos();
+    }
+  } finally {
+    generandoPostIA = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = textoBtn; }
+  }
+}
+
+async function copiarCorto(id) {
+  const p = (DATA.posts || []).find(x => x.id === id);
+  if (!p || !p.corto) return showToast('⚠ No encontré la versión corta');
+  try {
+    await navigator.clipboard.writeText(p.corto);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = p.corto; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  showToast('✅ Versión corta copiada');
+}
+
+async function copiarPost(id) {
+  const p = (DATA.posts || []).find(x => x.id === id);
+  if (!p) return showToast('⚠ No encontré ese post');
+  try {
+    await navigator.clipboard.writeText(p.contenido);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = p.contenido; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch {}
+    ta.remove();
+  }
+  showToast('✅ Post copiado — pegalo en Instagram o Facebook');
+}
+
+function renderConversaciones() {
+  const convs = DATA.conversaciones || [];
+  document.getElementById('conv-lista').innerHTML = convs.length
+    ? convs.map(c => `
+      <div class="row">
+        <div class="av nuevo">${esc((c.nombre||'?')[0].toUpperCase())}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:13px;font-weight:600">${esc(c.nombre)}</div>
+          <div style="font-size:11px;color:var(--gris-txt)">Primer: ${esc(c.primer_cont)} · Último: ${esc(c.ultimo_msg)}</div>
+        </div>
+      </div>`).join('')
+    : '<p class="empty-msg">Sin conversaciones</p>';
+}
+
+/* ── MÓDULOS ── */
+function renderModulos() {
+  // Los 26 vienen en todos los planes: se muestran todos como incluidos.
+  document.getElementById('mod-grid-todos').innerHTML = MODULOS.map(m => `<div class="mod-card on">
+        <div class="mod-num">MOD ${m.n}${m.estrella ? ' ⭐' : ''}</div>
+        <div class="mod-name">${m.nombre}</div>
+        <span class="pill verde">Incluido</span>
+      </div>`).join('');
+}
+
+/* ── BADGES ── */
+function renderBadges() {
+  const hot  = (DATA.leads   || []).filter(l => l.score === 'HOT').length;
+  const pend = (DATA.turnos  || []).filter(t => t.estado === 'pendiente').length;
+  const neg  = (DATA.kpis?.pedidos_nuevos || 0) + (DATA.kpis?.cotizaciones_pend || 0) + (DATA.kpis?.vencimientos_prox || 0) + (DATA.kpis?.stock_bajo || 0);
+
+  const bl = document.getElementById('badge-leads');   // ya no existe, está en negocios
+  const bt = document.getElementById('badge-turnos');
+  const bn = document.getElementById('badge-negocios');
+  const bm = document.getElementById('badge-mensajes');
+  const sinR = (DATA.sin_respuesta || []).length;
+  if (bm) { if (sinR > 0) { bm.textContent = sinR; bm.style.display = 'flex'; } else bm.style.display = 'none'; }
+
+  if (pend > 0) { bt.textContent = pend; bt.style.display = 'flex'; } else bt.style.display = 'none';
+  if (neg  > 0) { bn.textContent = neg;  bn.style.display = 'flex'; } else bn.style.display = 'none';
+  if (hot  > 0) { document.getElementById('badge-clientes').textContent = hot; document.getElementById('badge-clientes').style.display = 'flex'; } else document.getElementById('badge-clientes').style.display = 'none';
+}
+
+/* ═══════════════════════════════════════════════
+   MODALES
+═══════════════════════════════════════════════ */
+function abrirModalTurno()       { document.getElementById('modal-turno').classList.add('show'); }
+function abrirModalCotizacion()  { document.getElementById('modal-cotizacion').classList.add('show'); }
+function abrirModalVencimiento() { document.getElementById('modal-vencimiento').classList.add('show'); }
+function abrirModalStock()       { document.getElementById('modal-stock').classList.add('show'); }
+function cerrarModal(id)         { document.getElementById(id).classList.remove('show'); }
+
+async function confirmarTurno() {
+  const turno = {
+    telefono: document.getElementById('mt-telefono').value,
+    fecha:    document.getElementById('mt-fecha').value,
+    hora:     document.getElementById('mt-hora').value,
+    servicio: document.getElementById('mt-servicio').value
+  };
+  if (!turno.telefono || !turno.fecha || !turno.hora) return showToast('⚠ Completá teléfono, fecha y hora');
+  const r = await postGAS({ action:'agregarTurno', turno });
+  if (!r || r.ok === false) return;
+  cerrarModal('modal-turno');
+  showToast('✅ Turno agregado');
+  setTimeout(cargarDatos, 1500);
+}
+
+async function confirmarTurnoId(id) {
+  await postGAS({ action:'confirmarTurno', id });
+  showToast('✅ Turno confirmado');
+  setTimeout(cargarDatos, 1500);
+}
+
+async function confirmarCotizacion() {
+  const cotizacion = {
+    telefono:   document.getElementById('mc-telefono').value,
+    monto:      document.getElementById('mc-monto').value,
+    cliente_id: document.getElementById('mc-cliente').value
+  };
+  if (!cotizacion.telefono) return showToast('⚠ Ingresá el teléfono');
+  await postGAS({ action:'agregarCotizacion', cotizacion });
+  cerrarModal('modal-cotizacion');
+  showToast('✅ Cotización guardada');
+  setTimeout(cargarDatos, 1500);
+}
+
+async function confirmarVencimiento() {
+  const vencimiento = {
+    descripcion:       document.getElementById('mv-descripcion').value,
+    fecha_vencimiento: document.getElementById('mv-fecha').value,
+    tipo:              document.getElementById('mv-tipo').value || 'OTRO'
+  };
+  if (!vencimiento.descripcion) return showToast('⚠ Ingresá la descripción');
+  if (!vencimiento.fecha_vencimiento) return showToast('⚠ Elegí la fecha de vencimiento');
+  const r = await postGAS({ action:'agregarVencimiento', vencimiento });
+  if (!r || r.ok === false) return;
+  cerrarModal('modal-vencimiento');
+  showToast('✅ Vencimiento guardado');
+  setTimeout(cargarDatos, 1500);
+}
+
+async function confirmarStock() {
+  const producto = {
+    nombre:    document.getElementById('ms-nombre').value,
+    monto:     document.getElementById('ms-cantidad').value,
+    minimo:    document.getElementById('ms-minimo').value,
+    proveedor: document.getElementById('ms-proveedor').value
+  };
+  if (!producto.nombre) return showToast('⚠ Ingresá el nombre del producto');
+  await postGAS({ action:'agregarProducto', producto });
+  cerrarModal('modal-stock');
+  showToast('✅ Producto agregado');
+  setTimeout(cargarDatos, 1500);
+}
+
+/* ═══════════════════════════════════════════════
+   ACCIONES GAS
+═══════════════════════════════════════════════ */
+async function accion(tipo) {
+  showToast('⏳ Procesando...');
+  const r = await postGAS({ action: tipo, tel_duenio: CONFIG.TEL_DUENIO });
+  if (r && r.ok === false) {
+    showToast('⚠ ' + (r.error || 'No se pudo procesar'));
+    return;
+  }
+  const msgs = {
+    'seguimiento-hot':    `✅ Seguimiento enviado a ${r?.enviados ?? 0} de ${r?.total ?? 0} leads HOT`,
+    'archivar-frios':     `🗑 ${r?.archivados ?? 0} leads fríos archivados`,
+    'recordar-pendientes':`📲 Recordatorio enviado a ${r?.enviados ?? 0} de ${r?.total ?? 0} turnos pendientes`
+  };
+  showToast(msgs[tipo] || '✅ Listo');
+  setTimeout(cargarDatos, 2000);
+}
+
+async function postGAS(body) {
+  try {
+    const passHash = localStorage.getItem(CONFIG.PWD_KEY) || '';
+    const res = await fetch(CONFIG.PANEL_DATA_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, tel_duenio: CONFIG.TEL_DUENIO, password_hash: passHash })
+    });
+    if (res.status === 401) {
+      mostrarLogin('Tu sesión venció — ingresá la contraseña de nuevo.');
+      return { ok: false, error: 'Sesión vencida' };
+    }
+    const result = await res.json();
+    if (result.ok === false) showToast('⚠ ' + (result.error || 'Error al procesar'));
+    return result;
+  } catch {
+    await guardarEnCola(body);
+    showToast('📴 Sin conexión — en cola para cuando vuelva internet');
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   COLA OFFLINE (IndexedDB)
+═══════════════════════════════════════════════ */
+async function guardarEnCola(data) {
+  try {
+    const db = await abrirDB();
+    const tx = db.transaction('pendientes', 'readwrite');
+    tx.objectStore('pendientes').add({ url: CONFIG.PANEL_DATA_URL, data, ts: Date.now() });
+    if ('serviceWorker' in navigator && 'sync' in ServiceWorkerRegistration.prototype) {
+      const reg = await navigator.serviceWorker.ready;
+      await reg.sync.register('sync-rebomba');
+    }
+  } catch { /* silencioso */ }
+}
+
+function abrirDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('rebomba-offline', 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore('pendientes', { keyPath:'id', autoIncrement:true });
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = reject;
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   DEMO DATA
+═══════════════════════════════════════════════ */
+function getDemoData() {
+  return {
+    config: { negocio: CONFIG.NEGOCIO, plan:'Premium', mods_activos:12, msgs_restantes:847 },
+    kpis:   { consultas_hoy:18, consultas_delta:'+8% vs ayer', turnos_pendientes:4, turnos_confirmados:3, leads_hot:3, msgs_enviados_hoy:31, cotizaciones_pend:2, vencimientos_prox:1, stock_bajo:2, clientes_total:47 },
+    sistema:{ rebomba:'Activo', wa_api:'Conectado', vendedor_ia:'Activo' },
+    actividad_semanal:[12,18,9,24,16,22,31],
+    clientes:[
+      { id:'1', ini:'MG', nombre:'María González',  tipo:'cliente', zona:'centro', ultima_visita:'28/05', nivel:'VIP',       puntos:110, telefono:'5493496551234', estado:'ACTIVO' },
+      { id:'2', ini:'CR', nombre:'Carlos Rodríguez',tipo:'cliente', zona:'norte',  ultima_visita:'20/05', nivel:'FRECUENTE', puntos:55,  telefono:'5493496552345', estado:'ACTIVO' },
+      { id:'3', ini:'AL', nombre:'Ana López',        tipo:'cliente', zona:'sur',   ultima_visita:'10/05', nivel:'REGULAR',   puntos:20,  telefono:'5493496553456', estado:'ACTIVO' },
+      { id:'4', ini:'JT', nombre:'José Test',        tipo:'cliente', zona:'centro', ultima_visita:'31/05', nivel:'NUEVO',    puntos:10,  telefono:'5493496526318', estado:'ACTIVO' }
+    ],
+    leads:[
+      { id:'L1', ini:'MR', nombre:'María Rodríguez', msg:'¿Turno disponible?',        score:'HOT',   hace:'12m', telefono:'5493496554567' },
+      { id:'L2', ini:'JP', nombre:'Juan Pereyra',     msg:'Urgencia · consulta',        score:'HOT',   hace:'28m', telefono:'5493496555678' },
+      { id:'L3', ini:'CS', nombre:'Carolina Sosa',    msg:'Precio y disponibilidad',    score:'HOT',   hace:'45m', telefono:'5493496556789' },
+      { id:'L4', ini:'AM', nombre:'Ana Martínez',     msg:'Pidió información general',  score:'TIBIO', hace:'2h',  telefono:'5493496557890' },
+      { id:'L5', ini:'PL', nombre:'Patricia López',   msg:'Solo preguntó el horario',   score:'FRÍO',  hace:'ayer',telefono:'5493496558901' }
+    ],
+    turnos:[
+      { id:'T1', hora:'09:00', nombre:'María González', tipo:'Consulta general', estado:'confirmado' },
+      { id:'T2', hora:'10:30', nombre:'Carlos Rodríguez',tipo:'Control mensual', estado:'pendiente'  },
+      { id:'T3', hora:'14:00', nombre:'Ana López',       tipo:'Primera visita',  estado:'pendiente'  },
+      { id:'T4', hora:'16:00', nombre:'José Test',       tipo:'Seguimiento',     estado:'cancelado'  }
+    ],
+    cotizaciones:[
+      { id:'C1', cliente:'Pedro Martínez', telefono:'5493496554567', fecha:'30/04', monto:50000, estado:'pendiente' },
+      { id:'C2', cliente:'Laura Fernández',telefono:'5493496555678', fecha:'28/04', monto:85000, estado:'pendiente' },
+      { id:'C3', cliente:'Diego Suárez',   telefono:'5493496556789', fecha:'15/04', monto:32000, estado:'cerrada'   }
+    ],
+    vencimientos:[
+      { id:'V1', descripcion:'Dominio jfserviciosweb.com', tipo:'DOMINIO', fecha:'29/05', dias:-2, estado:'activo' },
+      { id:'V2', descripcion:'Cuota mensual hosting',       tipo:'HOSTING', fecha:'05/06', dias:5,  estado:'activo' },
+      { id:'V3', descripcion:'Licencia antivirus',          tipo:'OTRO',    fecha:'01/03', dias:-91,estado:'pagado' }
+    ],
+    stock:[
+      { id:'S1', nombre:'Resma A4',      actual:2,  minimo:5,  proveedor:'Papelería Norte',   alerta:true,  estado:'activo' },
+      { id:'S2', nombre:'Tóner impresora',actual:1, minimo:2,  proveedor:'OfficeMax',          alerta:true,  estado:'activo' },
+      { id:'S3', nombre:'Café molido',   actual:500,minimo:200,proveedor:'Cabrales',            alerta:false, estado:'activo' }
+    ],
+    preguntas: [],
+    sin_respuesta: [],
+    conversaciones:[
+      { telefono:'5493496551234', nombre:'María González', primer_cont:'01/03', ultimo_msg:'01/05' },
+      { telefono:'5493496552345', nombre:'Carlos Rodríguez',primer_cont:'15/02',ultimo_msg:'28/04' }
+    ],
+    log:[
+      { mod:'MOD 03', txt:'Recordatorio turno enviado a María González',  hora:'08:00' },
+      { mod:'MOD 01', txt:'FAQ respondido a José Test',                   hora:'08:34' },
+      { mod:'MOD 08', txt:'Seguimiento cotización enviado a Pedro Martínez', hora:'09:15' },
+      { mod:'MOD 15', txt:'Vendedor IA activado con María Rodríguez',     hora:'09:48' },
+      { mod:'MOD 16', txt:'Alerta stock bajo — Resma A4',                 hora:'10:00' }
+    ],
+    precios:[
+      { prod:'Servicio básico',   precio:8000  },
+      { prod:'Servicio premium',  precio:15000 },
+      { prod:'Consulta express',  precio:5000  },
+      { prod:'Urgencia',          precio:20000 }
+    ],
+    mods_activos:['01','02','03','04','05','06','07','08','09','10','11','12'],
+    precio_ultimo_cambio:'Hoy 08:42'
+  };
+}
+
+/* ═══════════════════════════════════════════════
+   UI HELPERS
+═══════════════════════════════════════════════ */
+// Escapa texto que escribe un cliente (nombre de perfil de WhatsApp, mensajes,
+// notas) antes de pintarlo con innerHTML. Sin esto, un nombre armado a propósito
+// podía ejecutar código dentro del panel del dueño.
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// FIX_TEL_FORMATO: muestra el telefono como +54 9 3496 52-6318 en vez de 5493496526318 (solo para mostrar; el dato guardado no cambia)
+function fmtTel(v) {
+  const d = String(v ?? '').replace(/\D/g, '');
+  if (d.length === 13 && d.startsWith('549')) {
+    const n = d.slice(3);
+    const area = n.startsWith('11') ? 2 : 4;
+    const rest = n.slice(area);
+    return '+54 9 ' + n.slice(0, area) + ' ' + rest.slice(0, rest.length - 4) + '-' + rest.slice(-4);
+  }
+  return v ? String(v) : '';
+}
+
+/* Formato WhatsApp -> HTML: *negrita*, _cursiva_, ~tachado~ y saltos de línea (siempre escapa primero) */
+function fmtWA(v) {
+  return esc(v)
+    .replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])_([^_\n]+)_(?=[\s).,!?:;]|$)/g, '$1<i>$2</i>')
+    .replace(/~([^~\n]+)~/g, '<s>$1</s>')
+    .replace(/\n/g, '<br>');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function mostrarLoading(show) {
+  document.getElementById('loading').classList.toggle('hidden', !show);
+}
+
+/* ═══════════════════════════════════════════════
+   SERVICE WORKER + PWA
+═══════════════════════════════════════════════ */
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW:', err));
+}
+
+window.addEventListener('offline', () => document.getElementById('offline-bar').classList.add('show'));
+window.addEventListener('online',  () => { document.getElementById('offline-bar').classList.remove('show'); cargarDatos(); });
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').classList.add('visible');
+});
+
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') {
+    document.getElementById('install-banner').classList.remove('visible');
+    showToast('✅ Panel instalado en tu pantalla de inicio');
+  }
+  deferredPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => document.getElementById('install-banner').classList.remove('visible'));
+
+/* ── DEEP LINKS ── */
+const hash = location.hash.replace('#','');
+if (['inicio','clientes','turnos','negocios','mensajes'].includes(hash)) nav(hash);
+
+/* ── INICIO ── */
+if (!CONFIG.TEL_DUENIO) mostrarLogin(''); else cargarDatos(true);
+setInterval(cargarDatos, CONFIG.POLL_INTERVAL);
+
+/* ═══════════════════════════════════════════════
+   PUSH NOTIFICATIONS — suscripción y activación
+═══════════════════════════════════════════════ */
+
+const PUSH_CONFIG = {
+  VAPID_PUBLIC_KEY:'BEase7ZK8cgKsWZTkVXPuAN3TUwDsLBmEUssrBHbrFumAh0IS4MiYbrv98fo4ouhOCjxWhXF0xYW2XYRSF4KTAM',
+  PUSH_WORKER_URL:  'https://rebomba-push.jfserviciosweb.workers.dev'
+};
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4);
+  const base64  = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw     = atob(base64);
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+async function activarPushNotifications() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    showToast('⚠ Tu navegador no soporta notificaciones push');
+    return false;
+  }
+  const permiso = await Notification.requestPermission();
+  if (permiso !== 'granted') {
+    showToast('⚠ Permiso denegado. Habilitalo en config del sitio.');
+    return false;
+  }
+  try {
+    showToast('⏳ Activando...');
+    let reg = await navigator.serviceWorker.getRegistration('./');
+    if (!reg) reg = await navigator.serviceWorker.register('./sw.js');
+    if (!reg.active) {
+      await new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error('SW timeout')), 10000);
+        const worker = reg.installing || reg.waiting;
+        if (worker) {
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'activated') { clearTimeout(timeout); resolve(); }
+          });
+        } else {
+          navigator.serviceWorker.ready.then(() => { clearTimeout(timeout); resolve(); }).catch(reject);
+        }
+      });
+    }
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly:      true,
+        applicationServerKey: urlBase64ToUint8Array(PUSH_CONFIG.VAPID_PUBLIC_KEY)
+      });
+    }
+    const response = await fetch(CONFIG.PANEL_DATA_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'savePushSubscription', subscription: sub.toJSON(), tel_duenio: CONFIG.TEL_DUENIO, password_hash: localStorage.getItem(CONFIG.PWD_KEY) || '' })
+    });
+    const result = await response.json();
+    if (result.ok) {
+      showToast('🔔 Notificaciones activadas');
+      const btn = document.getElementById('btn-push');
+      if (btn) { btn.textContent = '🔔 Notificaciones: ON'; btn.style.color = 'var(--verde)'; }
+      return true;
+    } else {
+      showToast('⚠ Error: ' + (result.error || JSON.stringify(result)));
+      return false;
+    }
+  } catch (err) {
+    showToast('⚠ ' + err.message);
+    return false;
+  }
+}
+
+async function verificarEstadoPush() {
+  if (!('Notification' in window)) return;
+  const btn = document.getElementById('btn-push');
+  if (!btn) return;
+  if (Notification.permission === 'denied') {
+    btn.textContent = '🔕 Notificaciones bloqueadas';
+    btn.style.color = 'var(--rojo)';
+    return;
+  }
+  if (Notification.permission === 'granted') {
+    try {
+      const reg = await navigator.serviceWorker.getRegistration('./');
+      if (reg) {
+        const sub = await reg.pushManager.getSubscription();
+        if (sub) { btn.textContent = '🔔 Notificaciones: ON'; btn.style.color = 'var(--verde)'; }
+      }
+    } catch { /* silencioso */ }
+  }
+}
+
+window.addEventListener('load', () => { verificarEstadoPush(); });
+
+</script>
+</body>
+</html>
