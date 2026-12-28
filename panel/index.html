@@ -946,6 +946,8 @@ function renderSistema() {
 }
 
 function k(key) { return DATA.kpis ? DATA.kpis[key] : null; }
+// 28/12/2026: simbolo de moneda segun la moneda del negocio (USD -> U$D, si no $)
+function simMon() { return String((DATA.config||{}).moneda||'').toUpperCase()==='USD' ? 'U$D ' : '$'; }
 
 function renderChart() {
   const vals = DATA.actividad_semanal || [0,0,0,0,0,0,0];
@@ -1137,7 +1139,7 @@ function pedidoHTML(p) {
       <div style="font-size:13px;font-weight:600">${p.numero ? '<span style="color:var(--gris-txt)">#' + esc(p.numero) + '</span> ' : ''}${esc(p.nombre || fmtTel(p.telefono) || '—')}</div>
       <div style="font-size:12px;margin:2px 0">${esc(p.resumen || '—')}</div>
       <div style="font-size:11px;color:var(--gris-txt)">
-        Total: <b style="color:var(--verde)">$${Number(p.total||0).toLocaleString('es-AR')}</b> · ${p.hace || p.fecha || ''}
+        Total: <b style="color:var(--verde)">${simMon()}${Number(p.total||0).toLocaleString('es-AR')}</b> · ${p.hace || p.fecha || ''}
       </div>
       ${p.nota ? `<div style="font-size:11px;color:var(--amarillo);margin-top:2px">📝 ${esc(p.nota)}</div>` : ''}
       ${p.estado === 'ENVIADO' ? `<div style="font-size:11px;color:var(--azul);margin-top:2px">🚚 Enviado ${esc(p.enviado || '')}${p.seguimiento ? ' · 📍 ' + esc(p.seguimiento) : ''}</div>` : ''}
@@ -1212,7 +1214,7 @@ function cotizHTML(c) {
     <div class="av cot">$</div>
     <div style="flex:1;min-width:0">
       <div style="font-size:13px;font-weight:600">${esc(c.cliente || fmtTel(c.telefono) || '—')}</div>
-      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · $${Number(c.monto||0).toLocaleString('es-AR')}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · ${simMon()}${Number(c.monto||0).toLocaleString('es-AR')}</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
       <span class="pill ${estadoCls}">${c.estado}</span>
