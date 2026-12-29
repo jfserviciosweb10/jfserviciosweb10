@@ -385,11 +385,16 @@ window.addEventListener('orientationchange', setVH);
       <div class="h-logo">ALERTAS WEBS</div>
       <div class="h-negocio" id="h-negocio">Cargando...</div>
     </div>
-    <div class="h-live"><div class="h-live-dot"></div><span id="h-estado">Activo</span></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="h-live"><div class="h-live-dot"></div><span id="h-estado">Activo</span></div>
+      <button class="btn sm" id="btn-bocina" style="margin-top:0" onclick="alternarBocina()" title="Sonido de avisos">🔔</button>
+      <button class="btn sm" style="margin-top:0" onclick="salirPanel()">Salir</button>
+    </div>
   </div>
 
   <!-- CONTENT -->
   <div id="content">
+    <div id="ultimo-envio" style="display:none;margin:8px 16px 0;font-size:12px;opacity:.85"></div>
 
     <!-- ═══ INICIO ═══ -->
     <div class="section active" id="sec-inicio">
@@ -873,6 +878,7 @@ async function cargarDatos(showLoading = false) {
     DATA = json;
     localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify({ ts: Date.now(), data: json }));
     renderTodo();
+    sonarSiHayNovedad();
   } catch (err) {
     const cached = localStorage.getItem(CONFIG.CACHE_KEY);
     if (cached) {
@@ -895,6 +901,7 @@ async function cargarDatos(showLoading = false) {
 function renderTodo() {
   if (!DATA) return;
   renderHeader();
+  renderUltimoEnvio();
   renderKPIs();
   renderSistema();
   renderChart();
@@ -1086,8 +1093,10 @@ function renderTurnos() {
   document.getElementById('t-pend').textContent  = pend;
   document.getElementById('t-canc').textContent  = canc;
   const hoyAR = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
-  document.getElementById('turnos-lista').innerHTML = turnos.length
-    ? turnos.map(t => `
+  const visibles = verCancelados ? turnos : turnos.filter(t => t.estado !== 'cancelado');
+  const botonCanc = canc ? `<button class="btn" onclick="alternarCancelados()">${verCancelados ? 'Ocultar cancelados' : 'Ver cancelados (' + canc + ')'}</button>` : '';
+  document.getElementById('turnos-lista').innerHTML = (visibles.length
+    ? visibles.map(t => `
       <div class="turno-row">
         <div class="t-hora">${t.hora}</div>
         <div class="t-bar ${t.estado}"></div>
@@ -1101,8 +1110,78 @@ function renderTurnos() {
           <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('turno','${t.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('turno','${t.id}')" title="Borrar">🗑</button></div>
         </div>
       </div>`).join('')
-    : '<p class="empty-msg">Sin turnos en los próximos días</p>';
+    : '<p class="empty-msg">Sin turnos en los próximos días</p>') + botonCanc;
 }
+
+let verCancelados = false;
+function alternarCancelados() { verCancelados = !verCancelados; renderTurnos(); }
+
+/* ── ULTIMO MENSAJE, BOCINA Y SALIR (29/12/2026) ── */
+function leerPref(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function guardarPref(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+function renderUltimoEnvio() {
+  const el = document.getElementById('ultimo-envio');
+  const d = DATA.ultimo_envio ? new Date(DATA.ultimo_envio) : null;
+  if (!d || isNaN(d.getTime())) { el.style.display = 'none'; return; }
+  const zona = { timeZone: 'America/Argentina/Buenos_Aires' };
+  const dia = x => x.toLocaleDateString('es-AR', { ...zona, day: '2-digit', month: '2-digit' });
+  const hora = d.toLocaleTimeString('es-AR', { ...zona, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const ahora = new Date();
+  const ar = new Date(ahora.toLocaleString('en-US', zona));
+  const laboral = ar.getDay() >= 1 && ar.getDay() <= 5 && ar.getHours() >= 9 && ar.getHours() < 18;
+  const atrasado = laboral && (ahora - d) > 4 * 3600000;
+  el.style.display = 'block';
+  el.style.color = atrasado ? 'var(--rojo)' : '';
+  el.textContent = (atrasado ? '⚠ ' : '') + 'Último mensaje que envió el sistema: ' + (dia(d) === dia(ahora) ? 'hoy' : 'el ' + dia(d)) + ' a las ' + hora + ' hs';
+}
+
+let audioAvisos = null;
+let vistos = null;
+const bocinaActiva = () => leerPref('rebomba-bocina') !== 'no';
+function pintarBocina() { document.getElementById('btn-bocina').textContent = bocinaActiva() ? '🔔' : '🔕'; }
+function prepararAudio() {
+  try {
+    if (!audioAvisos) audioAvisos = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioAvisos.state === 'suspended') audioAvisos.resume();
+  } catch (e) {}
+}
+// El navegador solo deja sonar después de un toque en la pantalla.
+document.addEventListener('pointerdown', prepararAudio);
+function sonar() {
+  if (!audioAvisos || audioAvisos.state !== 'running') return;
+  [0, 0.25].forEach(t => {
+    const o = audioAvisos.createOscillator(), g = audioAvisos.createGain();
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.3, audioAvisos.currentTime + t);
+    g.gain.exponentialRampToValueAtTime(0.001, audioAvisos.currentTime + t + 0.2);
+    o.connect(g); g.connect(audioAvisos.destination);
+    o.start(audioAvisos.currentTime + t); o.stop(audioAvisos.currentTime + t + 0.2);
+  });
+}
+function alternarBocina() {
+  guardarPref('rebomba-bocina', bocinaActiva() ? 'no' : 'si');
+  pintarBocina();
+  prepararAudio();
+  if (bocinaActiva()) setTimeout(sonar, 150);
+  showToast(bocinaActiva() ? '🔔 Sonido activado' : '🔕 Sonido silenciado en este dispositivo');
+}
+function sonarSiHayNovedad() {
+  const claves = [
+    ...(DATA.turnos || []).map(t => 't' + t.id + t.estado + t.hora + t.fecha),
+    ...(DATA.pedidos || []).map(p => 'p' + p.id),
+    ...(DATA.cotizaciones || []).map(c => 'c' + c.id),
+  ];
+  const hayNueva = vistos && claves.some(k => !vistos.has(k));
+  vistos = new Set(claves);
+  if (hayNueva && bocinaActiva()) sonar();
+}
+function salirPanel() {
+  if (!confirm('¿Salir del panel en este dispositivo?')) return;
+  try { localStorage.removeItem(CONFIG.PWD_KEY); localStorage.removeItem(CONFIG.CACHE_KEY); } catch (e) {}
+  location.reload();
+}
+pintarBocina();
 
 /* ── PEDIDOS (MOD28 — los que cierra Abril por WhatsApp) ── */
 function renderPedidos() {
