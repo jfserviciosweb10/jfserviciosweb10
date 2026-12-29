@@ -1119,7 +1119,8 @@ function alternarCancelados() { verCancelados = !verCancelados; renderTurnos(); 
 
 /* ── PLAN SIN CELULAR (29/12/2026) ── */
 function bloquearSiEsCelular() {
-  const bloquear = !!DATA.config?.solo_pc && /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
+  const prueba = new URLSearchParams(location.search).get('ver') === 'estrategica';   // solo muestra el cartel, nunca desbloquea
+  const bloquear = (!!DATA.config?.solo_pc || prueba) && /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
   let el = document.getElementById('solo-pc');
   if (!bloquear) { if (el) el.remove(); return; }
   if (el) return;
@@ -1128,7 +1129,7 @@ function bloquearSiEsCelular() {
   el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0d1114;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center';
   el.innerHTML = '<div style="font-size:18px;font-weight:700">Tu plan incluye el Panel de WhatsApp en la computadora</div>'
     + '<div style="font-size:14px;opacity:.85">Abrilo desde tu PC. Los avisos y tus pedidos por WhatsApp siguen funcionando en este celular.<br>Para usar el panel también en el celular están los planes JFWEB_MOVI y Premium.</div>'
-    + '<button class="btn" onclick="salirPanel()">Salir</button>';
+    + (prueba ? '<button class="btn" onclick="location.href=location.pathname">Volver a mi panel</button>' : '<button class="btn" onclick="salirPanel()">Salir</button>');
   document.body.appendChild(el);
 }
 
