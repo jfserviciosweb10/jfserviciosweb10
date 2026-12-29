@@ -1093,7 +1093,7 @@ function renderTurnos() {
         <div class="t-bar ${t.estado}"></div>
         <div class="t-info">
           <div class="t-nombre">${esc(t.nombre)}</div>
-          <div class="t-tipo">${esc(t.tipo)}${t.fecha_iso && t.fecha_iso !== hoyAR ? ' · ' + esc(t.fecha) : ''}</div>
+          <div class="t-tipo">${esc(t.tipo)}${t.fecha ? ' · ' + esc(t.fecha) : ''}${t.fecha_iso === hoyAR ? ' (hoy)' : ''}</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
           <span class="pill ${t.estado==='confirmado'?'verde':t.estado==='pendiente'?'ama':'rojo'}">${t.estado}</span>
