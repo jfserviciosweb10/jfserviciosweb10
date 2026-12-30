@@ -1155,12 +1155,10 @@ function renderUltimoEnvio() {
   const dia = x => x.toLocaleDateString('es-AR', { ...zona, day: '2-digit', month: '2-digit' });
   const hora = d.toLocaleTimeString('es-AR', { ...zona, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const ahora = new Date();
-  const ar = new Date(ahora.toLocaleString('en-US', zona));
-  const laboral = ar.getDay() >= 1 && ar.getDay() <= 5 && ar.getHours() >= 9 && ar.getHours() < 18;
-  const atrasado = laboral && (ahora - d) > 4 * 3600000;
+  const fallidos = Number(DATA.envios_fallidos) || 0;   // rojo solo si algo de verdad no salio
   el.style.display = 'block';
-  el.style.color = atrasado ? 'var(--rojo)' : '';
-  el.textContent = (atrasado ? '⚠ ' : '') + 'Último mensaje que envió el sistema: ' + (dia(d) === dia(ahora) ? 'hoy' : 'el ' + dia(d)) + ' a las ' + hora + ' hs';
+  el.style.color = fallidos ? 'var(--rojo)' : '';
+  el.textContent = (fallidos ? `⚠ ${fallidos === 1 ? '1 mensaje no llegó' : fallidos + ' mensajes no llegaron'} en las últimas 24 hs · ` : '') + 'Último mensaje que envió el sistema: ' + (dia(d) === dia(ahora) ? 'hoy' : 'el ' + dia(d)) + ' a las ' + hora + ' hs';
 }
 
 let audioAvisos = null;
