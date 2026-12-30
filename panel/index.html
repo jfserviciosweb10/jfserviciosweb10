@@ -1119,16 +1119,23 @@ function alternarCancelados() { verCancelados = !verCancelados; renderTurnos(); 
 
 /* ── PLAN SIN CELULAR (29/12/2026) ── */
 function bloquearSiEsCelular() {
-  const prueba = new URLSearchParams(location.search).get('ver') === 'estrategica';   // solo muestra el cartel, nunca desbloquea
-  const bloquear = (!!DATA.config?.solo_pc || prueba) && /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
+  // 30/12/2026: cada plan ve el panel donde corresponde. AA y Estrategica: solo PC. MOVI: solo celular. Premium: los dos.
+  const ver = new URLSearchParams(location.search).get('ver');   // ?ver=estrategica / ?ver=movi: solo muestra el cartel, nunca desbloquea
+  const celular = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(navigator.userAgent);
+  const sinCel = (!!DATA.config?.solo_pc || ver === 'estrategica') && celular;
+  const sinPc = (!!DATA.config?.solo_cel || ver === 'movi') && !celular;
   let el = document.getElementById('solo-pc');
-  if (!bloquear) { if (el) el.remove(); return; }
+  if (!sinCel && !sinPc) { if (el) el.remove(); return; }
   if (el) return;
+  const prueba = ver === 'estrategica' || ver === 'movi';
   el = document.createElement('div');
   el.id = 'solo-pc';
   el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0d1114;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px;text-align:center';
-  el.innerHTML = '<div style="font-size:18px;font-weight:700">Tu plan incluye el Panel de WhatsApp en la computadora</div>'
-    + '<div style="font-size:14px;opacity:.85">Abrilo desde tu PC. Los avisos y tus pedidos por WhatsApp siguen funcionando en este celular.<br>Para usar el panel también en el celular están los planes JFWEB_MOVI y Premium.</div>'
+  el.innerHTML = (sinPc
+      ? '<div style="font-size:18px;font-weight:700">Tu plan incluye el Panel de WhatsApp en el celular</div>'
+        + '<div style="font-size:14px;opacity:.85">Abrilo desde tu celular.<br>Para usar el panel también en la computadora está el plan Premium.</div>'
+      : '<div style="font-size:18px;font-weight:700">Tu plan incluye el Panel de WhatsApp en la computadora</div>'
+        + '<div style="font-size:14px;opacity:.85">Abrilo desde tu PC. Los avisos y tus pedidos por WhatsApp siguen funcionando en este celular.<br>Para usar el panel también en el celular están los planes JFWEB_MOVI y Premium.</div>')
     + (prueba ? '<button class="btn" onclick="location.href=location.pathname">Volver a mi panel</button>' : '<button class="btn" onclick="salirPanel()">Salir</button>');
   document.body.appendChild(el);
 }
