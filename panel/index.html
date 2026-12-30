@@ -1379,6 +1379,13 @@ function montoVenc(v) {
   return `<div style="font-size:13px;font-weight:700;color:var(--verde)">${p(v.monto)}${parcial ? ` · pagó ${p(v.monto_pagado)} · falta ${p(Math.max(0, v.monto - v.monto_pagado))}` : ''}</div>`;
 }
 
+// Cobro a un cliente: "Nombre · concepto". Si el nombre ya esta escrito en el concepto, no se repite.
+function tituloVenc(v) {
+  if (v.tipo !== 'COBRANZA_CLIENTE' || !v.quien) return v.descripcion;
+  const d = String(v.descripcion).toLowerCase();
+  return v.quien.toLowerCase().split(' ').some(p => p.length > 2 && d.includes(p)) ? v.descripcion : v.quien + ' · ' + v.descripcion;
+}
+
 function vencHTML(v) {
   const urgente = v.dias <= 0;
   const cls     = urgente ? 'rojo' : v.dias <= 3 ? 'ama' : 'verde';
@@ -1386,7 +1393,7 @@ function vencHTML(v) {
   return `<div class="row">
     <div class="av ${urgente && v.estado !== 'pagado' ? 'alerta' : 'nuevo'}">📅</div>
     <div style="flex:1;min-width:0">
-      <div style="font-size:13px;font-weight:600">${esc(v.descripcion)}</div>
+      <div style="font-size:13px;font-weight:600">${esc(tituloVenc(v))}</div>
       <div style="font-size:11px;color:var(--gris-txt)">${esc(v.tipo)} · vence ${esc(v.fecha)}</div>
       ${montoVenc(v)}
     </div>
