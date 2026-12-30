@@ -1022,7 +1022,7 @@ function leadHTML(l) {
     </div>
     <div style="text-align:right;flex-shrink:0">
       <span class="pill ${scoreCls}">${l.score}</span>
-      <div style="font-size:10px;color:var(--gris-txt);margin-top:2px">${l.hace}</div>
+      <div style="font-size:10px;color:var(--gris-txt);margin-top:2px">${esc(cuando(l))}</div>
     </div>
   </div>`;
 }
@@ -1208,6 +1208,9 @@ function salirPanel() {
 pintarBocina();
 
 /* ── PEDIDOS (MOD28 — los que cierra Abril por WhatsApp) ── */
+// 30/12/2026: todo lo que se lista muestra su dia (y hace cuanto), para saber cual es primero.
+const cuando = x => [x.fecha, x.hace].filter(v => v && v !== '—').join(' · ');
+
 function renderPedidos() {
   const pedidos = DATA.pedidos || [];
   const activos  = pedidos.filter(p => p.estado === 'NUEVO' || p.estado === 'PREPARANDO' || p.estado === 'ENVIADO');
@@ -1242,7 +1245,7 @@ function pedidoHTML(p) {
       <div style="font-size:13px;font-weight:600">${p.numero ? '<span style="color:var(--gris-txt)">#' + esc(p.numero) + '</span> ' : ''}${esc(p.nombre || fmtTel(p.telefono) || '—')}</div>
       <div style="font-size:12px;margin:2px 0">${esc(p.resumen || '—')}</div>
       <div style="font-size:11px;color:var(--gris-txt)">
-        Total: <b style="color:var(--verde)">${simMon()}${Number(p.total||0).toLocaleString('es-AR')}</b> · ${p.hace || p.fecha || ''}
+        Total: <b style="color:var(--verde)">${simMon()}${Number(p.total||0).toLocaleString('es-AR')}</b> · ${esc(cuando(p))}
       </div>
       ${p.nota ? `<div style="font-size:11px;color:var(--amarillo);margin-top:2px">📝 ${esc(p.nota)}</div>` : ''}
       ${p.estado === 'ENVIADO' ? `<div style="font-size:11px;color:var(--azul);margin-top:2px">🚚 Enviado ${esc(p.enviado || '')}${p.seguimiento ? ' · 📍 ' + esc(p.seguimiento) : ''}</div>` : ''}
@@ -1656,7 +1659,7 @@ function renderPosts() {
       <div class="row" style="align-items:flex-start;flex-wrap:wrap">
         <div style="flex:1;min-width:0">
           <div style="font-size:13px;font-weight:600">${esc(p.titulo)}</div>
-          <div style="font-size:11px;color:var(--gris-txt)">${esc(p.hace || p.fecha)}</div>
+          <div style="font-size:11px;color:var(--gris-txt)">${esc(cuando(p))}</div>
           ${p.imagen ? `<div style="margin-top:6px"><img src="${esc(p.imagen)}" alt="" loading="lazy" style="max-width:100%;width:240px;border-radius:8px;display:block"><a href="${esc(p.imagen)}" target="_blank" rel="noopener" download style="font-size:11px;color:var(--verde);display:inline-block;margin-top:4px">⬇ Descargar imagen</a></div>` : ''}
           <details style="margin-top:4px">
             <summary style="font-size:11px;color:var(--verde);cursor:pointer">Ver texto</summary>
