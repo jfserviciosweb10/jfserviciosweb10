@@ -901,7 +901,16 @@ async function cargarDatos(showLoading = false) {
 /* ═══════════════════════════════════════════════
    RENDER CENTRAL
 ═══════════════════════════════════════════════ */
+// 30/12/2026: REGLA DE JOSE, en TODAS las secciones lo ultimo anotado va arriba. Un solo lugar.
+// (Pedidos, cotizaciones, leads, clientes y mensajes ya llegan asi del servidor.)
+function lasRecientesPrimero() {
+  ['turnos', 'vencimientos', 'stock'].forEach(k => {
+    if (Array.isArray(DATA[k])) DATA[k].sort((a, b) => new Date(b.creado || 0) - new Date(a.creado || 0));
+  });
+}
+
 function renderTodo() {
+  lasRecientesPrimero();
   if (!DATA) return;
   bloquearSiEsCelular();
   renderHeader();
@@ -1099,8 +1108,7 @@ function renderTurnos() {
   const hoyAR = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
   const visibles = verCancelados ? turnos : turnos.filter(t => t.estado !== 'cancelado');
   const botonCanc = canc ? `<button class="btn" onclick="alternarCancelados()">${verCancelados ? 'Ocultar cancelados' : 'Ver cancelados (' + canc + ')'}</button>` : '';
-  document.getElementById('turnos-lista').innerHTML = (visibles.length
-    ? visibles.map(t => `
+  const fila = t => `
       <div class="turno-row">
         <div class="t-hora">${t.hora}</div>
         <div class="t-bar ${t.estado}"></div>
@@ -1113,7 +1121,9 @@ function renderTurnos() {
           ${t.estado==='pendiente' ? `<button class="btn sm verde" style="margin-top:0;padding:4px 8px" onclick="confirmarTurnoId('${t.id}')">✓</button>` : ''}
           <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('turno','${t.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('turno','${t.id}')" title="Borrar">🗑</button></div>
         </div>
-      </div>`).join('')
+      </div>`;
+  document.getElementById('turnos-lista').innerHTML = (visibles.length
+    ? visibles.map(fila).join('')
     : '<p class="empty-msg">Sin turnos en los próximos días</p>') + botonCanc;
 }
 
@@ -1379,6 +1389,7 @@ function renderVencimientos() {
 
 // Junta las cuotas de cada cliente que todavia debe algo, ordenadas por vencimiento (la mas vieja primero).
 function fichasCobro(lista) {
+  const ultimaCarga = f => Math.max(0, ...f.cuotas.map(c => new Date(c.creado || 0).getTime()));
   const por = {};
   lista.filter(v => v.tipo === 'COBRANZA_CLIENTE').forEach(v => {
     const clave = v.telefono && v.telefono !== '—' ? v.telefono : (v.quien || v.id);
@@ -1388,7 +1399,7 @@ function fichasCobro(lista) {
     cuotas.sort((a, b) => String(a.fecha_iso).localeCompare(String(b.fecha_iso)));
     const deben = cuotas.filter(c => c.estado !== 'pagado');
     return { cuotas, deben, dias: deben.length ? deben[0].dias : null };
-  }).filter(f => f.deben.length).sort((a, b) => a.dias - b.dias);
+  }).filter(f => f.deben.length).sort((a, b) => ultimaCarga(b) - ultimaCarga(a));
 }
 
 const plataVenc = (n, moneda) => (moneda === 'USD' ? 'U$D ' : '$') + Number(n).toLocaleString('es-AR');
