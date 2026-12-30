@@ -1350,25 +1350,96 @@ async function accionCotiz(tipo, id) {
 
 /* ── VENCIMIENTOS ── */
 function renderVencimientos() {
-  const venc = DATA.vencimientos || [];
+  // 30/12/2026: los cobros a clientes van en UNA ficha por cliente; el resto, como siempre.
+  const todos = DATA.vencimientos || [];
+  const fichas = fichasCobro(todos);
+  const enFicha = new Set(fichas.flatMap(f => f.cuotas.map(c => c.id)));
+  const venc = todos.filter(v => !enFicha.has(v.id));
+  const enTramo = (desde, hasta) => fichas.filter(f => f.dias >= desde && f.dias <= hasta).map(fichaHTML);
   const urgentes = venc.filter(v => v.dias <= 0 && v.estado !== 'pagado');
   const proximos = venc.filter(v => v.dias > 0 && v.dias <= 7 && v.estado !== 'pagado');
   const pagados  = venc.filter(v => v.estado === 'pagado');
   // 30/12/2026: lo que vence despues de 7 dias tambien se ve (antes no aparecia en ningun lado).
   const despues  = venc.filter(v => v.dias > 7 && v.estado !== 'pagado');
-  document.getElementById('venc-despues').innerHTML = despues.length
-    ? despues.map(vencHTML).join('')
+  const bloqueDespues = enTramo(8, Infinity).concat(despues.map(vencHTML)).join('');
+  document.getElementById('venc-despues').innerHTML = bloqueDespues
+    ? bloqueDespues
     : '<p class="empty-msg" style="font-size:11px">Nada más adelante</p>';
 
-  document.getElementById('venc-urgentes').innerHTML = urgentes.length
-    ? urgentes.map(vencHTML).join('')
+  const bloqueUrgentes = enTramo(-Infinity, 0).concat(urgentes.map(vencHTML)).join('');
+  document.getElementById('venc-urgentes').innerHTML = bloqueUrgentes
+    ? bloqueUrgentes
     : '<p class="empty-msg" style="font-size:11px">Sin vencidos</p>';
-  document.getElementById('venc-proximos').innerHTML = proximos.length
-    ? proximos.map(vencHTML).join('')
+  const bloqueProximos = enTramo(1, 7).concat(proximos.map(vencHTML)).join('');
+  document.getElementById('venc-proximos').innerHTML = bloqueProximos
+    ? bloqueProximos
     : '<p class="empty-msg" style="font-size:11px">Sin próximos en 7 días</p>';
   document.getElementById('venc-pagados').innerHTML = pagados.length
     ? pagados.slice(0,5).map(vencHTML).join('')
     : '<p class="empty-msg" style="font-size:11px">—</p>';
+}
+
+// Junta las cuotas de cada cliente que todavia debe algo, ordenadas por vencimiento (la mas vieja primero).
+function fichasCobro(lista) {
+  const por = {};
+  lista.filter(v => v.tipo === 'COBRANZA_CLIENTE').forEach(v => {
+    const clave = v.telefono && v.telefono !== '—' ? v.telefono : (v.quien || v.id);
+    (por[clave] = por[clave] || []).push(v);
+  });
+  return Object.values(por).map(cuotas => {
+    cuotas.sort((a, b) => String(a.fecha_iso).localeCompare(String(b.fecha_iso)));
+    const deben = cuotas.filter(c => c.estado !== 'pagado');
+    return { cuotas, deben, dias: deben.length ? deben[0].dias : null };
+  }).filter(f => f.deben.length).sort((a, b) => a.dias - b.dias);
+}
+
+const plataVenc = (n, moneda) => (moneda === 'USD' ? 'U$D ' : '$') + Number(n).toLocaleString('es-AR');
+const faltaVenc = c => Math.max(0, c.monto - c.monto_pagado);
+const cuandoVence = c => c.dias < 0 ? `venció el ${c.fecha}` : c.dias === 0 ? 'vence HOY' : `vence ${c.fecha}`;
+const botonVenc = (accion, texto, clase = '', titulo = '') =>
+  `<button class="btn sm ${clase}" style="margin:0;width:auto;font-size:10px;padding:4px 8px" onclick="${accion}" title="${titulo}">${texto}</button>`;
+
+function fichaHTML(f) {
+  const total = {};
+  f.deben.forEach(c => { if (c.monto > 0) total[c.moneda] = (total[c.moneda] || 0) + faltaVenc(c); });
+  const debe = Object.keys(total).map(m => plataVenc(total[m], m)).join(' + ');
+  // Todas las cuotas a la vista. Se puede marcar cobrada solo la mas vieja de cada moneda (no se cobra salteado).
+  const tocan = new Set(f.deben.filter((c, i) => f.deben.findIndex(x => x.moneda === c.moneda) === i).map(c => c.id));
+  const fila = c => {
+    const pagada = c.estado === 'pagado';
+    const parcial = !pagada && c.monto_pagado > 0 ? `<div style="font-size:11px;color:var(--amarillo)">pagó ${plataVenc(c.monto_pagado, c.moneda)} · falta ${plataVenc(faltaVenc(c), c.moneda)}</div>` : '';
+    return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--gris-borde)">
+      <div style="flex:1;min-width:150px">
+        <div style="font-size:13px;font-weight:600">${esc(c.descripcion)}${c.monto > 0 ? ' · ' + plataVenc(c.monto, c.moneda) : ''}</div>
+        <div style="font-size:11px;color:${!pagada && c.dias <= 0 ? 'var(--rojo)' : 'var(--gris-txt)'}">${esc(pagada ? 'vencimiento ' + c.fecha : cuandoVence(c))}</div>
+        ${parcial}
+      </div>
+      <span class="pill ${pagada ? 'verde' : c.dias <= 0 ? 'rojo' : 'ama'}">${pagada ? '✓ PAGADO' : 'NO COBRADA'}</span>
+      <div style="display:flex;gap:4px;justify-content:flex-end;width:270px;max-width:100%">
+        ${tocan.has(c.id) ? botonVenc(`cobrarVenc('${c.id}')`, 'Marcar cobrada', 'verde') + botonVenc(`recordarVenc('${c.id}')`, '🔔 WA') : ''}
+        ${botonVenc(`abrirEditar('vencimiento','${c.id}')`, '✎', '', 'Editar')}
+        ${botonVenc(`borrarItem('vencimiento','${c.id}')`, '🗑', 'rojo', 'Borrar')}
+      </div>
+    </div>`;
+  };
+  // Arriba lo que falta cobrar (primero lo que toca); abajo el historial: la ultima anterior primero y la 1ra al final.
+  const filas = f.deben.map(fila).join('');
+  const pagadas = f.cuotas.filter(c => c.estado === 'pagado').reverse();
+  const historial = pagadas.length
+    ? `<div style="font-size:10px;letter-spacing:1px;color:var(--gris-txt);margin-top:12px;padding-bottom:4px">HISTORIAL · PAGADAS</div>${pagadas.map(fila).join('')}`
+    : '';
+  return `<div style="padding:10px 6px;border-bottom:2px solid var(--gris-borde)">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px">
+      <div style="font-size:14px;font-weight:700">${esc(f.cuotas[0].quien || f.cuotas[0].telefono)}</div>
+      <div style="font-size:14px;font-weight:700;color:var(--verde)">${debe ? 'Debe ' + debe : ''}</div>
+    </div>
+    ${filas}
+    ${historial}
+  </div>`;
+}
+
+function cobrarVenc(id) {
+  if (confirm('¿Ya te pagaron esta cuota completa?')) pagarVenc(id);
 }
 
 // Cuánta plata es, en su moneda; si hay pago parcial, cuánto falta.
@@ -1400,7 +1471,7 @@ function vencHTML(v) {
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
       ${v.estado !== 'pagado' ? `
         <span class="pill ${cls}">${diasTxt}</span>
-        <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="pagarVenc('${v.id}')">✓ Pagado</button>
+        <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="pagarVenc('${v.id}')">Marcar pagado</button>
         <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="recordarVenc('${v.id}')">🔔 WA</button>
       ` : '<span class="pill verde">Pagado</span>'}
       <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('vencimiento','${v.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('vencimiento','${v.id}')" title="Borrar">🗑</button></div>
