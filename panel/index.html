@@ -1351,7 +1351,7 @@ async function accionCotiz(tipo, id) {
 /* ── VENCIMIENTOS ── */
 function renderVencimientos() {
   // 30/12/2026: los cobros a clientes van en UNA ficha por cliente; el resto, como siempre.
-  const todos = DATA.vencimientos || [];
+  const todos = (DATA.vencimientos || []).filter(v => v.estado !== 'anulado');   // un cobro anulado no se debe
   const fichas = fichasCobro(todos);
   const enFicha = new Set(fichas.flatMap(f => f.cuotas.map(c => c.id)));
   const venc = todos.filter(v => !enFicha.has(v.id));
