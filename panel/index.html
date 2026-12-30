@@ -1358,14 +1358,14 @@ function vencHTML(v) {
   const cls     = urgente ? 'rojo' : v.dias <= 3 ? 'ama' : 'verde';
   const diasTxt = v.dias < 0 ? `vencido hace ${Math.abs(v.dias)}d` : v.dias === 0 ? '¡hoy!' : `en ${v.dias}d`;
   return `<div class="row">
-    <div class="av ${urgente ? 'alerta' : 'nuevo'}">📅</div>
+    <div class="av ${urgente && v.estado !== 'pagado' ? 'alerta' : 'nuevo'}">📅</div>
     <div style="flex:1;min-width:0">
       <div style="font-size:13px;font-weight:600">${esc(v.descripcion)}</div>
       <div style="font-size:11px;color:var(--gris-txt)">${esc(v.tipo)} · ${esc(v.fecha)}</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
-      <span class="pill ${cls}">${diasTxt}</span>
       ${v.estado !== 'pagado' ? `
+        <span class="pill ${cls}">${diasTxt}</span>
         <button class="btn sm verde" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="pagarVenc('${v.id}')">✓ Pagado</button>
         <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="recordarVenc('${v.id}')">🔔 WA</button>
       ` : '<span class="pill verde">Pagado</span>'}
@@ -1756,6 +1756,17 @@ function abrirModalCotizacion()  { document.getElementById('modal-cotizacion').c
 function abrirModalVencimiento() { document.getElementById('modal-vencimiento').classList.add('show'); }
 function abrirModalStock()       { document.getElementById('modal-stock').classList.add('show'); }
 function cerrarModal(id)         { document.getElementById(id).classList.remove('show'); }
+// Todas las ventanas: botón Cancelar visible y tecla Esc (la X sola no se veía).
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'btn'; b.textContent = 'Cancelar';
+  b.style.cssText = 'margin-top:8px;width:100%;justify-content:center';
+  b.onclick = () => cerrarModal(o.id);
+  o.querySelector('.modal').appendChild(b);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.show').forEach(o => cerrarModal(o.id));
+});
 
 async function confirmarTurno() {
   const turno = {
