@@ -901,17 +901,18 @@ async function cargarDatos(showLoading = false) {
 /* ═══════════════════════════════════════════════
    RENDER CENTRAL
 ═══════════════════════════════════════════════ */
-// 30/12/2026: REGLA DE JOSE, en TODAS las secciones lo ultimo anotado va arriba. Un solo lugar.
+// 30/12/2026: REGLA DE JOSE, en las secciones lo ultimo anotado va arriba. Un solo lugar.
+// EXCEPCION: Turnos es una agenda, va por fecha y hora (hoy arriba), como llega del servidor.
 // (Pedidos, cotizaciones, leads, clientes y mensajes ya llegan asi del servidor.)
 function lasRecientesPrimero() {
-  ['turnos', 'vencimientos', 'stock'].forEach(k => {
+  ['vencimientos', 'stock'].forEach(k => {
     if (Array.isArray(DATA[k])) DATA[k].sort((a, b) => new Date(b.creado || 0) - new Date(a.creado || 0));
   });
 }
 
 function renderTodo() {
-  lasRecientesPrimero();
   if (!DATA) return;
+  lasRecientesPrimero();
   bloquearSiEsCelular();
   renderHeader();
   renderUltimoEnvio();
