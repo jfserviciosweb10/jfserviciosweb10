@@ -586,6 +586,9 @@ window.addEventListener('orientationchange', setVH);
           <div class="sec-label amarillo">Próximos 7 días</div>
           <div id="venc-proximos"></div>
           <hr class="sep">
+          <div class="sec-label" style="color:var(--gris-txt)">Más adelante</div>
+          <div id="venc-despues"></div>
+          <hr class="sep">
           <div class="sec-label" style="color:var(--gris-txt)">Pagados</div>
           <div id="venc-pagados"></div>
         </div>
@@ -1351,6 +1354,11 @@ function renderVencimientos() {
   const urgentes = venc.filter(v => v.dias <= 0 && v.estado !== 'pagado');
   const proximos = venc.filter(v => v.dias > 0 && v.dias <= 7 && v.estado !== 'pagado');
   const pagados  = venc.filter(v => v.estado === 'pagado');
+  // 30/12/2026: lo que vence despues de 7 dias tambien se ve (antes no aparecia en ningun lado).
+  const despues  = venc.filter(v => v.dias > 7 && v.estado !== 'pagado');
+  document.getElementById('venc-despues').innerHTML = despues.length
+    ? despues.map(vencHTML).join('')
+    : '<p class="empty-msg" style="font-size:11px">Nada más adelante</p>';
 
   document.getElementById('venc-urgentes').innerHTML = urgentes.length
     ? urgentes.map(vencHTML).join('')
