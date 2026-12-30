@@ -1409,7 +1409,8 @@ function vencHTML(v) {
 }
 
 async function pagarVenc(id) {
-  await postGAS({ action:'marcarPagado', id });
+  const r = await postGAS({ action:'marcarPagado', id });
+  if (r && r.ok === false) return;   // el aviso con el motivo ya lo mostro postGAS
   showToast('✅ Marcado como pagado');
   setTimeout(cargarDatos, 1500);
 }
