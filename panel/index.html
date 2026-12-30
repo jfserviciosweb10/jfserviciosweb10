@@ -1353,6 +1353,14 @@ function renderVencimientos() {
     : '<p class="empty-msg" style="font-size:11px">—</p>';
 }
 
+// Cuánta plata es, en su moneda; si hay pago parcial, cuánto falta.
+function montoVenc(v) {
+  if (!(v.monto > 0)) return '';
+  const p = n => (v.moneda === 'USD' ? 'U$D ' : '$') + Number(n).toLocaleString('es-AR');
+  const parcial = v.estado !== 'pagado' && v.monto_pagado > 0;
+  return `<div style="font-size:13px;font-weight:700;color:var(--verde)">${p(v.monto)}${parcial ? ` · pagó ${p(v.monto_pagado)} · falta ${p(Math.max(0, v.monto - v.monto_pagado))}` : ''}</div>`;
+}
+
 function vencHTML(v) {
   const urgente = v.dias <= 0;
   const cls     = urgente ? 'rojo' : v.dias <= 3 ? 'ama' : 'verde';
@@ -1361,7 +1369,8 @@ function vencHTML(v) {
     <div class="av ${urgente && v.estado !== 'pagado' ? 'alerta' : 'nuevo'}">📅</div>
     <div style="flex:1;min-width:0">
       <div style="font-size:13px;font-weight:600">${esc(v.descripcion)}</div>
-      <div style="font-size:11px;color:var(--gris-txt)">${esc(v.tipo)} · ${esc(v.fecha)}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${esc(v.tipo)} · vence ${esc(v.fecha)}</div>
+      ${montoVenc(v)}
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
       ${v.estado !== 'pagado' ? `
