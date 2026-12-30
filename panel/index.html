@@ -1310,7 +1310,7 @@ function cotizHTML(c) {
     <div class="av cot">$</div>
     <div style="flex:1;min-width:0">
       <div style="font-size:13px;font-weight:600">${esc(c.cliente || fmtTel(c.telefono) || '—')}</div>
-      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · ${simMon()}${Number(c.monto||0).toLocaleString('es-AR')}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · ${c.moneda ? (c.moneda==='USD' ? 'U$D ' : '$') : simMon()}${Number(c.monto||0).toLocaleString('es-AR')}</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
       <span class="pill ${estadoCls}">${c.estado}</span>
