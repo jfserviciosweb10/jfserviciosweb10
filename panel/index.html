@@ -598,6 +598,11 @@ window.addEventListener('orientationchange', setVH);
         </div>
       </div>
 
+      <div class="card">
+        <div class="card-title">Limpieza</div>
+        <div style="font-size:11px;color:var(--gris-txt);margin-bottom:8px">Borra lo terminado hace más de 3 meses (pedidos: 13 meses). No toca lo que te deben ni los pedidos en curso.</div>
+        <button class="btn rojo" onclick="limpiarVencidos()"><i class="ti ti-trash"></i> Borrar lo vencido</button>
+      </div>
     </div><!-- /sec-negocios -->
 
     <!-- ═══ MENSAJES ═══ -->
@@ -901,17 +906,18 @@ async function cargarDatos(showLoading = false) {
 /* ═══════════════════════════════════════════════
    RENDER CENTRAL
 ═══════════════════════════════════════════════ */
-// 30/12/2026: REGLA DE JOSE, en TODAS las secciones lo ultimo anotado va arriba. Un solo lugar.
+// 30/12/2026: REGLA DE JOSE, en las secciones lo ultimo anotado va arriba. Un solo lugar.
+// EXCEPCION: Turnos es una agenda, va por fecha y hora (hoy arriba), como llega del servidor.
 // (Pedidos, cotizaciones, leads, clientes y mensajes ya llegan asi del servidor.)
 function lasRecientesPrimero() {
-  ['turnos', 'vencimientos', 'stock'].forEach(k => {
+  ['vencimientos', 'stock'].forEach(k => {
     if (Array.isArray(DATA[k])) DATA[k].sort((a, b) => new Date(b.creado || 0) - new Date(a.creado || 0));
   });
 }
 
 function renderTodo() {
-  lasRecientesPrimero();
   if (!DATA) return;
+  lasRecientesPrimero();
   bloquearSiEsCelular();
   renderHeader();
   renderUltimoEnvio();
@@ -1314,8 +1320,8 @@ async function accionPedido(action, id) {
 /* ── COTIZACIONES ── */
 function renderCotizaciones() {
   const cots = DATA.cotizaciones || [];
-  const pend = cots.filter(c => c.estado === 'pendiente');
-  const cerr = cots.filter(c => c.estado !== 'pendiente');
+  const pend = cots.filter(c => c.estado === 'pendiente' && !c.vencida);
+  const cerr = cots.filter(c => c.estado !== 'pendiente' || c.vencida);
 
   document.getElementById('cotiz-pendientes').innerHTML = pend.length
     ? pend.map(cotizHTML).join('')
@@ -1335,8 +1341,8 @@ function cotizHTML(c) {
       ${c.concepto ? `<div style="font-size:11px;color:var(--gris-txt)">${esc(c.concepto)}</div>` : ''}
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
-      <span class="pill ${estadoCls}">${c.estado}</span>
-      ${c.estado==='pendiente' ? `
+      <span class="pill ${estadoCls}">${c.vencida ? 'vencida' : c.estado}</span>
+      ${c.estado==='pendiente' && !c.vencida ? `
         <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('cerrar','${c.id}')">✓ Cerrar</button>
         ${Number(c.monto) > 0 ? `<button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('seguimiento','${c.id}')">↩ WA</button>` : ''}
       ` : ''}
@@ -1966,6 +1972,19 @@ async function accion(tipo) {
   setTimeout(cargarDatos, 2000);
 }
 
+/* 30/12/2026: borrado definitivo de lo vencido, con dos confirmaciones */
+async function limpiarVencidos() {
+  const r = await postGAS({ action: 'contarVencidos' });
+  if (!r || r.ok === false) return;
+  if (!r.total) return showToast('✅ No hay nada vencido para borrar todavía');
+  if (!confirm('Se van a borrar:\n\n' + r.detalle + '\n\n¿Seguir?')) return;
+  if (!confirm('ATENCIÓN: no hay vuelta atrás.\nNo vas a poder recuperar lo que se borre.\n\n¿Borrar definitivamente?')) return;
+  const x = await postGAS({ action: 'borrarVencidos', confirmo: true });
+  if (!x || x.ok === false) return;
+  showToast('🗑 Borrados: ' + x.borrados);
+  setTimeout(cargarDatos, 1200);
+}
+
 async function postGAS(body) {
   try {
     const passHash = localStorage.getItem(CONFIG.PWD_KEY) || '';
@@ -2156,7 +2175,9 @@ if (['inicio','clientes','turnos','negocios','mensajes'].includes(hash)) nav(has
 
 /* ── INICIO ── */
 cargarDatos(true);
-setInterval(cargarDatos, CONFIG.POLL_INTERVAL);
+// 30/12/2026: minimizado y sin sonido no gasta datos; con sonido sigue mirando para poder avisar.
+setInterval(() => { if (!document.hidden || bocinaActiva()) cargarDatos(); }, CONFIG.POLL_INTERVAL);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cargarDatos(); });
 
 /* ═══════════════════════════════════════════════
    PUSH NOTIFICATIONS — suscripción y activación
