@@ -467,6 +467,15 @@ window.addEventListener('orientationchange', setVH);
         <div id="dash-leads-list"></div>
       </div>
 
+      <div class="card">
+        <div class="card-title">Papelera y limpieza</div>
+        <div style="font-size:11px;color:var(--gris-txt);margin-bottom:8px">Lo que borrás con el tachito se puede recuperar durante 30 días.</div>
+        <button class="btn" onclick="abrirPapelera()">♻ Ver papelera</button>
+        <div id="papelera-lista"></div>
+        <div style="font-size:11px;color:var(--gris-txt);margin-bottom:8px">Borra <b>para siempre</b> lo terminado hace más de 3 meses (pedidos: 13 meses). No toca lo que te deben ni los pedidos en curso.</div>
+        <button class="btn rojo" onclick="limpiarVencidos()"><i class="ti ti-trash"></i> Borrar lo vencido</button>
+      </div>
+
     </div><!-- /sec-inicio -->
 
     <!-- ═══ CLIENTES ═══ -->
@@ -598,11 +607,6 @@ window.addEventListener('orientationchange', setVH);
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">Limpieza</div>
-        <div style="font-size:11px;color:var(--gris-txt);margin-bottom:8px">Borra lo terminado hace más de 3 meses (pedidos: 13 meses). No toca lo que te deben ni los pedidos en curso.</div>
-        <button class="btn rojo" onclick="limpiarVencidos()"><i class="ti ti-trash"></i> Borrar lo vencido</button>
-      </div>
     </div><!-- /sec-negocios -->
 
     <!-- ═══ MENSAJES ═══ -->
@@ -1689,7 +1693,7 @@ async function borrarItem(tipo, id) {
   const cfg = EDITABLES[tipo];
   const item = cfg && cfg.lista().find(x => x.id === id);
   if (!item) return showToast('⚠ No encontré el registro, actualizá el panel');
-  if (!confirm('¿Seguro que querés borrar "' + cfg.nombre(item) + '"?\nNo se puede deshacer.')) return;
+  if (!confirm('¿Seguro que querés borrar "' + cfg.nombre(item) + '"?\nQueda 30 días en la papelera (en Inicio) por si querés recuperarlo.')) return;
   const r = await postGAS({ action: cfg.borrar, id });
   if (!r || r.ok === false) return;
   showToast('🗑 Borrado');
@@ -1982,6 +1986,32 @@ async function limpiarVencidos() {
   const x = await postGAS({ action: 'borrarVencidos', confirmo: true });
   if (!x || x.ok === false) return;
   showToast('🗑 Borrados: ' + x.borrados);
+  setTimeout(cargarDatos, 1200);
+}
+
+/* 30/12/2026: papelera (lo borrado con el tachito se recupera durante 30 dias) */
+async function abrirPapelera() {
+  const caja = document.getElementById('papelera-lista');
+  if (caja.innerHTML) { caja.innerHTML = ''; return; }
+  await cargarPapelera();
+}
+
+async function cargarPapelera() {
+  const r = await postGAS({ action: 'verPapelera' });
+  if (!r || r.ok === false) return;
+  document.getElementById('papelera-lista').innerHTML = r.items.length ? r.items.map(x =>
+    `<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2)">
+      <div style="min-width:0;font-size:12px;word-break:break-word">${esc(x.texto)}<div style="font-size:10px;color:var(--gris-txt)">borrado ${esc(x.borrado)}</div></div>
+      <button class="btn sm" style="margin:0;width:auto;font-size:9px;flex-shrink:0" onclick="recuperarBorrado(${Number(x.id)})">Recuperar</button>
+    </div>`).join('') : '<div style="font-size:12px;color:var(--gris-txt);padding:8px 0">La papelera está vacía</div>';
+}
+
+async function recuperarBorrado(id) {
+  if (!confirm('¿Recuperar este registro?\nSi es un turno que todavía no pasó, se le avisa al cliente.')) return;
+  const r = await postGAS({ action: 'recuperarPapelera', id });
+  if (!r || r.ok === false) return;
+  showToast('✅ Recuperado');
+  await cargarPapelera();
   setTimeout(cargarDatos, 1200);
 }
 
