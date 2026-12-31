@@ -901,18 +901,17 @@ async function cargarDatos(showLoading = false) {
 /* ═══════════════════════════════════════════════
    RENDER CENTRAL
 ═══════════════════════════════════════════════ */
-// 30/12/2026: REGLA DE JOSE, en las secciones lo ultimo anotado va arriba. Un solo lugar.
-// EXCEPCION: Turnos es una agenda, va por fecha y hora (hoy arriba), como llega del servidor.
+// 30/12/2026: REGLA DE JOSE, en TODAS las secciones lo ultimo anotado va arriba. Un solo lugar.
 // (Pedidos, cotizaciones, leads, clientes y mensajes ya llegan asi del servidor.)
 function lasRecientesPrimero() {
-  ['vencimientos', 'stock'].forEach(k => {
+  ['turnos', 'vencimientos', 'stock'].forEach(k => {
     if (Array.isArray(DATA[k])) DATA[k].sort((a, b) => new Date(b.creado || 0) - new Date(a.creado || 0));
   });
 }
 
 function renderTodo() {
-  if (!DATA) return;
   lasRecientesPrimero();
+  if (!DATA) return;
   bloquearSiEsCelular();
   renderHeader();
   renderUltimoEnvio();
@@ -1332,13 +1331,14 @@ function cotizHTML(c) {
     <div class="av cot">$</div>
     <div style="flex:1;min-width:0">
       <div style="font-size:13px;font-weight:600">${esc(c.cliente || fmtTel(c.telefono) || '—')}</div>
-      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · ${c.moneda ? (c.moneda==='USD' ? 'U$D ' : '$') : simMon()}${Number(c.monto||0).toLocaleString('es-AR')}</div>
+      <div style="font-size:11px;color:var(--gris-txt)">${c.fecha} · ${Number(c.monto) > 0 ? (c.moneda ? (c.moneda==='USD' ? 'U$D ' : '$') : simMon()) + Number(c.monto).toLocaleString('es-AR') : '<b>a cotizar</b>'}</div>
+      ${c.concepto ? `<div style="font-size:11px;color:var(--gris-txt)">${esc(c.concepto)}</div>` : ''}
     </div>
     <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex-shrink:0">
       <span class="pill ${estadoCls}">${c.estado}</span>
       ${c.estado==='pendiente' ? `
         <button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('cerrar','${c.id}')">✓ Cerrar</button>
-        <button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('seguimiento','${c.id}')">↩ WA</button>
+        ${Number(c.monto) > 0 ? `<button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="accionCotiz('seguimiento','${c.id}')">↩ WA</button>` : ''}
       ` : ''}
       <div style="display:flex;gap:4px"><button class="btn sm" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="abrirEditar('cotizacion','${c.id}')" title="Editar">✎</button><button class="btn sm rojo" style="margin-top:0;font-size:9px;padding:3px 6px" onclick="borrarItem('cotizacion','${c.id}')" title="Borrar">🗑</button></div>
     </div>
