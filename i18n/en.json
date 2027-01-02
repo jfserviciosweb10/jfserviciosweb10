@@ -127,6 +127,10 @@
   "es": "<span>¿Cómo entregamos las webs?</span><span class=\"faq-arrow\">↓</span>",
   "en": "<span>How do we deliver the websites?</span><span class=\"faq-arrow\">↓</span>"
  },
+ "h06624cce": {
+  "es": "¿La querés tuya? Depende de cuándo la comprás:",
+  "en": "Do you want to own it? It depends on when you buy it:"
+ },
  "h06872755": {
   "es": "Más venta por conversación, con combinaciones que vos mismo elegís según tu rubro — nada de sugerencias al azar que no tienen nada que ver con lo que el cliente pidió.",
   "en": "More sales per conversation, with combinations you choose based on your industry — no random suggestions that have nothing to do with what the customer asked for."
@@ -815,6 +819,10 @@
   "es": "Si sos del segundo grupo —que es, en la práctica, la mayoría de los negocios chicos y medianos en Argentina— pagar por un e-commerce completo es pagar de más por funciones que nunca vas a tocar.",
   "en": "If you're in the second group — which is, in practice, most small and medium-sized businesses in Argentina — paying for a full e-commerce is overpaying for features you'll never use."
  },
+ "h208fa063": {
+  "es": "<a href=\"#alquiler\" style=\"display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none\">🔑 Usá una web sin comprarla: alquilala, 3 meses desde USD 85</a>",
+  "en": "<a href=\"#alquiler\" style=\"display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none\">🔑 Use a website without buying it: rent it, 3 months from USD 85</a>"
+ },
  "h20a415f3": {
   "es": "<a href=\"https://api.whatsapp.com/send?phone=5493496462821&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Reservas%20de%20turno%20conectadas%20a%20WhatsApp%20de%20Alerta-Web%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Demo gratuita</a>",
   "en": "<a href=\"https://api.whatsapp.com/send?phone=5493496462821&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Reservas%20de%20turno%20conectadas%20a%20WhatsApp%20de%20Alerta-Web%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Free demo</a>"
@@ -1351,6 +1359,10 @@
   "es": "Vendedor IA 24/7",
   "en": "AI Seller 24/7"
  },
+ "h38b667b8": {
+  "es": "Del mes 1 al 12 de alquiler",
+  "en": "From month 1 to 12 of rental"
+ },
  "h391ad15f": {
   "es": "👉 Ver la guía completa",
   "en": "👉 View the complete guide"
@@ -1786,6 +1798,10 @@
  "h4d04f28d": {
   "es": "✅ El sistema avisa a tiempo. El pago se registra con un mensaje o un toque en el panel; si lo hacés por mensaje con la fecha del próximo vencimiento, el siguiente queda agendado solo.",
   "en": "✅ The system alerts you in time. Payment is registered with a message or a tap in the panel; if you do it by message with the next due date, the following one gets scheduled automatically."
+ },
+ "h4d0c78f1": {
+  "es": "De las dos maneras pagás mes por mes, nunca todo el año junto.",
+  "en": "Either way you pay month by month, never the full year at once."
  },
  "h4d2cf91b": {
   "es": "El dueño contesta a mano cada consulta de precio, una y otra vez.",
@@ -2254,6 +2270,10 @@
  "h5e001a39": {
   "es": "Turnos de clases, recordatorios y encuesta de satisfacción sin trabajo manual.",
   "en": "Class bookings, reminders and satisfaction surveys with no manual work."
+ },
+ "h5e18b9d9": {
+  "es": "<strong>USD 85</strong>",
+  "en": "<strong>USD 85</strong>"
  },
  "h5e6b5e64": {
   "es": "Probalo con tu propio negocio",
@@ -3451,6 +3471,10 @@
   "es": "El Módulo 24 conecta tu sistema de reservas online (Brevo Meetings) directo con Alerta-Web. En cuanto un cliente reserva, el turno entra solo al sistema — y ahí Alerta-Web hace lo suyo: confirma el turno por WhatsApp al instante, y le manda el recordatorio a tiempo antes de que llegue la fecha. Si el cliente cancela, el sistema también se entera solo y puede ofrecerle ese lugar a quien esté en lista de espera.",
   "en": "Module 24 connects your online booking system (Brevo Meetings) directly with Alerta-Web. As soon as a customer books, the appointment enters the system automatically — and there Alerta-Web does its thing: confirms the appointment via WhatsApp instantly, and sends the reminder in time before the date arrives. If the customer cancels, the system also finds out automatically and can offer that slot to whoever is on the waitlist."
  },
+ "h8f754606": {
+  "es": "🔑 Podés usarla sin comprarla, en alquiler: 3 meses a USD 85, después USD 150 con pago automático (sin él, USD 95 y 165). Se paga mes por mes. <a href=\"#alquiler\" style=\"color:inherit;text-decoration:underline\">Ver condiciones</a>",
+  "en": "🔑 You can use it without buying it, on rental: 3 months at USD 85, then USD 150 with automatic payment (without it, USD 95 and 165). You pay month by month. <a href=\"#alquiler\" style=\"color:inherit;text-decoration:underline\">See terms</a>"
+ },
  "h8f8e54d2": {
   "es": "Cotización PDF automática por WhatsApp",
   "en": "Automatic PDF quote via WhatsApp"
@@ -3554,6 +3578,10 @@
  "h922ec730": {
   "es": "No es nada complicado: está pensado para quienes no saben de tecnología. Al entregarte tu web te damos un <strong>PDF con todas las instrucciones</strong> que podés necesitar para entender y usar el sistema.",
   "en": "It's not complicated at all: it's designed for those with no tech knowledge. When we deliver your website, we give you a <strong>PDF with all the instructions</strong> you might need to understand and use the system."
+ },
+ "h924ab9cd": {
+  "es": "USD 95",
+  "en": "USD 95"
  },
  "h9295f0d8": {
   "es": "Ventas que hoy se enfrían solas, recuperadas con hasta dos empujones a tiempo — sin sonar desesperado, sin perseguir al cliente.",
@@ -3747,6 +3775,10 @@
   "es": "Cada llamada que no pudiste atender se convierte en una conversación en vez de una venta perdida, sin que tengas que devolver llamadas ni acordarte de nadie.",
   "en": "Every call you couldn't answer turns into a conversation instead of a lost sale, without you having to return calls or remember anyone."
  },
+ "h9ba93935": {
+  "es": "A partir del mes 13 (con 12 meses de alquiler pagos)",
+  "en": "From month 13 onwards (with 12 months of rental paid)"
+ },
  "h9bd70910": {
   "es": "✏️ Cambios y modificaciones",
   "en": "✏️ Changes and modifications"
@@ -3767,6 +3799,10 @@
   "es": "✅ Alertas Webs: notificaciones automáticas a tu WhatsApp, conectadas con tu web, activo desde el día UNO. Mirá las 30 automatizaciones que te hacen fácil la vida...",
   "en": "✅ Alertas Webs: automatic notifications to your WhatsApp, connected with your website, active from day ONE. Check out the 30 automations that make your life easier..."
  },
+ "h9cac898d": {
+  "es": "Sí, la web Premium: tenés el uso de la web el tiempo que desees, sin pagar producción. Con pago automático, los primeros 3 meses cuestan USD 85 por mes y después USD 150. Sin pago automático, USD 95 y USD 165. De las dos maneras pagás mes por mes, nunca todo el año junto. Podés comprarla cuando quieras: la producción cuesta USD 400. Comprada, pagás USD 120 por mes con pago automático o USD 135 sin él. Si la comprás antes de cumplir un año de alquiler, no hay mes gratis ni reintegro del 50%. A partir del mes 13, tenés el primer mes de cuota bonificado y el 50% de la producción de vuelta a los 13 meses de comprada. El dominio lo pagás vos y queda a tu nombre; la web es de JF hasta que la comprás. Los mensajes de Meta van aparte. Detalle en los Términos, cláusula 2.3.",
+  "en": "Yes, the Premium web: you have the use of the website as long as you want, without paying production. With automatic payment, the first 3 months cost USD 85 per month and then USD 150. Without automatic payment, USD 95 and USD 165. Either way you pay month by month, never the full year at once. You can buy it whenever you want: production costs USD 400. Once purchased, you pay USD 120 per month with automatic payment or USD 135 without it. If you buy it before completing one year of rental, there's no free month or 50% refund. From month 13 onwards, you get the first month of payment free and 50% of production back after 13 months of purchase. You pay for the domain and it stays in your name; the website belongs to JF until you buy it. Meta messages are separate. Details in the Terms, clause 2.3."
+ },
  "h9ccd5c0f": {
   "es": "Módulo 19 de 30",
   "en": "Module 19 of 30"
@@ -3774,6 +3810,14 @@
  "h9d091a0e": {
   "es": "<a href=\"#preview-webs\">Ejemplos de webs</a>",
   "en": "<a href=\"#preview-webs\">Examples</a>"
+ },
+ "h9d9fdf72": {
+  "es": "El dominio lo pagás vos y queda a tu nombre. Los mensajes de Meta van aparte. El 50% se devuelve a los 13 meses de comprada.",
+  "en": "You pay for the domain and it stays in your name. Meta messages are separate. The 50% is returned after 13 months of purchase."
+ },
+ "h9dab4bae": {
+  "es": "USD 400",
+  "en": "USD 400"
  },
  "h9dc2047e": {
   "es": "Recuperación de Clientes Dormidos",
@@ -4378,6 +4422,10 @@
  "hb3786608": {
   "es": "<span>¿Qué pasa si dejo de pagar el mantenimiento?</span><span class=\"faq-arrow\">↓</span>",
   "en": "<span>What happens if I stop paying for maintenance?</span><span class=\"faq-arrow\">↓</span>"
+ },
+ "hb37fe68e": {
+  "es": "1er mes bonificado y 50% de vuelta",
+  "en": "1st month free and 50% back"
  },
  "hb3905659": {
   "es": "Después del servicio, se le pregunta automáticamente al cliente cómo le fue, con una calificación del 1 al 5.",
@@ -5054,6 +5102,10 @@
  "hcf691a63": {
   "es": "<strong>Lo que ganás:</strong> Precios siempre correctos, cero errores por descuido, cero tiempo perdido entrando a un panel a mano.",
   "en": "<strong>What you gain:</strong> Always-correct prices, zero mistakes through oversight, zero time lost logging into a panel by hand."
+ },
+ "hcfa5bce7": {
+  "es": "La comprás",
+  "en": "You buy it"
  },
  "hcfe4afec": {
   "es": "50% al inicio · 50% al entregar. Recargos por financiación a cargo del cliente.",
@@ -6078,6 +6130,10 @@
  "hf88b3823": {
   "es": "&ldquo;Pago &uacute;nico&rdquo; es el costo de producci&oacute;n del sitio o del sistema. <strong>La membres&iacute;a de Alertas Webs es aparte y mensual</strong> (el primer mes es gratis). Tiene tarifa anual o mes a mes.",
   "en": "&ldquo;One-time payment&rdquo; is the production cost of the site or system. <strong>Alertas Webs membership is separate and monthly</strong> (the first month is free). It has annual or month-to-month pricing."
+ },
+ "hf88f7779": {
+  "es": "Producción",
+  "en": "Production"
  },
  "hf8be3dbe": {
   "es": "Módulo 28 de 30 · Alertas Webs",
