@@ -311,6 +311,10 @@
   "es": "<strong>Lo que ganás:</strong> Cero preguntas de \"¿dónde está mi pedido?\", clientes tranquilos y la imagen profesional de una tienda grande, con un mensaje tuyo de una línea.",
   "en": "<strong>What you gain:</strong> Zero \"Where's my order?\" questions, peace of mind for your customers, and the professional image of a big store — with a one-line message from you."
  },
+ "h0f1f1133": {
+  "es": "<a href=\"#alquiler\" style=\"display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none\">🔑 Usá una web sin comprarla: alquilala, 3 meses a USD 75</a>",
+  "en": "<a href=\"#alquiler\" style=\"display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none\">🔑 Use a website without buying it: rent it, 3 months for USD 75</a>"
+ },
  "h0fc0f7bf": {
   "es": "📬 Formulario de contacto + Mapa interactivo + WhatsApp flotante",
   "en": "📬 Contact form + interactive map + floating WhatsApp button"
@@ -1651,6 +1655,10 @@
   "es": "La Inteligencia Artificial responde al instante, a toda hora. Si cerrás por feriado o tenés un horario especial, lo avisás con un mensaje y la IA se lo informa a cada cliente que pregunta, sin ofrecer turnos ni entregas esos días. Cada negocio le enseña sus propias respuestas (PREGUNTA … RESPUESTA …). Con AVISAR, un cierre u horario especial también le llega a tus clientes, y con AVISAR A TODOS mandás cualquier novedad a toda tu base, con un SI previo.",
   "en": "Artificial Intelligence responds instantly, all day long. If you close for a holiday or have special hours, you let the system know with a message and AI informs each customer who asks, without offering appointments or deliveries those days. Each business teaches it its own answers (QUESTION … ANSWER …). With ALERT, a closure or special hours also reaches your customers, and with ALERT ALL you send any update to your entire base, with prior YES."
  },
+ "h494310e8": {
+  "es": "Comprando hasta el 3° mes (incluido), la producción te queda en USD 300 en vez de USD 400 y la cuota pasa a desde USD 120 en vez de 150, sin mes gratis ni reintegro del 50%. El dominio queda a tu nombre. Los mensajes de Meta van aparte.",
+  "en": "If you buy by the 3rd month (included), production costs you USD 300 instead of USD 400 and the monthly fee is from USD 120 instead of 150, with no month FREE nor 50% refund. The domain stays in your name. Meta messages are separate."
+ },
  "h49932ba8": {
   "es": "El sistema le ofrece avisarle apenas vuelva (con escribir AVISAME queda anotado). Cuando cargás el nuevo stock, le escribe solo a cada uno de los que esperaban, aunque hayan pasado días.",
   "en": "The system offers to alert them as soon as it's back (by writing ALERT ME they're noted). When you load the new stock, it writes to each one who was waiting, even if days have passed."
@@ -2899,6 +2907,10 @@
   "es": "🛍️ Catálogo por WhatsApp",
   "en": "🛍️ Catalog on WhatsApp"
  },
+ "h76dc5b6b": {
+  "es": "🔑 Usá una web Premium sin comprarla: alquilala",
+  "en": "🔑 Use a Premium website without buying it: rent it"
+ },
  "h76f48c0d": {
   "es": "<a href=\"#rebomba\">Alertas Web</a>",
   "en": "<a href=\"#rebomba\">Alertas Web</a>"
@@ -2922,6 +2934,10 @@
  "h7753035c": {
   "es": "El dueño también se olvida de sus propios compromisos, y llegar tarde o desprevenido a un turno propio daña la imagen profesional que tanto costó construir.",
   "en": "The owner also forgets their own appointments, and arriving late or unprepared to their own appointment damages the professional image that took so long to build."
+ },
+ "h776ba862": {
+  "es": "Con jfserviciosweb.com también podés obtener tu web <strong>ALQUILÁNDOLA</strong>, abonando estos valores: <strong>USD 75</strong> los tres primeros meses y luego pasan a <strong>USD 150</strong>, hasta el momento que vos decidas. Pero comprando <strong>hasta el 3° mes (incluido)</strong>, el costo de la producción de tu web pasa a <strong>USD 300</strong> en vez de USD 400, y al obtenerla pagás <strong>desde USD 120</strong> por mes en vez de 150.",
+  "en": "With jfserviciosweb.com you can also get your website by <strong>RENTING IT</strong>, paying these amounts: <strong>USD 75</strong> for the first three months and then <strong>USD 150</strong>, for as long as you want. But if you buy <strong>by the 3rd month (included)</strong>, your website production costs <strong>USD 300</strong> instead of USD 400, and once you own it, you pay <strong>from USD 120</strong> per month instead of 150."
  },
  "h779bf83d": {
   "es": "<a href=\"../\" style=\"color:var(--t3)\">Inicio</a> › <a href=\"./\" style=\"color:var(--t3)\">Blog</a> › <span style=\"color:var(--t2)\">Aviso de envío con seguimiento</span>",
@@ -3351,6 +3367,10 @@
   "es": "JF Servicios Web es una empresa especializada en generación de webs estáticas: veloces, seguras, con SEO total integrado, que integra un sistema creado por nosotros llamado ALERTAS WEB que intercomunica tu web con tu celular a través de WhatsApp. Responde, agenda, vende y te notifica las 24 horas, aunque tengas tu celular o computadora apagados. Es un servicio adicional y opcional a tu web, el primer mes completamente gratis PARA QUE COMPRUEBES EL VALOR SIN COMPROMETERTE. ANTES DE QUE FINALICE EL MES TE LLAMAMOS PARA CONOCER TU OPINIÓN.",
   "en": "JF Servicios Web is a company specialized in generating static websites: fast, secure, with full SEO built in, and integrating a system we created called ALERTAS WEB that connects your website with your phone through WhatsApp. It replies, books, sells and notifies you 24 hours a day, even with your phone or computer switched off. It is an additional, optional service for your website, with the first month completely free SO YOU CAN SEE THE VALUE WITHOUT COMMITTING. BEFORE THE MONTH ENDS WE CALL YOU TO HEAR YOUR OPINION."
  },
+ "h8da15f76": {
+  "es": "El dominio lo pagás vos y queda a tu nombre. Los mensajes de Meta van aparte.",
+  "en": "You pay for the domain and it stays in your name. Meta messages are separate."
+ },
  "h8da76b98": {
   "es": "Esto que acabás de leer no es una promesa: es el Módulo 02 — Confirmación de turno + lista de espera funcionando hoy, en producción real. Nuestro objetivo no es venderte una automatización — es que factures más.",
   "en": "What you just read isn't a promise: it's Module 02 — Appointment confirmation + waitlist working today, in real production. Our goal isn't to sell you automation — it's to help you invoice more."
@@ -3486,6 +3506,10 @@
  "h920d1ae4": {
   "es": "Si no vuelve a escribir, el dueño se entera a tiempo para ofrecerle algo y cerrar. Y si a las 48hs tampoco hubo respuesta, el sistema avisa una segunda vez — más corto, última chance antes de soltarlo.",
   "en": "If they don't write back, the owner finds out in time to offer something and close. And if after 48 hours there's still no response, the system alerts a second time — shorter, last chance before you let it go."
+ },
+ "h9222a0b3": {
+  "es": "🔑 Podés usarla sin comprarla, en alquiler: 3 meses a USD 75, después USD 150. <a href=\"#alquiler\" style=\"color:inherit;text-decoration:underline\">Ver condiciones</a>",
+  "en": "🔑 You can use it without buying it, on rental: 3 months for USD 75, then USD 150. <a href=\"#alquiler\" style=\"color:inherit;text-decoration:underline\">See terms</a>"
  },
  "h922ec730": {
   "es": "No es nada complicado: está pensado para quienes no saben de tecnología. Al entregarte tu web te damos un <strong>PDF con todas las instrucciones</strong> que podés necesitar para entender y usar el sistema.",
@@ -3774,6 +3798,10 @@
  "ha0890119": {
   "es": "Menos ausentismo, menos huecos vacíos en la agenda, más horas facturadas por semana sin agregar trabajo adm...",
   "en": "Less no-shows, fewer empty slots in your schedule, more billable hours per week without adding admin work..."
+ },
+ "ha0b16c32": {
+  "es": "Sí, la web Premium: tenés el uso de la web el tiempo que desees, sin pagar producción. Los primeros 3 meses cuestan USD 75 por mes y después USD 150, por adelantado, hasta que decidas dejarla o comprar el sistema. Podés comprarla cuando quieras: comprando hasta el 3° mes (incluido), la producción te queda en USD 300 en vez de USD 400; después, USD 400. Al obtenerla pagás desde USD 120 por mes en vez de 150. Viniendo del alquiler no hay mes gratis ni reintegro del 50%. El dominio lo pagás vos y queda a tu nombre; la web es de JF hasta que la comprás. Los mensajes de Meta van aparte. Detalle en los Términos, cláusula 2.3.",
+  "en": "Yes, the Premium website: you have website access for as long as you want, without paying for production. The first 3 months cost USD 75 per month and then USD 150, paid upfront, until you decide to cancel or buy the system. You can buy it whenever you want: if you buy by the 3rd month (included), production costs you USD 300 instead of USD 400; after that, USD 400. Once you own it, you pay from USD 120 per month instead of 150. Coming from a rental, there's no month FREE nor 50% refund. You pay for the domain and it stays in your name; the website belongs to JF until you buy it. Meta messages are separate. Details in the Terms, clause 2.3."
  },
  "ha0ca476f": {
   "es": "<a href=\"#contacto\">Contacto</a>",
@@ -4955,6 +4983,10 @@
   "es": "<span>¿Cómo entro al Panel de Contenidos?</span><span class=\"faq-arrow\">↓</span>",
   "en": "<span>How do I access the Content Panel?</span><span class=\"faq-arrow\">↓</span>"
  },
+ "hcea2f639": {
+  "es": "El tiempo que desees: <strong>USD 75</strong> por mes los tres primeros meses y después <strong>USD 150</strong>.",
+  "en": "For as long as you want: <strong>USD 75</strong> per month for the first three months and then <strong>USD 150</strong>."
+ },
  "hcea63a80": {
   "es": "<a href=\"como-cerrar-mas-presupuestos-con-seguimiento-automatico.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 08 — Seguimiento de cotización</a> <a href=\"como-recuperar-clientes-inactivos-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 07 — Recuperación de Clientes Dormidos</a> <a href=\"recuperacion-de-carrito-automatica-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Módulo 20 — Recuperación de carrito</a>",
   "en": "<a href=\"como-cerrar-mas-presupuestos-con-seguimiento-automatico.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 08 — Quote Follow-up</a>\n      <a href=\"como-recuperar-clientes-inactivos-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 07 — Inactive Customer Recovery</a>\n      <a href=\"recuperacion-de-carrito-automatica-por-whatsapp.html\" style=\"display:block;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;text-decoration:none;color:var(--t1);font-size:.88rem;font-weight:700;transition:border-color .2s\">Module 20 — Cart Recovery</a>"
@@ -5142,6 +5174,10 @@
  "hd6a56883": {
   "es": "✅ El dueño elige a quién saludar. El día anterior el sistema le avisa quién cumple y le pide el mensaje, con el beneficio que quiera ofrecer; el día del cumpleaños lo manda solo, por WhatsApp.",
   "en": "✅ The owner chooses who to greet. The day before, the system alerts them who has a birthday and asks for the message, with whatever benefit you want to offer; on the birthday itself it sends it automatically via WhatsApp."
+ },
+ "hd7050ab6": {
+  "es": "¿La querés tuya? Viniendo del alquiler no hay mes gratis ni reintegro del 50%.",
+  "en": "Want it to be yours? Coming from a rental, there's no month FREE nor 50% refund."
  },
  "hd7291490": {
   "es": "Recuperación de carritos abandonados en tu tienda online",
