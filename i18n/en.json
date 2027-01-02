@@ -255,6 +255,10 @@
   "es": "✅ El sistema detecta el momento justo (inactividad, garantía vencida, estacional), manda un mensaje personalizado, e insiste distinto si no responde.",
   "en": "✅ The system detects the right moment (inactivity, expired warranty, seasonal), sends a personalized message, and follows up differently if they don't reply."
  },
+ "h0cb24e2d": {
+  "es": "¿Cuántos clientes perdés por no contestar a tiempo?",
+  "en": "How many clients are you losing by not answering in time?"
+ },
  "h0cbb68d1": {
   "es": "<a href=\"#planes\">Planes</a>",
   "en": "<a href=\"#planes\">Plans</a>"
@@ -742,6 +746,10 @@
  "h1e2ebcf3": {
   "es": "El pago de la membresía vence el día 10 de cada mes (o el hábil siguiente). A los 30 días corridos sin pago se pausan las automatizaciones de Alertas Webs; tu web sigue online, tus datos se conservan y tu dominio es siempre tuyo.<br>Si querés reactivar, pagás desde ese momento más el mes adeudado. Si decidís cancelar, contanos por qué: nos ayuda a mejorar. Más detalle en Reglas claras.",
   "en": "Membership payment is due on the 10th of each month (or the next business day). After 30 consecutive days without payment, Alertas Webs automations are paused; your website stays online, your data is preserved and your domain is always yours.<br>If you want to reactivate, you pay from that moment plus the month owed. If you decide to cancel, let us know why: it helps us improve. More details in Clear Rules."
+ },
+ "h1e55d78a": {
+  "es": "Quiero alquilar mi web",
+  "en": "I want to rent my web"
  },
  "h1edec188": {
   "es": "Alguien pregunta precio, ve el número, y se queda callado. No dice que no — simplemente desaparece. Sin seguimiento, esa consulta se enfría sola y nunca sabés si era una venta real que se te escapó, o alguien que solo miraba. La mayoría de las veces, con hasta dos empujones a tiempo, esa venta sí se podía cerrar.",
@@ -1847,6 +1855,10 @@
   "es": "&ldquo;Pago &uacute;nico&rdquo; es el costo de producci&oacute;n del sitio o del sistema. <strong>La membres&iacute;a de Alertas Webs es aparte y mensual</strong> (el primer mes es gratis y empieza con la entrega, una vez abonada la producci&oacute;n). Tiene tarifa anual (con débito automático) o mes a mes (sin obligación). <strong>Vence el día 10 de cada mes</strong>; el primer vencimiento es el primer día 10 que cae al menos un mes después de la entrega.",
   "en": "\"One-time payment\" is the production cost of the website or system. <strong>The Alertas Webs membership is separate and monthly</strong> (the first month is FREE and starts with delivery, once production is paid). It has an annual rate (with automatic debit) or month to month (no obligation). <strong>It expires on the 10th of each month</strong>; the first expiration is the first 10th that falls at least one month after delivery."
  },
+ "h512d394b": {
+  "es": "🔑 Alquilá tu web Premium",
+  "en": "🔑 Rent your Premium web"
+ },
  "h5131eccd": {
   "es": "<a href=\"../#faq\">FAQ</a>",
   "en": "<a href=\"../#faq\">FAQ</a>"
@@ -2122,6 +2134,10 @@
  "h5c126d5f": {
   "es": "Tres cosas distintas, para que sepas siempre qué pagás y a quién.",
   "en": "Three different things, so you always know what you pay for and to whom."
+ },
+ "h5c1388c4": {
+  "es": "<span>¿Puedo alquilar la web en vez de comprarla?</span><span class=\"faq-arrow\">↓</span>",
+  "en": "<span>Can I rent the web instead of buying it?</span><span class=\"faq-arrow\">↓</span>"
  },
  "h5c32b771": {
   "es": "<strong>Lo que ganás:</strong> Fidelización automática con quien vos elegís, sin el riesgo de un gesto incómodo con quien no tenés esa confianza.",
@@ -2707,6 +2723,10 @@
   "es": "🔧 Mantenimiento opcional",
   "en": "🔧 Optional maintenance"
  },
+ "h71826fcf": {
+  "es": "🔑 También en alquiler: 3 meses a USD 75, después USD 150. <a href=\"#alquiler\" style=\"color:inherit;text-decoration:underline\">Ver condiciones</a>",
+  "en": "🔑 Also available for rent: 3 months for USD 75, then USD 150. <a href=\"#alquiler\" style=\"color:inherit;text-decoration:underline\">See terms</a>"
+ },
  "h7190a9b9": {
   "es": "<span>¿Mi web va a aparecer en Google?</span><span class=\"faq-arrow\">↓</span>",
   "en": "<span>Will my website show up on Google?</span><span class=\"faq-arrow\">↓</span>"
@@ -3223,6 +3243,10 @@
   "es": "La Inteligencia Artificial responde al instante, a toda hora.",
   "en": "Artificial Intelligence responds instantly, around the clock."
  },
+ "h88e96685": {
+  "es": "<a href=\"#alquiler\" style=\"display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none\">🔑 NUEVO: alquilá tu web Premium. 3 meses a USD 75</a>",
+  "en": "<a href=\"#alquiler\" style=\"display:inline-block;background:var(--gold);color:#111;font-weight:900;font-size:.95rem;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none\">🔑 NEW: rent your Premium web. 3 months for USD 75</a>"
+ },
  "h8988945a": {
   "es": "Cuando un negocio empieza a vender por internet, la primera reacción suele ser buscar \"una tienda online\" — y ahí aparecen decenas de plataformas con carrito de compras, cupones de descuento, gestión de envíos, pasarelas de pago integradas y mil funciones más.",
   "en": "When a business starts selling online, the first reaction is usually to search for \"an online store\" — and then dozens of platforms appear with shopping carts, discount coupons, shipping management, integrated payment gateways and a thousand more features."
@@ -3519,6 +3543,10 @@
   "es": "<span class=\"ci\">📱</span><span>La <strong>integración con WhatsApp</strong> — la configuración y los conectores de Alertas Webs</span>",
   "en": "<span class=\"ci\">📱</span><span>The <strong>WhatsApp integration</strong> — Alertas Webs setup and connectors</span>"
  },
+ "h9453e833": {
+  "es": "Sin costo de producción: <strong>3 meses a USD 75</strong> por mes, después USD 150.",
+  "en": "No production cost: <strong>3 months for USD 75</strong> per month, then USD 150."
+ },
  "h948f79bd": {
   "es": "<a href=\"../\" style=\"color:var(--t3)\">Inicio</a> › <a href=\"./\" style=\"color:var(--t3)\">Blog</a> › <span style=\"color:var(--t2)\">Encuesta post-servicio</span>",
   "en": "<a href=\"../\" style=\"color:var(--t3)\">Home</a> › <a href=\"./\" style=\"color:var(--t3)\">Blog</a> › <span style=\"color:var(--t2)\">Post-service survey</span>"
@@ -3538,6 +3566,10 @@
  "h95d56a68": {
   "es": "El presupuesto sale como un PDF prolijo y profesional, listo para mandar, en segundos.",
   "en": "The quote comes out as a neat and professional PDF, ready to send, in seconds."
+ },
+ "h960efd5e": {
+  "es": "NUEVO: ALQUILÁ TU WEB PREMIUM",
+  "en": "NEW: RENT YOUR PREMIUM WEB"
  },
  "h96209176": {
   "es": "<a href=\"https://api.whatsapp.com/send?phone=5493496462821&text=Hola%20Jos%C3%A9%2C%20vi%20el%20m%C3%B3dulo%20Alerta%20de%20lead%20fr%C3%ADo%20de%20Alerta-Web%20y%20quiero%20probarlo%20en%20mi%20negocio\" target=\"_blank\" rel=\"noopener noreferrer\">Demo gratuita</a>",
@@ -3582,6 +3614,10 @@
  "h981228ff": {
   "es": "El audio queda solo grabado — si no lo escuchás en el momento, se pierde entre los mensajes del día, y no hay forma de buscarlo después.",
   "en": "The audio only stays recorded — if you don't listen to it right then, it gets lost among the day's messages, and there's no way to find it later."
+ },
+ "h982536bb": {
+  "es": "Sin permanencia. El dominio queda a tu nombre. Los mensajes de Meta van aparte. Si después la comprás, la producción Premium te queda en USD 300, sin mes gratis ni reintegro del 50%.",
+  "en": "No commitment. The domain stays in your name. Meta messages are separate. If you buy it later, Premium production will be USD 300, with no free month or 50% refund."
  },
  "h987d3c5b": {
   "es": "<a href=\"#\" onclick=\"openTyC();return false\">Términos y Condiciones</a> <a href=\"privacidad.html\">Privacidad</a>",
@@ -3914,6 +3950,10 @@
  "ha63ea043": {
   "es": "Este es un párrafo nuevo que escribió José.",
   "en": "[EN] Este es un párrafo nuevo que escribió José."
+ },
+ "ha63efe83": {
+  "es": "¿La querés tuya? Producción Premium a <strong>USD 300</strong> en vez de 400. Viniendo del alquiler no hay mes gratis ni reintegro del 50%.",
+  "en": "Want it to be yours? Premium production for <strong>USD 300</strong> instead of 400. Coming from a rental, there's no free month or 50% refund."
  },
  "ha6595aa9": {
   "es": "<strong>Lo que ganás:</strong> Menos ausentismo, menos huecos vacíos en la agenda, más horas facturadas por semana sin agregar trabajo administrativo.",
@@ -4338,6 +4378,10 @@
  "hb62488d6": {
   "es": "<strong>Ubicación</strong><br><span style=\"font-size:.82rem;color:var(--t3)\">Esperanza, Santa Fe, Argentina · Atención a toda Latinoamérica</span>",
   "en": "<strong>Location</strong><br><span style=\"font-size:.82rem;color:var(--t3)\">Esperanza, Santa Fe, Argentina · Serving all of Latin America</span>"
+ },
+ "hb62addc4": {
+  "es": "Sí, la web Premium. No pagás producción: los primeros 3 meses cuestan USD 75 por mes y después USD 150, por adelantado. Sin permanencia. El dominio lo pagás vos y queda a tu nombre; la web es de JF hasta que la comprás. Si la comprás, la producción Premium te queda en USD 300, sin mes gratis ni reintegro del 50%. Los mensajes de Meta van aparte. Detalle en los Términos, cláusula 2.3.",
+  "en": "Yes, the Premium web. You don't pay production: the first 3 months cost USD 75 per month and then USD 150, paid upfront. No commitment. You pay for the domain and it stays in your name; the web belongs to JF until you buy it. If you buy it, Premium production will be USD 300, with no free month or 50% refund. Meta messages are separate. Details in the Terms, clause 2.3."
  },
  "hb64857d5": {
   "es": "<span class=\"usd\">$</span>400<span class=\"usd\">USD</span>",
@@ -5154,6 +5198,10 @@
  "hd9474c3b": {
   "es": "Módulo 04 de 30 · Alertas Webs",
   "en": "Module 04 of 30 · Alertas Webs"
+ },
+ "hd953cbd2": {
+  "es": "Web Premium con WhatsApp que atiende solo, a cualquier hora. Sin permanencia: te vas cuando quieras. El dominio lo pagás vos y queda a tu nombre. Los mensajes de Meta van aparte.",
+  "en": "Premium web with WhatsApp that answers on its own, any time. No commitment: you can leave whenever you want. You pay for the domain and it stays in your name. Meta messages are separate."
  },
  "hd97598ca": {
   "es": "<strong>50% al empezar y 50% al aprobar.</strong> Los precios son en USD y el tipo de cambio se acuerda al momento de cada pago. El 50% inicial no se devuelve una vez que empezamos a producir (sin perjuicio de los derechos que la ley te reconozca). Al pagar el 50% inicial aceptás los T&eacute;rminos y Condiciones vigentes.",
